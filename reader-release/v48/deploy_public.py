@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """V4.8 isolated read-only-compatible auth fallback, create-only FTPS rollout."""
-import ftplib,os,re,ssl,sys
+import ftplib,os,re,ssl,sys,importlib.util
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/'v4'))
 sys.path.insert(0,str(HERE.parent/'activation'))
-sys.path.insert(0,str(HERE.parent/'v47'))
 from deploy import DiagnosticFTPS,put,get,names,REMOTE,lint
 from activate_public import build
-from deploy_public import program as v47_program
+# Explicit module path: activation itself imports a DIFFERENT deploy_public module.
+v47spec=importlib.util.spec_from_file_location('v47_reader_builder',HERE.parent/'v47'/'deploy_public.py')
+v47mod=importlib.util.module_from_spec(v47spec)
+v47spec.loader.exec_module(v47mod)
+v47_program=v47mod.program
 def one(src,old,new):
     if src.count(old)!=1:raise ValueError('Frozen source anchor mismatch')
     return src.replace(old,new,1)
