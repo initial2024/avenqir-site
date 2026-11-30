@@ -1,0 +1,61 @@
+name: AVE reader / one-time owner configuration
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ave-reader-configure-once.yml'
+
+permissions:
+  contents: read
+  statuses: write
+concurrency:
+  group: avenqir-production
+  cancel-in-progress: false
+
+jobs:
+  configure:
+    if: >-
+      vars.AVENQIR_DEPLOY_PAUSED != 'true' &&
+      github.repository == 'initial2024/avenqir-site' &&
+      github.actor == 'initial2024' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.head_commit.message == 'ci(reader): owner-requested one-time V44 configuration'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate new Secret and deploy guarded configuration
+        env:
+          PHASE: configure
+          PROTECTION_CONFIRMED: 'true'
+          FTPS_USERNAME: ${{ secrets.AVENQIR_FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.AVENQIR_FTPS_PASSWORD }}
+          AVE_READER_CONFIG_JSON: ${{ secrets.AVE_READER_CONFIG_JSON }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -u reader-release/activation/activate_public.py | tee "$RUNNER_TEMP/ave-configure.log"
+      - name: Publish sanitized configuration receipt
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          from pathlib import Path
+          e=os.environ
+          p=Path(e['RUNNER_TEMP'])/'ave-configure.log'
+          lines=p.read_text(errors='replace').splitlines() if p.exists() else []
+          errors=[m.group(1) for l in lines if (m:=re.fullmatch(r'CONFIG_FORMAT_FAIL ([A-Z0-9_]{1,80})',l))]
+          uploaded='GUARDED_CONFIGURATION_READBACK_PASS' in lines
+          state='success' if uploaded and e['JOB_RESULT']=='success' else 'failure'
+          desc='Guarded configuration readback passed' if state=='success' else (errors[-1] if errors else 'Configuration deployment not confirmed')
+          data={'state':state,'context':'ave-reader/v44-configure-once','description':desc,'target_url':e['GITHUB_SERVER_URL']+'/'+e['GITHUB_REPOSITORY']+'/actions/runs/'+e['GITHUB_RUN_ID']}
+          req=urllib.request.Request('https://api.github.com/repos/'+e['GITHUB_REPOSITORY']+'/statuses/'+e['GITHUB_SHA'],data=json.dumps(data).encode(),headers={'Authorization':'Bearer '+e['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'},method='POST')
+          with urllib.request.urlopen(req,timeout=20) as res:print('CONFIGURE_RECEIPT_HTTP',res.status)
+          if state!='success':raise SystemExit(1)
+          PY
