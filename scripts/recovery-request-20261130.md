@@ -1,0 +1,3 @@
+# Owner-requested public file recovery — 2026-11-30
+
+The owner reported accidental deletion of some files on the original AVENQIR host. This non-runtime note triggers the existing approved FTPS workflow without changing the audited site payload, workflow, or manifest. Restore only through the existing approved deployment checks. Do not modify private storage, authentication configuration, user records, DNS, or the separate English reader domain. If the existing deployment marker or other required guard is missing or invalid, stop and inspect instead of bypassing verification. A commit is not proof of remote recovery; verify the deployment job and public site afterward.
