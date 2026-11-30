@@ -23,6 +23,13 @@ def program():
             'reader-diagnostic-v47.php':(HERE/'reader-diagnostic-v47.php').read_bytes()}
 def main():
     files=program()
+    js=files['reader-v47.js']
+    if b"credentials:'same-origin'" not in js or b"credentials:'omit'" in js:
+        raise ValueError('Cookie regression: same-origin credentials required')
+    if b'mime.includes' not in js or b'let j;try{j=await r.json()}' not in js:
+        raise ValueError('HTML/JSON response guard missing')
+    if b'"/reader-api-v44.php"' not in files['reader-diagnostic-v47.php'] and b"'/reader-api-v44.php'" not in files['reader-diagnostic-v47.php']:
+        raise ValueError('Expected live API diagnostic missing')
     lint(files)
     print('V47_BUILD_LINT_PASS',len(files),flush=True)
     if os.environ.get('PHASE','verify')=='verify':return
