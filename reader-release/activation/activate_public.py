@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """V4.4 activation. Program and secret phases separate, create-only."""
-import os,re,ssl,ftplib,json,base64,hashlib
-from deploy import payload,lint,DiagnosticFTPS,put,get,names,config,REMOTE,HERE
+import os,re,ssl,ftplib,json,base64,hashlib,sys
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE.parent/'v4'))
+from deploy import payload,lint,DiagnosticFTPS,put,get,names,config,REMOTE
 from deploy_public import program,CORE,DENY,required_replace
 def build():
     p=payload()
