@@ -38,7 +38,26 @@ def config(raw):
     roles=['author','editor','blind','counter','publisher','learner','assessor','automation_read','automation_issue']
     cfg={'enabled':True,'origin':'https://'+DOMAIN,'owner':'reader-owner','timezone':'Asia/Shanghai','dsn':'mysql:host='+v['db_host']+';dbname='+v['db_name']+';charset=utf8mb4','db_user':v['db_user'],'db_password':v['db_password'],'review_key_hex':derive('review-signing'),'setup_sha256':sha(derive('setup').encode()),'tokens':[{'id':'reader-'+r,'role':r,'sha256':sha(derive('role:'+r).encode())} for r in roles]}
     return b'<?php\nreturn json_decode(base64_decode("'+base64.b64encode(json.dumps(cfg,ensure_ascii=True,separators=(',',':')).encode())+b'"),true,512,JSON_THROW_ON_ERROR);\n'
-def names(f):return {PurePosixPath(n.rstrip('/')).name for n in f.nlst()}
+class DiagnosticFTPS(ftplib.FTP_TLS):
+    """Log only the FTP verb/status, never credentials or server reply text."""
+    stage='connect'
+    def sendcmd(self,cmd):
+        try:return super().sendcmd(cmd)
+        except ftplib.all_errors as e:
+            code=re.match(r'^[1-5][0-9]{2}',str(e))
+            print('FTP_FAILURE',self.stage,'verb='+cmd.split(' ',1)[0],
+                  'code='+(code.group() if code else 'none'),flush=True)
+            raise
+    def mark(self,stage):
+        self.stage=stage
+        print('FTP_STAGE',stage,flush=True)
+def names(f):
+    # MLSD returns a reliable empty listing on compatible servers. Fall back
+    # only when MLSD itself is unsupported, not on permission denial.
+    try:return {PurePosixPath(n.rstrip('/')).name for n,_ in f.mlsd()}
+    except ftplib.error_perm as e:
+        if str(e)[:3] not in {'500','501','502','504'}:raise
+    return {PurePosixPath(n.rstrip('/')).name for n in f.nlst()}
 def get(f,n):
     b=io.BytesIO();f.retrbinary('RETR '+n,b.write);return b.getvalue()
 def enter(f,base,parts,create):
@@ -55,7 +74,7 @@ def put(f,name,b):
     if name in names(f):
         if get(f,name)!=b:raise ValueError('Existing file differs: '+name)
         return
-    temp=name+'.ave-v4-upload.tmp'
+    temp=name+'.ave-v4-upload.'+('php' if name.endswith('.php') else name.rsplit('.',1)[-1])
     if temp in names(f):raise ValueError('Existing temporary file')
     made=False
     try:
@@ -85,12 +104,22 @@ def main():
     if phase=='configure':
         if os.environ.get('PRIVATE_VERIFIED')!='true':raise ValueError('Private path browser verification required')
         cfg=config(os.environ['AVE_READER_CONFIG_JSON'])
-    f=ftplib.FTP_TLS(context=ssl.create_default_context(),timeout=25)
+    f=DiagnosticFTPS(context=ssl.create_default_context(),timeout=25)
+    f.mark('connect')
     f.connect('ftpupload.net',21)
     try:
+        f.mark('login')
         f.login(os.environ['FTPS_USERNAME'],os.environ['FTPS_PASSWORD']);f.prot_p();f.set_pasv(True)
+        f.mark('public-root')
         f.cwd(REMOTE);root=f.pwd().rstrip('/')
         if not root.endswith('/'+REMOTE):raise ValueError('Wrong public root')
+        if phase=='program':
+            # Harmless capability endpoint contains no config or user data.
+            # Upload/read back before attempting any non-public directory.
+            f.mark('public-capability-upload')
+            put(f,'ave-reader-capability.php',files['htdocs/ave-reader-capability.php'])
+            print('PUBLIC_CAPABILITY_READBACK_PASS',flush=True)
+        f.mark('parent-root')
         f.cwd('..');parent=f.pwd().rstrip('/')
         if parent!=root.rsplit('/',1)[0] or not parent.endswith('/'+DOMAIN):raise ValueError('Wrong parent')
         def locate(path,create):
@@ -100,6 +129,7 @@ def main():
             return rel.name
         # Preflight all existing files before writing. No replacement, no deletion of user files.
         for path,b in files.items():
+            f.mark('preflight:'+path)
             try:name=locate(path,False)
             except ValueError as e:
                 if str(e)=='Missing directory' and phase=='program':continue
@@ -109,10 +139,12 @@ def main():
             elif phase=='configure':raise ValueError('Missing program file: '+path)
         if phase=='program':
             for path,b in sorted(files.items(),key=lambda x:(x[0].startswith('htdocs/'),x[0] in {'htdocs/index.php','htdocs/setup.php'},x[0])):
+                f.mark('upload:'+path)
                 name=locate(path,True);put(f,name,b)
                 print('PROGRAM_READBACK_PASS',path,flush=True)
         else:
             # A separate owner-attested phase; no config written into htdocs.
+            f.mark('private-config')
             enter(f,parent,[PRIVATE],False);put(f,'config.php',cfg)
             print('PRIVATE_CONFIG_READBACK_PASS',flush=True)
     finally:
@@ -122,5 +154,8 @@ if __name__=='__main__':
     try:main()
     except Exception as exc:
         # Do not expose credential-containing remote response or exceptions.
-        print('AVE_READER_RELEASE_STOPPED',type(exc).__name__,str(exc) if isinstance(exc,ValueError) and not isinstance(exc,json.JSONDecodeError) else '')
+        code=re.match(r'^[1-5][0-9]{2}',str(exc)) if isinstance(exc,ftplib.error_perm) else None
+        print('AVE_READER_RELEASE_STOPPED',type(exc).__name__,
+              'ftp_code='+code.group() if code else
+              (str(exc) if isinstance(exc,ValueError) and not isinstance(exc,json.JSONDecodeError) else ''),flush=True)
         raise SystemExit(1)
