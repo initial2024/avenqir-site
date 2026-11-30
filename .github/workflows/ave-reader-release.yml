@@ -1,0 +1,66 @@
+name: AVE English reader / V4 isolated FTPS release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ave-reader-release.yml'
+  workflow_dispatch:
+    inputs:
+      phase:
+        type: choice
+        description: 'program first; configure only after private path validation'
+        options: [program, configure]
+        default: program
+      private_verified:
+        description: 'I verified capability and private URL inaccessible (configure only)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+concurrency:
+  group: avenqir-production
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 reader-release/v4/deploy.py
+  deploy:
+    needs: verify
+    if: >-
+      vars.AVENQIR_DEPLOY_PAUSED != 'true' &&
+      github.repository == 'initial2024/avenqir-site' &&
+      github.actor == 'initial2024' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || inputs.phase == 'program' ||
+      (inputs.phase == 'configure' && inputs.private_verified == true))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Deploy program files only
+        if: github.event_name == 'push' || inputs.phase == 'program'
+        env:
+          PHASE: program
+          FTPS_USERNAME: ${{ secrets.AVENQIR_FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.AVENQIR_FTPS_PASSWORD }}
+        run: python3 reader-release/v4/deploy.py
+      - name: Deploy private config only
+        if: github.event_name == 'workflow_dispatch' && inputs.phase == 'configure' && inputs.private_verified == true
+        env:
+          PHASE: configure
+          PRIVATE_VERIFIED: 'true'
+          FTPS_USERNAME: ${{ secrets.AVENQIR_FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.AVENQIR_FTPS_PASSWORD }}
+          AVE_READER_CONFIG_JSON: ${{ secrets.AVE_READER_CONFIG_JSON }}
+        run: python3 reader-release/v4/deploy.py
