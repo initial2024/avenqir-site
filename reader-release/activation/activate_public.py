@@ -26,6 +26,28 @@ def build():
     index=required_replace(index,b'src="ui.js"',b'src="reader-v44.js"')
     js=required_replace(p['htdocs/ui.js'],b"fetch('api.php'",b"fetch('reader-api-v44.php'")
     return {'reader-api-v44.php':api,'reader-v44.php':index,'reader-v44.js':js,'reader-v44.css':p['htdocs/ui.css'],'reader-setup-v44.php':(HERE/'setup_public.php').read_bytes()}
+class ConfigFormatError(ValueError):
+    pass
+def check_config_format(raw):
+    # Only fixed, non-secret error codes leave this function.
+    if not raw or not raw.strip():raise ConfigFormatError('SECRET_MISSING')
+    try:v=json.loads(raw)
+    except (ValueError,TypeError):raise ConfigFormatError('JSON_INVALID') from None
+    if not isinstance(v,dict):raise ConfigFormatError('JSON_OBJECT_REQUIRED')
+    required=('db_host','db_name','db_user','db_password','seed')
+    for k in required:
+        if k not in v:raise ConfigFormatError('MISSING_'+k.upper())
+        if not isinstance(v[k],str):raise ConfigFormatError('TYPE_'+k.upper())
+    if set(v)!=set(required):raise ConfigFormatError('UNEXPECTED_FIELDS')
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9.-]{0,252}',v['db_host']):raise ConfigFormatError('DB_HOST_FORMAT')
+    if v['db_host']!='sql205.web.pfsdns.org':raise ConfigFormatError('DB_HOST_MISMATCH')
+    if v['db_name']!='pfsa_43505241_reader':raise ConfigFormatError('DB_NAME_MISMATCH')
+    if v['db_user']!='pfsa_43505241':raise ConfigFormatError('DB_USER_MISMATCH')
+    if not 1<=len(v['db_password'])<=512 or v['db_password'] in {'你的vPanel密码','替换为你的vPanel密码','你的数据库密码'}:raise ConfigFormatError('DB_PASSWORD_MISSING_OR_PLACEHOLDER')
+    if not re.fullmatch(r'[a-f0-9]{64}',v['seed']):raise ConfigFormatError('SEED_NOT_64_LOWERCASE_HEX')
+    if len(set(v['seed']))<8:raise ConfigFormatError('SEED_INSUFFICIENT_VARIETY')
+    return v
+
 def guarded_config(raw):
     # Existing config validator derives distinct role credentials from a random seed.
     v=json.loads(raw)
@@ -46,7 +68,9 @@ def main():
     cfg=None
     if phase=='configure':
         if os.environ.get('PROTECTION_CONFIRMED')!='true':raise ValueError('Owner browser confirmation required')
+        check_config_format(os.environ.get('AVE_READER_CONFIG_JSON',''))
         cfg=guarded_config(os.environ['AVE_READER_CONFIG_JSON'])
+        print('CONFIG_FORMAT_PASS',flush=True)
     f=DiagnosticFTPS(context=ssl.create_default_context(),timeout=25)
     f.mark('connect');f.connect('ftpupload.net',21)
     try:
@@ -79,6 +103,9 @@ def main():
         except Exception:f.close()
 if __name__=='__main__':
     try:main()
+    except ConfigFormatError as e:
+        print('CONFIG_FORMAT_FAIL',str(e),flush=True)
+        raise SystemExit(1)
     except Exception as e:
         code=re.match(r'^[1-5][0-9]{2}',str(e)) if isinstance(e,ftplib.error_perm) else None
         print('V44_STOPPED',type(e).__name__,'ftp_code='+code.group() if code else '',flush=True)
