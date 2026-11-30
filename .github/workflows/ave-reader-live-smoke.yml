@@ -1,0 +1,43 @@
+name: AVE reader / production login and database smoke
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'reader-release/validation/verify_live_auth.cjs'
+      - '.github/workflows/ave-reader-live-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  smoke:
+    if: github.repository == 'initial2024/avenqir-site' && github.ref == 'refs/heads/main' && github.actor == 'initial2024'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate smoke script syntax
+        run: node --check reader-release/validation/verify_live_auth.cjs
+      - name: Read-only production authentication and database verification
+        env:
+          AVE_READER_CONFIG_JSON: ${{ secrets.AVE_READER_CONFIG_JSON }}
+        run: node reader-release/validation/verify_live_auth.cjs
+      - name: Publish sanitized production receipt
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request
+          e=os.environ
+          state={'success':'success','failure':'failure','cancelled':'error'}.get(e['JOB_RESULT'],'error')
+          data={'state':state,'context':'ave-reader/live-db-auth','description':'Read-only DB and auth '+state,'target_url':e['GITHUB_SERVER_URL']+'/'+e['GITHUB_REPOSITORY']+'/actions/runs/'+e['GITHUB_RUN_ID']}
+          req=urllib.request.Request('https://api.github.com/repos/'+e['GITHUB_REPOSITORY']+'/statuses/'+e['GITHUB_SHA'],data=json.dumps(data).encode(),headers={'Authorization':'Bearer '+e['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'},method='POST')
+          with urllib.request.urlopen(req,timeout=20) as res: print('AUTH_SMOKE_RECEIPT_HTTP',res.status)
+          PY
