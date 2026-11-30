@@ -6,6 +6,7 @@ on:
       - '.github/workflows/ave-reader-self-check.yml'
       - 'reader-release/validation/reader-check-v45.php'
       - 'reader-release/validation/deploy_check.py'
+      - 'reader-release/v47/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +23,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Static and PHP validation
-        run: python3 reader-release/validation/deploy_check.py
+        run: |
+          python3 reader-release/validation/deploy_check.py
+          python3 reader-release/v47/deploy_public.py
   deploy:
     needs: verify
     if: >-
@@ -43,6 +46,12 @@ jobs:
           FTPS_USERNAME: ${{ secrets.AVENQIR_FTPS_USERNAME }}
           FTPS_PASSWORD: ${{ secrets.AVENQIR_FTPS_PASSWORD }}
         run: python3 -u reader-release/validation/deploy_check.py
+      - name: FTPS publish V47 same-origin client and diagnostics
+        env:
+          PHASE: program
+          FTPS_USERNAME: ${{ secrets.AVENQIR_FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.AVENQIR_FTPS_PASSWORD }}
+        run: python3 -u reader-release/v47/deploy_public.py
       - name: Publish upload receipt
         if: always()
         env:
@@ -53,7 +62,8 @@ jobs:
           import json,os,urllib.request
           e=os.environ
           state={'success':'success','failure':'failure','cancelled':'error'}.get(e['JOB_RESULT'],'error')
-          data={'state':state,'context':'ave-reader/v45-selfcheck-upload','description':'V4.5 read-only check page '+state,'target_url':e['GITHUB_SERVER_URL']+'/'+e['GITHUB_REPOSITORY']+'/actions/runs/'+e['GITHUB_RUN_ID']}
-          req=urllib.request.Request('https://api.github.com/repos/'+e['GITHUB_REPOSITORY']+'/statuses/'+e['GITHUB_SHA'],data=json.dumps(data).encode(),headers={'Authorization':'Bearer '+e['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'},method='POST')
-          with urllib.request.urlopen(req,timeout=20) as res:print('SELF_CHECK_UPLOAD_RECEIPT_HTTP',res.status)
+          for context,label in [('ave-reader/v45-selfcheck-upload','V45'),('ave-reader/v47-bridge','V47')]:
+              data={'state':state,'context':context,'description':label+' FTP deployment '+state,'target_url':e['GITHUB_SERVER_URL']+'/'+e['GITHUB_REPOSITORY']+'/actions/runs/'+e['GITHUB_RUN_ID']}
+              req=urllib.request.Request('https://api.github.com/repos/'+e['GITHUB_REPOSITORY']+'/statuses/'+e['GITHUB_SHA'],data=json.dumps(data).encode(),headers={'Authorization':'Bearer '+e['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'},method='POST')
+              with urllib.request.urlopen(req,timeout=20) as res:print(label+'_UPLOAD_RECEIPT_HTTP',res.status)
           PY
