@@ -1,0 +1,107 @@
+name: AVE reader / isolated hosting capability check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ave-reader-host-check.yml'
+
+permissions:
+  contents: read
+concurrency:
+  group: avenqir-production
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    if: >-
+      vars.AVENQIR_DEPLOY_PAUSED != 'true' &&
+      github.repository == 'initial2024/avenqir-site' &&
+      github.actor == 'initial2024' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - name: Isolated FTPS test on English domain only
+        env:
+          FTPS_USERNAME: ${{ secrets.AVENQIR_FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.AVENQIR_FTPS_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import ftplib, ssl, os, io, hashlib
+          host='ftpupload.net'
+          domain='practice-ave.claua.de'
+          remote=domain+'/htdocs'
+          public_name='ave-host-check-20261130.php'
+          private_name='ave-host-check-20261130-marker.php'
+          marker=b'<?php return "AVE_READER_PROBE_V1";\n'
+          probe=b'''<?php
+          declare(strict_types=1);
+          ini_set('display_errors','0');
+          header('Content-Type: application/json; charset=utf-8');
+          header('Cache-Control: no-store, private');
+          header('X-Robots-Tag: noindex, nofollow');
+          header('X-Content-Type-Options: nosniff');
+          if (strtolower($_SERVER['HTTP_HOST']??'')!=='practice-ave.claua.de' ||
+              !in_array($_SERVER['HTTPS']??'', ['on','1'],true) ||
+              ($_SERVER['REQUEST_METHOD']??'')!=='GET') {http_response_code(403);exit;}
+          function test_write(string $dir):bool{
+            if(!is_dir($dir))return false;
+            $f=$dir.'/.ave-probe-'.bin2hex(random_bytes(12)).'.php';
+            $h=@fopen($f,'xb');if(!$h)return false;
+            $n=fwrite($h,'<?php return true;');fclose($h);
+            $ok=$n===18&&@unlink($f);return $ok;
+          }
+          $p=dirname(__DIR__).'/ave-reader-private';
+          $marker=$p.'/ave-host-check-20261130-marker.php';
+          $read=is_readable($marker)&&(@file_get_contents($marker)==="<?php return \\"AVE_READER_PROBE_V1\\";\\n");
+          echo json_encode(['probe'=>'AVE_READER_PROBE_V1','php_8_1'=>PHP_VERSION_ID>=80100,'pdo_mysql'=>class_exists('PDO')&&in_array('mysql',PDO::getAvailableDrivers(),true),'public_php_write'=>test_write(__DIR__),'private_marker_read'=>$read,'private_php_write'=>$read&&test_write($p)]);
+          '''
+          def names(f):
+              return {x.rstrip('/').rsplit('/',1)[-1] for x in f.nlst()}
+          def get(f,n):
+              b=io.BytesIO();f.retrbinary('RETR '+n,b.write);return b.getvalue()
+          def put_new(f,n,b):
+              if n in names(f):
+                  if get(f,n)!=b: raise RuntimeError('Existing probe differs; refusing overwrite')
+                  return
+              temp=n+'.tmp'
+              if temp in names(f):raise RuntimeError('Existing scratch file; refusing overwrite')
+              try:
+                  f.storbinary('STOR '+temp,io.BytesIO(b))
+                  if get(f,temp)!=b:raise RuntimeError('Probe upload mismatch')
+                  if n in names(f):raise RuntimeError('Probe target changed')
+                  f.rename(temp,n)
+                  if get(f,n)!=b:raise RuntimeError('Probe readback mismatch')
+              finally:
+                  if temp in names(f):f.delete(temp)
+          f=ftplib.FTP_TLS(context=ssl.create_default_context(),timeout=25)
+          f.connect(host,21)
+          try:
+              f.login(os.environ['FTPS_USERNAME'],os.environ['FTPS_PASSWORD'])
+              f.prot_p();f.set_pasv(True)
+              f.cwd(remote)
+              target=f.pwd().rstrip('/')
+              if not target.endswith('/'+remote):raise RuntimeError('Wrong target root')
+              print('NEW_DOMAIN_ROOT_VERIFIED',flush=True)
+              f.cwd('..')
+              parent=f.pwd().rstrip('/')
+              if parent!=target.rsplit('/',1)[0]:raise RuntimeError('Wrong parent')
+              try:
+                  if 'ave-reader-private' not in names(f):f.mkd('ave-reader-private')
+                  f.cwd('ave-reader-private')
+                  if f.pwd().rstrip('/')!=parent+'/ave-reader-private':raise RuntimeError('Wrong private root')
+                  put_new(f,private_name,marker)
+                  print('FTPS_PRIVATE_PROBE_WRITE_READBACK_PASS',flush=True)
+              except ftplib.error_perm:
+                  print('FTPS_PRIVATE_PROBE_PERMISSION_DENIED',flush=True)
+              f.cwd(target)
+              if f.pwd().rstrip('/')!=target:raise RuntimeError('Wrong public root')
+              put_new(f,public_name,probe)
+              print('FTPS_PUBLIC_PROBE_WRITE_READBACK_PASS',flush=True)
+          finally:
+              try:f.quit()
+              except Exception:f.close()
+          PY
