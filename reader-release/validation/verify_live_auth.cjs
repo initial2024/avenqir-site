@@ -16,7 +16,11 @@ async function post(op,{token,origin,method="POST"}={}){
   let res;
   try{
     res=await fetch(API,{method,headers:h,body:method==="POST"?JSON.stringify({op,data:{}}):undefined,redirect:"manual",cache:"no-store",signal:AbortSignal.timeout(19000)});
-  }catch{die("NETWORK_OR_TLS_UNAVAILABLE")}
+  }catch(e){
+    const code=String(e?.cause?.code||e?.code||e?.name||'UNKNOWN');
+    const allowed=new Set(['ENOTFOUND','EAI_AGAIN','ECONNREFUSED','ECONNRESET','ETIMEDOUT','UND_ERR_CONNECT_TIMEOUT','UND_ERR_HEADERS_TIMEOUT','CERT_HAS_EXPIRED','UNABLE_TO_VERIFY_LEAF_SIGNATURE','ERR_TLS_CERT_ALTNAME_INVALID','TimeoutError']);
+    die('NETWORK_'+(allowed.has(code)?code.replace(/[^A-Za-z0-9_]/g,'_'):'UNCLASSIFIED'));
+  }
   if(res.status>=300&&res.status<400)die("UNEXPECTED_REDIRECT");
   const type=res.headers.get("content-type")||"";
   if(!type.toLowerCase().includes("application/json"))die("NON_JSON_HOST_RESPONSE");
