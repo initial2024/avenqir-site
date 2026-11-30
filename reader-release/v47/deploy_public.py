@@ -13,7 +13,7 @@ def one(source,old,new):
 def program():
     original=build()
     php=one(original['reader-v44.php'],b'src="reader-v44.js"',b'src="reader-v47.js"')
-    php=one(php,b'</main>',b'<p><a href="/reader-diagnostic-v47.php">API / 主机验证诊断</a></p></main>')
+    php=one(php,b'</main>','<p><a href="/reader-diagnostic-v47.php">API / 主机验证诊断</a></p></main>'.encode('utf-8'))
     js=one(original['reader-v44.js'],b"credentials:'omit'",b"credentials:'same-origin'")
     js=one(js,b"const j=await r.json();",b"""const mime=(r.headers.get('content-type')||'').toLowerCase();if(!mime.includes('application/json'))throw Error('主机返回了非JSON响应（HTTP '+r.status+'），请打开 API / 主机验证诊断。');let j;try{j=await r.json()}catch{throw Error('主机返回的 JSON 格式不正确（HTTP '+r.status+'），请打开 API 诊断。')}""")
     # Existing V4.4 css is preserved and re-used. The API remains unchanged.
