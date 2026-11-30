@@ -1,0 +1,46 @@
+name: AVE reader / private config format check
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ave-reader-config-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  statuses: write
+jobs:
+  validate:
+    if: github.repository == 'initial2024/avenqir-site' && github.ref == 'refs/heads/main' && github.actor == 'initial2024'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate configuration privately (no FTP or DB)
+        env:
+          AVE_READER_CONFIG_JSON: ${{ secrets.AVE_READER_CONFIG_JSON }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os,sys,json,urllib.request
+          sys.path.insert(0,'reader-release/activation')
+          from activate_public import check_config_format,guarded_config,ConfigFormatError
+          e=os.environ
+          code='PASS'
+          try:
+              raw=e.get('AVE_READER_CONFIG_JSON','')
+              check_config_format(raw)
+              guarded_config(raw)
+          except ConfigFormatError as exc:
+              code=str(exc)
+          except Exception:
+              code='CONFIG_BUILD_ERROR'
+          print('CONFIG_FORMAT_RESULT',code,flush=True)
+          state='success' if code=='PASS' else 'failure'
+          data={'state':state,'context':'ave-reader/config-format','description':code,'target_url':e['GITHUB_SERVER_URL']+'/'+e['GITHUB_REPOSITORY']+'/actions/runs/'+e['GITHUB_RUN_ID']}
+          req=urllib.request.Request('https://api.github.com/repos/'+e['GITHUB_REPOSITORY']+'/statuses/'+e['GITHUB_SHA'],data=json.dumps(data).encode(),headers={'Authorization':'Bearer '+e['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'},method='POST')
+          with urllib.request.urlopen(req,timeout=20) as res:print('CONFIG_FORMAT_RECEIPT_HTTP',res.status)
+          if code!='PASS':sys.exit(1)
+          PY
