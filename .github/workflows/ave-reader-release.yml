@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/ave-reader-release.yml'
+      - 'reader-release/v4/**'
   workflow_dispatch:
     inputs:
       phase:
