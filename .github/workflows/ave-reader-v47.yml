@@ -20,8 +20,24 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Validate Python syntax before building PHP / JavaScript
+        run: python3 -m py_compile reader-release/v47/deploy_public.py
       - name: Validate candidate PHP and JavaScript
         run: python3 reader-release/v47/deploy_public.py
+      - name: Publish sanitized validation receipt
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFY_STATUS: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request
+          e=os.environ
+          state={'success':'success','failure':'failure','cancelled':'error'}.get(e['VERIFY_STATUS'],'error')
+          data={'state':state,'context':'ave-reader/v47-verify','description':'Python/PHP/JS verification '+state,'target_url':e['GITHUB_SERVER_URL']+'/'+e['GITHUB_REPOSITORY']+'/actions/runs/'+e['GITHUB_RUN_ID']}
+          req=urllib.request.Request('https://api.github.com/repos/'+e['GITHUB_REPOSITORY']+'/statuses/'+e['GITHUB_SHA'],data=json.dumps(data).encode(),headers={'Authorization':'Bearer '+e['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'},method='POST')
+          with urllib.request.urlopen(req,timeout=20) as res:print('V47_VERIFY_RECEIPT_HTTP',res.status)
+          PY
   deploy:
     needs: verify
     if: >-
