@@ -23,17 +23,15 @@ def program():
     $authHeader=($std!==''&&$alt!==''&&!hash_equals($std,$alt))?'':($std!==''?$std:$alt);
     $_SERVER['HTTP_AUTHORIZATION']=$authHeader;
 """
-    api=one(api,b"    try{AveReader\\Http::authenticate(",auth+b"    try{AveReader\\Http::authenticate(")
-    api=one(api,b"$_SERVER['HTTP_AUTHORIZATION']??''",$REPLACE_HERE)
+    api=one(api,b"    try{AveReader\\Http::authenticate($cfg['tokens'],$_SERVER['HTTP_AUTHORIZATION']??'');}",
+            auth+b"    try{AveReader\\Http::authenticate($cfg['tokens'],$authHeader);}")
     php=one(v47['reader-v47.php'],b'src="reader-v47.js"',b'src="reader-v48.js"')
     php=one(php,b'/reader-diagnostic-v47.php',b'/reader-auth-check-v48.php')
     js=v47['reader-v47.js']
     js=one(js,b"fetch('reader-api-v44.php'",b"fetch('reader-api-v48.php'")
     js=one(js,b"'Authorization':'Bearer '+token}",b"'Authorization':'Bearer '+token,'X-Ave-Reader-Authorization':'Bearer '+token}")
     js=one(js,b"const value=$('token').value.trim();reset();token=value;",("const value=$('token').value.trim();if(!/^[a-f0-9]{64}$/.test(value)){$('identity').textContent='请粘贴完整64位角色令牌（learner 用于日常学习）。';$('token').value='';return;}reset();token=value;").encode('utf-8'))
-    js=one(js,b"throw Error(j.error||",("throw Error(j.error==='AUTH_REQUIRED'?'令牌未通过认证：请核对完整64位令牌；如持续失败请打开 V4.8 身份诊断。':(j.error||").encode('utf-8'))
-    # Preserve source-level error expression precedence after the targeted prefix edit.
-    js=one(js,b"||'\\xe8\\xaf\\xb7\\xe6\\xb1\\x82\\xe5\\xa4\\xb1\\xe8\\xb4\\xa5');return j.data",b"||'\\xe8\\xaf\\xb7\\xe6\\xb1\\x82\\xe5\\xa4\\xb1\\xe8\\xb4\\xa5'));return j.data")
+    js=one(js,b"$('identity').textContent=e.message;",("$('identity').textContent=e.message==='AUTH_REQUIRED'?'身份校验失败：请检查完整64位令牌，或使用 V4.8 诊断。':e.message;").encode('utf-8'))
     return {
         'reader-api-v48.php':api,
         'reader-v48.php':php,
