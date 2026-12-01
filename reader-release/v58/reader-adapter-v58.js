@@ -1,0 +1,453 @@
+'use strict';
+(function(){
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,Number.isFinite(+n)?+n:a));
+const iso=x=>typeof x==='string'&&!Number.isNaN(Date.parse(x))?x:null;
+function blankProgress() {
+  return {marks:[],qMarks:[],studyItems:[],answers:{},responses:{},confidence:{},startedAt:null,reading:{elapsedMs:0,runningSince:null},qTimers:{},paragraphMs:{},evidence:[],activeQuestion:1};
+}
+function questionKind(q){return q&&q.kind==="text"?"text":"choice"}
+function normalizeProgress(input, old, questions, pCount) {
+  input = input && typeof input === "object" ? input : {};
+  old = old && typeof old === "object" ? old : blankProgress();
+  questions = Array.isArray(questions) ? questions : [];
+  const qCount=questions.length,out=blankProgress();
+  out.startedAt = iso(old.startedAt) || iso(input.startedAt);
+
+  const marks = Array.isArray(input.marks) ? input.marks : (Array.isArray(old.marks) ? old.marks : []);
+  out.marks = marks.slice(0,300).filter(m =>
+    m && Number.isInteger(m.p) && m.p>=0 && m.p<pCount &&
+    Number.isInteger(m.s) && Number.isInteger(m.e) && m.s>=0 && m.e>m.s &&
+    ["core","logic","prep","hard","center"].includes(m.k)
+  ).map(m=>({p:m.p,s:m.s,e:m.e,k:m.k,t:Number.isFinite(+m.t)?+m.t:0}));
+
+  const qMarks = Array.isArray(input.qMarks) ? input.qMarks : (Array.isArray(old.qMarks) ? old.qMarks : []);
+  out.qMarks=qMarks.slice(0,400).filter(m=>{
+    if(!m||!Number.isInteger(m.q)||m.q<1||m.q>qCount||!["prompt","A","B","C","D"].includes(m.field)||!["core","logic","prep","hard","center"].includes(m.k)||!Number.isInteger(m.s)||!Number.isInteger(m.e)||m.s<0||m.e<=m.s)return false;
+    const q=questions[m.q-1]||{},text=m.field==="prompt"?(q.prompt||""):(q.options?.[m.field]||"");
+    return m.e<=String(text).length;
+  }).map(m=>({q:m.q,field:m.field,s:m.s,e:m.e,k:m.k,t:Number.isFinite(+m.t)?+m.t:0}));
+
+  const study = Array.isArray(input.studyItems) ? input.studyItems : (Array.isArray(old.studyItems) ? old.studyItems : []);
+  out.studyItems=study.slice(0,300).filter(m=>{
+    if(!m||!["vocab","phrase"].includes(m.type)||!["passage","question"].includes(m.scope)||!Number.isInteger(m.s)||!Number.isInteger(m.e)||m.s<0||m.e<=m.s)return false;
+    if(m.scope==="passage")return Number.isInteger(m.p)&&m.p>=0&&m.p<pCount&&m.e<=String(m.passageText||"").length?true:(Number.isInteger(m.p)&&m.p>=0&&m.p<pCount);
+    if(!Number.isInteger(m.q)||m.q<1||m.q>qCount||!["prompt","A","B","C","D"].includes(m.field))return false;
+    const q=questions[m.q-1]||{},text=m.field==="prompt"?(q.prompt||""):(q.options?.[m.field]||"");return m.e<=String(text).length;
+  }).map(m=>m.scope==="passage"?({type:m.type,scope:"passage",p:m.p,s:m.s,e:m.e,group:typeof m.group==="string"?m.group.slice(0,64):"",t:Number.isFinite(+m.t)?+m.t:0}):({type:m.type,scope:"question",q:m.q,field:m.field,s:m.s,e:m.e,group:typeof m.group==="string"?m.group.slice(0,64):"",t:Number.isFinite(+m.t)?+m.t:0}));
+
+  const ans = input.answers && typeof input.answers==="object" ? input.answers : (old.answers||{});
+  for(const [k,v] of Object.entries(ans)){const n=+k;if(Number.isInteger(n)&&n>=1&&n<=qCount&&questionKind(questions[n-1])==="choice"&&["A","B","C","D"].includes(v))out.answers[k]=v}
+
+  const rsp = input.responses && typeof input.responses==="object" ? input.responses : (old.responses||{});
+  for(const [k,v] of Object.entries(rsp)){const n=+k;if(Number.isInteger(n)&&n>=1&&n<=qCount&&questionKind(questions[n-1])==="text"&&typeof v==="string")out.responses[k]=v.slice(0,12000)}
+
+  const conf = input.confidence && typeof input.confidence==="object" ? input.confidence : (old.confidence||{});
+  for(const [k,v] of Object.entries(conf)){const n=+k,c=+v;if(Number.isInteger(n)&&n>=1&&n<=qCount&&[1,2,3].includes(c))out.confidence[k]=c}
+
+  const rd = input.reading && typeof input.reading==="object" ? input.reading : (old.reading||{});
+  out.reading={elapsedMs:clamp(rd.elapsedMs,0,43200000),runningSince:iso(rd.runningSince)};
+
+  const qt = input.qTimers && typeof input.qTimers==="object" ? input.qTimers : (old.qTimers||{});
+  for(const [k,t] of Object.entries(qt)){
+    const n=+k;if(!Number.isInteger(n)||n<1||n>qCount||!t||typeof t!=="object")continue;
+    out.qTimers[k]={startedAt:iso(t.startedAt),elapsedMs:clamp(t.elapsedMs,0,21600000),runningSince:iso(t.runningSince),
+      firstCompleteMs:t.firstCompleteMs==null?null:clamp(t.firstCompleteMs,0,21600000),completedAt:iso(t.completedAt),
+      revisionCount:Math.floor(clamp(t.revisionCount,0,100))};
+  }
+
+  const pm = input.paragraphMs && typeof input.paragraphMs==="object" ? input.paragraphMs : (old.paragraphMs||{});
+  for(const [k,v] of Object.entries(pm)){const p=+k;if(Number.isInteger(p)&&p>=0&&p<pCount)out.paragraphMs[k]=clamp(v,0,43200000)}
+
+  const ev = Array.isArray(input.evidence) ? input.evidence : (Array.isArray(old.evidence)?old.evidence:[]);
+  out.evidence = ev.slice(0,120).filter(e =>
+    e && Number.isInteger(e.q) && e.q>=1 && e.q<=qCount &&
+    ["general","A","B","C","D"].includes(e.target) &&
+    Number.isInteger(e.p) && e.p>=0 && e.p<pCount &&
+    Number.isInteger(e.s) && Number.isInteger(e.e) && e.s>=0 && e.e>e.s
+  ).map(e=>({q:e.q,target:e.target,p:e.p,s:e.s,e:e.e,group:typeof e.group==="string"?e.group.slice(0,64):"",t:Number.isFinite(+e.t)?+e.t:0}));
+
+  out.activeQuestion=Math.floor(clamp(input.activeQuestion??old.activeQuestion??1,1,Math.max(1,qCount)));
+  return out;
+}
+
+function dwellDiagnostics(progress,pCount){
+  const rows=[];for(let p=0;p<pCount;p++)rows.push({paragraph:p+1,ms:Number(progress.paragraphMs?.[String(p)]||0)});
+  const nz=rows.map(r=>r.ms).filter(Boolean).sort((a,b)=>a-b),median=nz.length?nz[Math.floor(nz.length/2)]:0,threshold=Math.max(45000,median*1.5);
+  const hard=new Set((progress.marks||[]).filter(m=>m.k==="hard").map(m=>m.p+1));
+  return rows.sort((a,b)=>b.ms-a.ms).slice(0,3).map(r=>({...r,highDwell:r.ms>=threshold&&r.ms>=45000,hardMarked:hard.has(r.paragraph),
+    priority:r.ms>=threshold&&r.ms>=45000&&hard.has(r.paragraph)?"high":r.ms>=threshold&&r.ms>=45000?"candidate":hard.has(r.paragraph)?"manual":"normal"}));
+}
+
+function signalRanges(text,specs){
+  text=String(text||"");const low=text.toLowerCase(),out=[];
+  for(const spec of specs){
+    const term=spec[0].toLowerCase(),category=spec[1];let from=0;
+    while(true){const i=low.indexOf(term,from);if(i<0)break;
+      const before=i===0?" ":low[i-1],after=i+term.length>=low.length?" ":low[i+term.length];
+      const needsBoundary=/^[a-z]/.test(term)&&/[a-z]$/.test(term);
+      if(!needsBoundary||(!/[a-z]/.test(before)&&!/[a-z]/.test(after)))out.push({term:text.slice(i,i+term.length),norm:term,category,s:i,e:i+term.length});
+      from=i+Math.max(1,term.length);
+    }
+  }
+  return out.sort((x,y)=>x.s-y.s||x.e-y.e);
+}
+function markCounts(marks){
+  const c={core:0,logic:0,hard:0,total:0};for(const m of marks||[]){if(c[m.k]!=null)c[m.k]++;c.total++}return c;
+}
+function signalDiagnostics(text,marks,specs){
+  return signalRanges(text,specs).map(sig=>{
+    const hits=(marks||[]).filter(m=>Math.max(m.s,sig.s)<Math.min(m.e,sig.e));
+    return {term:sig.term,category:sig.category,marked:hits.length>0,markKinds:[...new Set(hits.map(h=>h.k))]};
+  });
+}
+function questionAttention(q,index,progress,correct,user){
+  const qn=index+1,all=(progress.qMarks||[]).filter(m=>m.q===qn);
+  const promptMarks=all.filter(m=>m.field==="prompt"),fields={};
+  for(const f of ["A","B","C","D"])fields[f]=all.filter(m=>m.field===f);
+  const promptSpecs=[
+    ["not","negation"],["except","negation"],["least","negation"],
+    ["most likely","scope"],["mainly","scope"],["primarily","scope"],["best","scope"],["most","scope"],
+    ["infer","reasoning"],["inferred","reasoning"],["imply","reasoning"],["implied","reasoning"],["suggest","reasoning"],["suggested","reasoning"],
+    ["attitude","task"],["purpose","task"],["function","task"],["closest in meaning","task"],["according to","task"]
+  ];
+  const optionSpecs=[
+    ["always","absolute"],["never","absolute"],["completely","absolute"],["entirely","absolute"],["solely","absolute"],
+    ["only","absolute"],["all","absolute"],["none","absolute"],["must","absolute"],["impossible","absolute"],["incapable","absolute"],
+    ["generally","scope"],["mainly","scope"],["substantially","scope"]
+  ];
+  const promptSignals=signalDiagnostics(q.prompt||"",promptMarks,promptSpecs);
+  const optionSignals={};
+  for(const f of ["A","B","C","D"])optionSignals[f]=signalDiagnostics(q.options?.[f]||"",fields[f],optionSpecs);
+  const missedPromptSignals=promptSignals.filter(x=>!x.marked);
+  const selectedMarks=fields[user]||[],correctMarks=fields[correct]||[];
+  const hardPrompt=promptMarks.some(m=>m.k==="hard");
+  const hardOptions=["A","B","C","D"].filter(f=>fields[f].some(m=>m.k==="hard"));
+  const highInvestmentWrong=!!(user&&correct&&user!==correct&&selectedMarks.some(m=>m.k==="core"||m.k==="logic"));
+  const unmarkedAbsoluteInSelected=(optionSignals[user]||[]).filter(x=>x.category==="absolute"&&!x.marked);
+  return {
+    prompt:markCounts(promptMarks),
+    options:Object.fromEntries(["A","B","C","D"].map(f=>[f,markCounts(fields[f])])),
+    promptSignals,
+    missedPromptSignals,
+    optionSignals,
+    selectedOption:user||"",
+    selectedOptionMarks:markCounts(selectedMarks),
+    correctOptionMarks:markCounts(correctMarks),
+    hardPrompt,hardOptions,highInvestmentWrong,unmarkedAbsoluteInSelected
+  };
+}
+function studyReviewFor(x){
+  const items=x.progress?.studyItems||[],questions=Array.isArray(x.questions)?x.questions:[],passage=Array.isArray(x.passage)?x.passage:[],seen=new Set(),out=[];
+  for(const m of items){
+    const gid=m.group||[m.type,m.scope,m.p??"",m.q??"",m.field??"",m.s,m.e].join(":");
+    if(seen.has(gid))continue;seen.add(gid);
+    if(m.scope==="question"){
+      const q=questions[(m.q||1)-1]||{},text=m.field==="prompt"?(q.prompt||""):(q.options?.[m.field]||"");
+      out.push({type:m.type,location:"Q"+m.q+" "+(m.field==="prompt"?"题干":m.field+"项"),text:String(text).slice(m.s,m.e)});
+      continue;
+    }
+    const segs=items.filter(z=>(z.group||"")===gid&&z.scope==="passage").sort((a,b)=>a.p-b.p||a.s-b.s);
+    if(segs.length){
+      const text=segs.map(z=>String(passage[z.p]||"").slice(z.s,z.e)).join(segs.length>1?" … ":"");
+      out.push({type:m.type,location:segs.length>1?("P"+(segs[0].p+1)+"–P"+(segs[segs.length-1].p+1)):("P"+(m.p+1)),text});
+    }
+  }
+  return out.slice(0,100);
+}
+function resultFor(x){
+  const sol=x.solution||{},questions=Array.isArray(x.questions)?x.questions:[],objective=questions.map((q,i)=>({q,i})).filter(z=>questionKind(z.q)==="choice"&&sol.answers?.[String(z.i+1)]);
+  const attentionSummary={promptSignals:0,promptSignalsMarked:0,missedCueQuestions:[],highInvestmentWrong:[],hardPromptQuestions:[],hardOptionQuestions:[]};
+  const analysis=questions.map((q,i)=>{
+    const n=String(i+1),e=(sol.explanations||{})[n]||{},kind=questionKind(q),correct=kind==="choice"?(sol.answers||{})[n]||"":"",user=kind==="choice"?(x.progress?.answers?.[n]||""):(x.progress?.responses?.[n]||"");
+    const ev=(x.progress?.evidence||[]).filter(v=>v.q===i+1),expected=Array.isArray(e.paragraphs)?e.paragraphs.filter(Number.isInteger):[];
+    const choice=x.progress?.answers?.[n]||"",userParas=[...new Set(ev.filter(v=>v.target==="general"||v.target===choice).map(v=>v.p+1))],t=x.progress?.qTimers?.[n]||{};
+    const attention=kind==="choice"?questionAttention(q,i,x.progress||blankProgress(),correct,user):null;
+    if(attention){
+      attentionSummary.promptSignals+=attention.promptSignals.length;
+      attentionSummary.promptSignalsMarked+=attention.promptSignals.filter(z=>z.marked).length;
+      if(attention.missedPromptSignals.length)attentionSummary.missedCueQuestions.push(i+1);
+      if(attention.highInvestmentWrong)attentionSummary.highInvestmentWrong.push(i+1);
+      if(attention.hardPrompt)attentionSummary.hardPromptQuestions.push(i+1);
+      if(attention.hardOptions.length)attentionSummary.hardOptionQuestions.push(i+1);
+    }
+    return {kind,questionType:q.questionType||"",difficultyLevel:q.difficultyLevel??null,difficultyReason:q.difficultyReason||"",correct,user,confidence:x.progress?.confidence?.[n]||null,evidence:e.evidence||"",evidenceZh:e.evidenceZh||"",why:e.why||"",wrong:e.wrong||{},skill:e.skill||"",referenceAnswer:e.referenceAnswer||"",optionEvidence:e.optionEvidence&&typeof e.optionEvidence==="object"?e.optionEvidence:{},rubric:Array.isArray(e.rubric)?e.rubric:[],
+      expectedParagraphs:expected,userEvidenceParagraphs:userParas,evidenceHit:expected.length?userParas.some(p=>expected.includes(p)):null,firstAnswerMs:t.firstCompleteMs??null,revisions:t.revisionCount||0,attention};
+  });
+  const objectiveScore=objective.reduce((z,o)=>z+(x.progress?.answers?.[String(o.i+1)]===sol.answers?.[String(o.i+1)]),0);
+  return {score:objectiveScore,objectiveTotal:objective.length,completedAt:x.completedAt,expiresAt:x.expiresAt,reviewedAt:x.reviewedAt||null,analysis,vocab:sol.vocab||[],phrases:sol.phrases||[],highFrequencyWords:sol.highFrequencyWords||[],sentencePatterns:sol.sentencePatterns||[],memoryRecommendations:sol.memoryRecommendations||[],sentences:sol.sentences||[],recap:sol.recap||"",
+    diagnostics:{readingMs:x.progress?.reading?.elapsedMs||0,paragraphTop:dwellDiagnostics(x.progress||blankProgress(),(x.passage||[]).length),questionAttention:attentionSummary},studyReview:studyReviewFor(x)};
+}
+
+const LETTERS=['A','B','C','D'];
+function layout(article){
+ if(typeof article!=='string'||!article.trim()||article.length>20000)throw Error('文章格式错误');
+ const parts=[],re=/\r?\n[ \t]*\r?\n/g;let at=0,m;
+ while((m=re.exec(article))){if(m.index>at)parts.push({text:article.slice(at,m.index),offset:at});at=m.index+m[0].length;}
+ if(at<article.length)parts.push({text:article.slice(at),offset:at});
+ return parts;
+}
+function localSpan(article,parts,span){
+ if(!span||!Number.isInteger(span.start)||!Number.isInteger(span.end)||span.start<0||span.end<=span.start)return null;
+ const chars=Array.from(article);if(span.end>chars.length||chars.slice(span.start,span.end).join('')!==span.quote)return null;
+ const s=chars.slice(0,span.start).join('').length,e=chars.slice(0,span.end).join('').length;
+ const p=parts.findIndex(x=>s>=x.offset&&e<=x.offset+x.text.length);
+ return p<0?null:{p,s:s-parts[p].offset,e:e-parts[p].offset};
+}
+function globalSpan(article,parts,m){
+ const p=parts[m?.p];if(!p||!Number.isInteger(m.s)||!Number.isInteger(m.e)||m.s<0||m.e<=m.s||m.e>p.text.length)return null;
+ const quote=p.text.slice(m.s,m.e),start=Array.from(article.slice(0,p.offset+m.s)).length,end=start+Array.from(quote).length;
+ return end-start<=1000?{start,end,quote}:null;
+}
+function readPacket(packet,completed){
+ if(!packet||typeof packet.id!=='string'||!/^[A-Za-z0-9_-]{16,80}$/.test(packet.id)||packet.exam!=='english_1'||packet.kind!=='reading'||!['L3','L4','L5'].includes(packet.difficulty)||!Array.isArray(packet.questions)||packet.questions.length!==5)throw Error('题包结构错误');
+ const parts=layout(packet.article),questions=packet.questions.map((q,i)=>{
+  if(q.id!==i+1||typeof q.stem!=='string'||!LETTERS.every(k=>typeof q.options?.[k]==='string'))throw Error('题目结构错误');
+  const out={kind:'choice',questionType:q.type,prompt:q.stem,options:Object.fromEntries(LETTERS.map(k=>[k,q.options[k]])),difficultyLevel:Number(packet.difficulty[1])};
+  const v=localSpan(packet.article,parts,q.wordTarget);if(v)out.wordTarget=v;
+  if(completed){if(typeof q.promptZh==='string')out.promptZh=q.promptZh;if(q.optionsZh&&typeof q.optionsZh==='object')out.optionsZh=Object.fromEntries(LETTERS.map(k=>[k,String(q.optionsZh[k]||'')]));}
+  return out;
+ });
+ const translations=parts.map(()=>[]);
+ if(completed&&Array.isArray(packet.sentences))for(const sentence of packet.sentences){const loc=localSpan(packet.article,parts,sentence);if(loc&&typeof sentence.zh==='string')translations[loc.p].push(sentence.zh);}
+ return {id:packet.id,title:String(packet.title||'英语一阅读'),exerciseType:'reading',source:{media:String(packet.source?.publisher||'训练材料'),date:String(packet.source?.date||'')},passage:parts.map(p=>p.text),questions,sentenceTranslations:completed?translations:[],wordCount:(packet.article.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g)||[]).length,difficulty:'English I '+packet.difficulty,difficultyLevel:Number(packet.difficulty[1]),completedAt:null};
+}
+function solutionFor(packet){
+ const parts=layout(packet.article),answers={},explanations={};
+ for(const q of packet.questions){
+  if(!LETTERS.includes(q.answer)||!LETTERS.every(k=>typeof q.analysis?.[k]==='string')||!localSpan(packet.article,parts,q.evidence))throw Error('正式解析结构错误');
+  answers[q.id]=q.answer;
+  const loc=localSpan(packet.article,parts,q.evidence);
+  const matching=(packet.sentences||[]).find(s=>s.quote===q.evidence.quote&&s.start===q.evidence.start&&s.end===q.evidence.end);
+  const opt={};for(const k of LETTERS){const raw=q.optionEvidence?.[k];if(raw&&localSpan(packet.article,parts,raw))opt[k]={evidence:raw.quote};}
+  explanations[q.id]={evidence:q.evidence.quote,evidenceZh:matching?.zh||'',why:q.analysis[q.answer],wrong:Object.fromEntries(LETTERS.filter(k=>k!==q.answer).map(k=>[k,q.analysis[k]])),paragraphs:[loc.p+1],optionEvidence:opt};
+ }
+ return {answers,explanations,vocab:(packet.vocabulary||[]).map(v=>String(v.word)+' — '+String(v.zh)),phrases:Array.isArray(packet.phrases)?packet.phrases:[],highFrequencyWords:[],sentencePatterns:[],memoryRecommendations:[],recap:''};
+}
+function normalized(p,packet){
+ const x=readPacket(packet,false),n=normalizeProgress(p,blankProgress(),x.questions,x.passage.length);
+ n.marks=n.marks.filter(m=>m.e<=x.passage[m.p].length);
+ n.evidence=n.evidence.filter(m=>m.e<=x.passage[m.p].length);
+ n.studyItems=n.studyItems.filter(m=>m.scope!=='passage'||m.e<=x.passage[m.p].length);
+ n.reading.runningSince=null;for(const t of Object.values(n.qTimers))t.runningSince=null;
+ return n;
+}
+function serverMarks(packet,p){
+ const parts=layout(packet.article),out={};
+ for(let q=1;q<=5;q++){
+  const selected=p.answers[q],rows=p.evidence.filter(m=>m.q===q&&(m.target==='general'||m.target===selected));
+  rows.sort((a,b)=>Number(b.target===selected)-Number(a.target===selected)||a.p-b.p||a.s-b.s);
+  for(const m of rows){const s=globalSpan(packet.article,parts,m);if(s){out[q]=s;break;}}
+ }return out;
+}
+function mappedResult(packet,p,completed,reviewed){
+ const x=readPacket(packet,true);x.solution=solutionFor(packet);x.progress=p;x.completedAt=completed||true;x.reviewedAt=reviewed||null;x.expiresAt=null;
+ const result=resultFor(x);
+ for(const a of result.analysis)if(!a.userEvidenceParagraphs.length)a.evidenceHit=null;
+ return result;
+}
+function describeStatus(status,today){
+ if(typeof status?.history_verified!=='boolean'||!['L3','L4','L5'].includes(status.level)||!status.inventory||!status.decision)throw Error('主机状态结构异常');
+ const d=status.decision,latest=status.latest, counts=status.inventory;
+ const n=['L3','L4','L5'].reduce((s,k)=>{if(!Number.isInteger(counts[k])||counts[k]<0)throw Error('库存结构异常');return s+counts[k];},0);
+ const names={AUTHORITATIVE_HISTORY_UNVERIFIED:'历史学习记录尚未核验，正式发卷锁定。',UNFINISHED_EXISTING:'有未完成的正式练习，先完成作答或复盘。',ALREADY_ISSUED_TODAY:'今天已发过正式试卷。',LOW_SCORE:'需先完成低分专项纠错。',NO_APPROVED_MATCH:'当前难度没有通过独立审校的待发题包。',HISTORY_INVALID:'历史记录异常，暂停发卷。',SCORE_INVALID:'历史成绩异常，暂停发卷。',CONFIG_INVALID:'主机发卷配置异常。',DATE_INVALID:'服务器日期异常。',HOLD_COOLDOWN:'未达到发卷间隔。',HOLD_QUOTA:'已达到滚动周期训练上限。'};
+ const reason=!status.history_verified?names.AUTHORITATIVE_HISTORY_UNVERIFIED:d.action==='ISSUE_PROPOSAL'?'已存在合格候选，但尚未取得正式发卷回执。':(names[d.reason]||'正式发卷状态：'+String(d.action||'UNKNOWN')+' / '+String(d.reason||'未返回原因'));
+ if(latest!==null&&latest!==undefined&&(!latest.id||!['issued','submitted','reviewed'].includes(latest.state)||typeof latest.issued_date!=='string'))throw Error('正式卷状态异常');
+ return {reason,stock:n,latest:latest||null,issuedToday:!!latest&&latest.issued_date===today,level:status.level,canOpen:!!latest};
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={layout,localSpan,globalSpan,readPacket,normalized,serverMarks,mappedResult,describeStatus};return;}
+const $=id=>document.getElementById(id);
+let token='',sso=false,packet=null,legacy=null,officialState='',completed=null,reviewed=null,pending=false,chain=Promise.resolve(),mounted=false,latest=null;
+// Preserve V5.2 official drafts only; never read public or candidate keys.
+const key=()=> 'ave-unified-v52:official:'+packet.id;
+function stored(){try{return JSON.parse(localStorage.getItem(key())||'null')}catch{return null}}
+function saveLocal(p){
+ try{localStorage.setItem(key(),JSON.stringify({progress:p,completed,reviewed,pending}));return true;}catch{throw Error('完整勾画本机保存失败，请勿关闭页面');}
+}
+async function sessionCall(action,fields={}){
+ const r=await fetch('/reader-sso-v58.php',{method:'POST',headers:{'Content-Type':'application/json','X-Ave-Reader-Session':'v57'},body:JSON.stringify({action,...fields}),credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)});
+ if(!(r.headers.get('content-type')||'').toLowerCase().includes('application/json'))throw Error('HOST_NON_JSON');
+ const j=await r.json();if(!r.ok||j.ok!==true){if(j.error==='SESSION_EXPIRED')sso=false;throw Error(j.error||'SESSION_REJECTED')}return j.data;
+}
+async function sessionResponse(action,fields={}){
+ const data=await sessionCall(action,fields);
+ return new Response(JSON.stringify({ok:true,data}),{status:200,headers:{'Content-Type':'application/json'}});
+}
+async function service(op,data={}){
+ if(sso)return sessionCall('api',{op,data});
+ if(!token)throw Error('AUTH_REQUIRED');
+ const header='Bearer '+token;
+ const r=await fetch('/reader-api-v48.php',{method:'POST',headers:{'Content-Type':'application/json','Authorization':header,'X-Ave-Reader-Authorization':header},body:JSON.stringify({op,data}),credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)});
+ if(!(r.headers.get('content-type')||'').toLowerCase().includes('application/json'))throw Error('主机没有返回 JSON（HTTP '+r.status+'）');
+ const d=await r.json();if(!r.ok||d.ok!==true)throw Error(d.error||'HTTP '+r.status);return d.data;
+}
+function mergeRecordMarks(p,marks){
+ const parts=layout(packet.article);
+ for(const [q,m] of Object.entries(marks||{})){const loc=localSpan(packet.article,parts,m);if(loc&&!p.evidence.some(e=>e.q===+q&&e.p===loc.p&&e.s===loc.s&&e.e===loc.e))p.evidence.push({...loc,q:+q,target:'general',t:0});}
+ return p;
+}
+function prepare(p,full){
+ legacy=readPacket(packet,full);legacy.progress=p;legacy.completedAt=completed;legacy.expiresAt=null;
+ if(full){const result=mappedResult(packet,p,completed,reviewed);legacy.result=result;}
+}
+function hydrateResult(data,p){
+ if(!data?.packet||data.packet.id!==packet.id||!data.record||!['submitted','reviewed'].includes(data.record.state))throw Error('主机交卷结果未确认');
+ packet=data.packet;officialState=data.record.state;completed=data.record.completedAt||data.record.completed_at||true;
+ if(data.record.state==='reviewed'&&!reviewed)reviewed=data.record.reviewedAt||data.record.reviewed_at||true;
+ p=normalized(p,packet);p.answers=data.record.answers||{};mergeRecordMarks(p,data.record.evidence_marks);
+ const result=mappedResult(packet,p,completed,reviewed);
+ if(!Number.isInteger(data.record.score)||result.score!==data.record.score)throw Error('主机评分与解析不一致');
+ const fresh=readPacket(packet,true);Object.assign(legacy||{},fresh,{progress:p,completedAt:completed,expiresAt:null,result});if(!legacy)legacy={...fresh,progress:p,completedAt:completed,expiresAt:null,result};pending=false;saveLocal(p);return result;
+}
+async function writeOfficial(p){
+ if(officialState!=='issued')throw Error('正式试卷已交卷');
+ const a=await service('save',{id:packet.id,answers:p.answers});if(a?.saved!==true)throw Error('服务器未确认答案保存');
+ const b=await service('evidence_save',{id:packet.id,marks:serverMarks(packet,p)});if(b?.saved!==true)throw Error('服务器未确认依据保存');
+ pending=false;saveLocal(p);
+}
+function request(path,options={}){
+ if((!token&&!sso)||!packet||!legacy)return Promise.reject(Error('AUTH_REQUIRED'));
+ if(path==='/api/ave-current')return Promise.resolve({exercise:legacy,...(legacy.result?{result:legacy.result}:{})});
+ const action=String(path).match(/^\/api\/ave-current\/(save|annotations|submit|reviewed)$/)?.[1];if(!action||options.method!=='POST')return Promise.reject(Error('不支持的阅读操作'));
+ let input;try{input=JSON.parse(options.body||'{}')}catch{return Promise.reject(Error('请求格式错误'))}
+ const op=async()=>{
+  let p=normalized(action==='annotations'?{...legacy.progress,...input}:input.progress||legacy.progress,packet);
+  if(action==='reviewed'){
+   if(!completed)throw Error('必须先交卷');
+   reviewed=new Date().toISOString();saveLocal(p);return {reviewedAt:reviewed};
+  }
+  if(action==='annotations'){
+   if(!completed)throw Error('尚未交卷');
+   p.answers={...legacy.progress.answers};legacy.progress=p;saveLocal(p);return {saved:true};
+  }
+  if(completed)throw Error('试卷已交卷，不允许更改答案');
+  // Original UI owns its in-memory progress; normalize a detached snapshot for persistence.
+  pending=true;saveLocal(p);
+  if(action==='save'){await writeOfficial(p);return {saved:true}}
+  if(Object.keys(p.answers).length!==5||![1,2,3,4,5].every(n=>LETTERS.includes(p.answers[n])))throw Error('请完成五道题');
+  await writeOfficial(p);
+  const receipt=await service('submit',{id:packet.id,answers:p.answers});
+  if(receipt?.submitted!==true)throw Error('主机未确认交卷');
+  officialState='submitted';const result=await service('result',{id:packet.id});return hydrateResult(result,p);
+ };
+ const next=chain.then(op);chain=next.catch(()=>{});return next;
+}
+window.AvePort={request};
+function installFontControls(){
+ const sizes=[18,20,21,23,25,27],key='ave-private-reading-font-v54';
+ let value=21;try{const s=Number(localStorage.getItem(key));if(sizes.includes(s))value=s;}catch{}
+ function apply(){document.documentElement.dataset.aveSize=String(value);for(const base of ['ave-font','ave-qfont']){$(base+'-value').textContent=String(value);$(base+'-down').disabled=value===sizes[0];$(base+'-up').disabled=value===sizes[sizes.length-1];}try{localStorage.setItem(key,String(value));}catch{}}
+ for(const base of ['ave-font','ave-qfont']){$(base+'-down').onclick=()=>{value=sizes[Math.max(0,sizes.indexOf(value)-1)];apply()};$(base+'-up').onclick=()=>{value=sizes[Math.min(sizes.length-1,sizes.indexOf(value)+1)];apply()};}
+ apply();
+}
+function mount(){
+ if(mounted)throw Error('阅读工作区已打开');mounted=true;
+ const workspace=$('ave-workspace'),note=document.createElement('details');note.id='ave-mode-note';
+ const summary=document.createElement('summary');summary.textContent='私人正式训练 · 保存说明';const explanation=document.createElement('p');explanation.textContent='答案与每题一段依据由 AVE 主机保存；多段勾画、信心、计时、词汇收藏在本机。复盘标记仅本机记录，评估员另行验收。';note.append(summary,explanation);
+ workspace.append(note,$('ave-legacy-template').content.cloneNode(true));
+ $('ave-home').hidden=true;workspace.hidden=false;installFontControls();
+ const back=document.getElementById('ave-return');if(back)back.addEventListener('click',e=>{if(!confirm('返回概览？请先确认页面显示已保存，正式登录会话将结束。'))e.preventDefault()});
+ const script=document.createElement('script');script.src='/reader-legacy-v54.js';script.onerror=()=>{note.textContent='原版阅读组件加载失败，请返回概览重新打开。'};document.body.append(script);
+}
+function todayShanghai(){
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const get=k=>parts.find(x=>x.type===k)?.value;
+ return get('year')+'-'+get('month')+'-'+get('day');
+}
+async function syncDeployedBank(){
+ const note=$('ave-bank-sync');note.textContent='正在核对部署题库…';
+ const auth='Bearer '+token;
+ try{
+  const r=sso?await sessionResponse('bank'):await fetch('/reader-bank-sync-v55.php',{method:'POST',headers:{'Content-Type':'application/json','Authorization':auth,'X-Ave-Reader-Authorization':auth},body:JSON.stringify({op:'sync_deployed_candidates'}),credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)});
+  if(!(r.headers.get('content-type')||'').toLowerCase().includes('application/json'))throw Error('HOST_NON_JSON');
+  const j=await r.json(),d=j.data;
+  if(!r.ok||j.ok!==true)throw Error(j.error||'SYNC_REJECTED');
+  if(d?.batch!=='20261201-bank-five-v1'||d.confirmed!==5||!Number.isInteger(d.imported)||d.imported<0||d.imported>5||d.status!=='candidate_inventory_only')throw Error('SYNC_RECEIPT_INVALID');
+  note.textContent='主机已确认 5 套候选题（本次新增 '+d.imported+' 套），待独立审校；不等于正式发卷。';
+ }catch(e){note.textContent='候选库存同步未确认：'+String(e.message).slice(0,100)+'。不影响已有正式练习。';}
+}
+async function syncReviewedPacket(){
+ const note=$('ave-review-sync');note.textContent='正在核对审校题包…';
+ try{
+  const auth='Bearer '+token,r=sso?await sessionResponse('review'):await fetch('/reader-review-sync-v56.php',{method:'POST',headers:{'Content-Type':'application/json','Authorization':auth,'X-Ave-Reader-Authorization':auth},body:JSON.stringify({op:'sync_reviewed_packet'}),credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)});
+  if(!(r.headers.get('content-type')||'').toLowerCase().includes('application/json'))throw Error('HOST_NON_JSON');
+  const j=await r.json(),d=j.data;if(!r.ok||j.ok!==true||d?.batch!=='20261201-literacy-revision-02'||d.approved!==1||![0,1].includes(d.newly_published))throw Error(j.error||'REVIEW_RECEIPT_INVALID');
+  note.textContent='主机已确认 1 套三模型独立审校合格题包（新增 '+d.newly_published+' 套）。正式发卷仍由历史与调度门禁决定。';
+ }catch(e){note.textContent='审校题包同步未确认：'+String(e.message).slice(0,100);}
+}
+async function uploadLegacyArchive(){
+ const input=$('ave-archive-file'),b=$('ave-archive-upload'),note=$('ave-archive-status'),file=input.files?.[0];
+ if(!file||(!token&&!sso)){note.textContent='请先登录并选择归档文件。';return}
+ if(file.size>120000){note.textContent='归档过大。';return}
+ if(!confirm('保存旧统计到私人 MySQL？不删除旧站，不覆盖正式历史。'))return;
+ b.disabled=true;
+ try{
+  const archive=JSON.parse(await file.text()),auth='Bearer '+token,r=sso?await sessionResponse('archive',{archive}):await fetch('/reader-history-archive-v56.php',{method:'POST',headers:{'Content-Type':'application/json','Authorization':auth,'X-Ave-Reader-Authorization':auth},body:JSON.stringify({op:'archive_legacy_stats',archive}),credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)});
+  if(!(r.headers.get('content-type')||'').toLowerCase().includes('application/json'))throw Error('HOST_NON_JSON');
+  const j=await r.json(),d=j.data;if(!r.ok||j.ok!==true||d?.stored!==true||d.scope!=='legacy_statistics_only')throw Error(j.error||'ARCHIVE_RECEIPT_INVALID');
+  note.textContent='归档成功：'+d.stat_records+' 条统计、'+d.snapshot_metadata+' 条试卷元数据；未改变历史核验。';input.value='';
+ }catch(e){note.textContent='归档未确认：'+String(e.message).slice(0,100);}
+ finally{b.disabled=false;}
+}
+async function refresh(){
+ const b=$('ave-refresh'),open=$('ave-open');b.disabled=true;open.disabled=true;latest=null;
+ $('ave-status').textContent='正在读取主机正式学情…';
+ try{
+  const data=describeStatus(await service('status'),todayShanghai());
+  latest=data.latest;$('ave-decision').textContent=(data.issuedToday?'今日已有正式卷。':'当前未确认今日新卷。')+' '+data.reason;
+  $('ave-stock').textContent='正式难度 '+data.level+'；审校合格未使用库存 '+data.stock+' 套。';
+  $('ave-latest').textContent=latest?'最近正式卷：'+latest.issued_date+' · '+({issued:'未交卷',submitted:'已交卷，待正式复盘',reviewed:'正式复盘已完成'}[latest.state])+(Number.isInteger(latest.score)?' · '+latest.score+'/5':''):'主机未返回正式试卷。';
+  open.disabled=!data.canOpen;open.textContent=latest?.state==='issued'?'继续正式试卷':latest?'查看最近正式卷与复盘':'暂无正式试卷';
+  $('ave-status').textContent='状态已由 AVE 主机确认。';
+ }catch(e){$('ave-status').textContent='学情读取失败：'+String(e.message).slice(0,200);$('ave-decision').textContent='未知，禁止推断今日发卷情况。';$('ave-latest').textContent='';$('ave-stock').textContent='';}
+ finally{b.disabled=false}
+}
+async function enterDashboard(){
+ $('ave-login').hidden=true;$('ave-passkey-entry').hidden=true;$('ave-dashboard').hidden=false;
+ await syncDeployedBank();await syncReviewedPacket();await refresh();
+}
+async function resumePasskey(){
+ const prefix='#ave-grant=',fragment=location.hash;
+ try{
+  if(fragment.startsWith(prefix)){
+   history.replaceState(null,'',location.pathname+location.search);
+   const grant=decodeURIComponent(fragment.slice(prefix.length));
+   await sessionCall('complete',{grant});
+  }
+  const session=await sessionCall('session');
+  if(session?.authenticated!==true)return;
+  sso=true;const who=await service('whoami');
+  if(who?.id!=='reader-learner'||who.role!=='learner')throw Error('ROLE_DENIED');
+  await enterDashboard();
+ }catch(e){sso=false;if(fragment.startsWith(prefix))$('ave-status').textContent='通行密钥登录未完成：'+String(e.message).slice(0,100)+'；请重新认证或使用备用令牌。'}
+}
+async function login(event){
+ event.preventDefault();const b=$('ave-login-btn');b.disabled=true;
+ sso=false;token=$('ave-token').value.trim();$('ave-token').value='';$('ave-status').textContent='正在核对主机身份…';
+ try{
+  if(!/^[a-f0-9]{64}$/.test(token))throw Error('令牌格式错误');
+  const who=await service('whoami');if(who?.role!=='learner'||who.id!=='reader-learner')throw Error('ROLE_DENIED');
+  await enterDashboard();
+ }catch(e){token='';$('ave-status').textContent=String(e.message).slice(0,250);}
+ finally{b.disabled=false}
+}
+async function openOfficial(){
+ const b=$('ave-open');if((!token&&!sso)||!latest||mounted)return;b.disabled=true;$('ave-refresh').disabled=true;
+ $('ave-status').textContent='正在读取正式试卷…';
+ try{
+  officialState=latest.state;
+  const data=await service(officialState==='issued'?'exercise':'result',{id:latest.id});
+  if(!data?.packet||data.packet.id!==latest.id)throw Error('正式试卷快照不可用');
+  packet=data.packet;readPacket(packet,officialState!=='issued');
+  const saved=stored();let p=normalized(saved?.progress,packet);reviewed=saved?.reviewed||null;completed=null;
+  if(officialState==='issued'){
+   const serverAnswers=data.progress||{};
+   if(saved?.pending===true&&JSON.stringify(p.answers)!==JSON.stringify(serverAnswers)&&confirm('发现本机未同步的正式草稿。是否恢复该草稿？取消则使用主机记录。')){pending=true;}
+   else{p.answers=serverAnswers;pending=false;}
+   mergeRecordMarks(p,data.evidence_marks);prepare(p,false);
+  }else{prepare(p,false);hydrateResult(data,p);}
+  mount();
+ }catch(e){$('ave-status').textContent='正式试卷读取失败：'+String(e.message).slice(0,250);packet=null;legacy=null;}
+ finally{b.disabled=false;$('ave-refresh').disabled=false;}
+}
+$('ave-archive-upload').addEventListener('click',uploadLegacyArchive);$('ave-login').addEventListener('submit',login);$('ave-refresh').addEventListener('click',refresh);$('ave-open').addEventListener('click',openOfficial);$('ave-logout').addEventListener('click',async()=>{const b=$('ave-logout');b.disabled=true;try{await sessionCall('logout');token='';sso=false;latest=null;location.reload()}catch(e){$('ave-status').textContent='退出未确认：'+String(e.message).slice(0,100);b.disabled=false}});resumePasskey();
+})();
