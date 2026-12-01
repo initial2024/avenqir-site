@@ -26,6 +26,20 @@ jobs:
         run: python3 -u reader-release/v49/deploy_public.py
       - name: Simulate login, held history, five answers, save and submit without production data
         run: node reader-release/v49/tests/learner_smoke.cjs
+      - name: Publish fixture verification receipt
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request
+          e=os.environ
+          state={'success':'success','failure':'failure','cancelled':'error'}.get(e['JOB_RESULT'],'error')
+          data={'state':state,'context':'ave-reader/v49-fixture-verification','description':'Browser model and fixture '+state,'target_url':e['GITHUB_SERVER_URL']+'/'+e['GITHUB_REPOSITORY']+'/actions/runs/'+e['GITHUB_RUN_ID']}
+          req=urllib.request.Request('https://api.github.com/repos/'+e['GITHUB_REPOSITORY']+'/statuses/'+e['GITHUB_SHA'],data=json.dumps(data).encode(),headers={'Authorization':'Bearer '+e['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'},method='POST')
+          with urllib.request.urlopen(req,timeout=20) as r:print('V49_VERIFY_RECEIPT_HTTP',r.status)
+          PY
   deploy:
     needs: verify
     if: >-
