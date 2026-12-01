@@ -24,6 +24,8 @@ jobs:
         run: python3 -m py_compile reader-release/v49/deploy_public.py
       - name: Verify learner DOM, status flow, security invariants, PHP & JS
         run: python3 -u reader-release/v49/deploy_public.py
+      - name: Simulate login, held history, five answers, save and submit without production data
+        run: node reader-release/v49/tests/learner_smoke.cjs
   deploy:
     needs: verify
     if: >-
