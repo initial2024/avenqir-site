@@ -20,7 +20,7 @@ def verify(files):
     if len(ids)!=len(re.findall(r'\bid="([^"]+)"',html)):raise ValueError('Duplicate HTML IDs')
     for required in ('X-Ave-Reader-Authorization',"/reader-api-v48.php","credentials:'same-origin'",
                      "api('status')","api('exercise'","api('save'","api('evidence_save'","api('submit'","api('result'",
-                     "AUTHORITATIVE_HISTORY_UNVERIFIED"):
+                     "data.history_verified"):
         if required not in js and required not in html:raise ValueError('Core learner flow missing: '+required)
     for prohibited in ('localStorage','sessionStorage','innerHTML','eval(','document.cookie',
                        "api('issue'","api('import'"):
