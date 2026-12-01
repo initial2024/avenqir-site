@@ -1,0 +1,1 @@
+Independent preflight workspace for public original question content. Only exact reviewed immutable packets may progress to a formal import after genuine review receipts and backend checks. Drafts here are not the candidate-bank manifest or approved stock. Prior immutable IDs remain unchanged. No learner data.

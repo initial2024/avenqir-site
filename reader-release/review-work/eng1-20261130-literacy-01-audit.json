@@ -1,0 +1,36 @@
+{
+  "schema": "ave-independent-preflight-v1",
+  "packet": "eng1-20261130-literacy-01",
+  "sourceVerified": "https://www.theguardian.com/education/2026/nov/30/children-as-young-as-five-to-learn-digital-skills-in-national-curriculum-revamp-in-england",
+  "status": "REVISION_REQUIRED",
+  "reviewers": [
+    {
+      "role": "blind",
+      "model": "@cf/meta/llama-3.3-70b-instruct-sd",
+      "receipt": "chatcmpl-45e2fcf5-870d-43dd-995a-21061ee24b4d",
+      "matches": 5,
+      "total": 5,
+      "issues": [
+        "General concern about possible option ambiguity; no specific alternative keyed answer identified."
+      ]
+    },
+    {
+      "role": "editor",
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "receipt": "chatcmpl-9217b55e-b612-4ae4-88cd-73c9deeb03ff",
+      "checks": "All seven reported true; independently provided source verification excerpt.",
+      "issues": []
+    },
+    {
+      "role": "counter",
+      "model": "@cf/qwen/qwen3.8-27b",
+      "receipt": "chatcmpl-d7cf2ea2-0435-4bd2-b8be-a17f059590fa",
+      "refuted": 15,
+      "total": 15,
+      "issues": [
+        "Q1-A moderately plausible; Q5-A risks conflating rejection and suspension; Q3-D and Q4-B have weak textual anchors."
+      ]
+    }
+  ],
+  "note": "Real separate model calls; preflight only, not an authenticated production review or publisher approval. Revised candidate has a new immutable ID. No learner data."
+}

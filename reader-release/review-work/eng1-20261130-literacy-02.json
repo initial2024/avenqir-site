@@ -1,0 +1,311 @@
+{
+  "id": "eng1-20261130-literacy-02",
+  "exam": "english_1",
+  "kind": "reading",
+  "difficulty": "L4",
+  "title": "Teaching Doubt Without Teaching Distrust",
+  "source": {
+    "publisher": "The Guardian",
+    "title": "Children as young as five to learn digital skills in national curriculum revamp in England",
+    "date": "2026-11-30",
+    "url": "https://www.theguardian.com/education/2026/nov/30/children-as-young-as-five-to-learn-digital-skills-in-national-curriculum-revamp-in-england",
+    "rights": "original_adaptation"
+  },
+  "article": "Proposals to give digital and media literacy a larger place in English schools raise a question that is easily overlooked in discussions of curriculum reform. It is relatively straightforward to teach children that information on a screen may be unreliable, but much harder to teach them how to decide when another person's claim deserves their confidence. A lesson that succeeds in making pupils suspicious of every unfamiliar statement may have achieved rather less than its designers intended.\n\nConsider a classroom exercise in which pupils are presented with two conflicting accounts of a local event and asked to identify the reliable one. If the teacher consistently supplies one carefully documented account and one obviously careless account, the children can learn to recognise superficial features without acquiring much understanding of the relationship between a claim and its supporting evidence. Outside the classroom, however, a misleading account may contain accurate details and a reliable source may candidly acknowledge gaps in its knowledge. A pupil who regards such admissions as signs of weakness could become less adept at recognising trustworthy information precisely because the lessons appeared to be successful.\n\nThis does not mean that practical instruction in checking sources is pointless or that teachers should abandon clear examples altogether. The difficulty arises when procedures introduced as aids to judgment gradually become substitutes for it. Checking whether a statement appears on several websites, for instance, is useful only to the extent that the websites are not merely repeating the same unsupported assertion. What looks like corroboration can otherwise be nothing more than repetition.\n\nSchools can address this problem by asking pupils to explain what further evidence would lead them to change their minds, rather than rewarding them solely for selecting the expected answer. A teacher could also ask two pupils who reached different conclusions to identify the observations on which they agree before examining the assumptions responsible for their disagreement. The exercise would help distinguish an informed decision to suspend judgment from an inability to understand the material under discussion. It would also permit pupils to revise their conclusions without treating a change of mind as evidence that their earlier reasoning had necessarily been worthless. The aim is not to make the acquisition of knowledge unnecessarily difficult, but to cultivate an attitude in which confidence reflects the strength of the available evidence. That is an educational objective whose importance extends well beyond the teaching of digital skills.",
+  "sentences": [
+    {
+      "start": 0,
+      "end": 158,
+      "quote": "Proposals to give digital and media literacy a larger place in English schools raise a question that is easily overlooked in discussions of curriculum reform.",
+      "zh": "在英格兰学校教育中提高数字素养与媒介素养地位的提议，引出了课程改革讨论中一个容易被忽略的问题。"
+    },
+    {
+      "start": 159,
+      "end": 356,
+      "quote": "It is relatively straightforward to teach children that information on a screen may be unreliable, but much harder to teach them how to decide when another person's claim deserves their confidence.",
+      "zh": "教孩子认识到屏幕上的信息可能不可靠相对容易，但教他们判断何时他人的说法值得信任则困难得多。"
+    },
+    {
+      "start": 357,
+      "end": 496,
+      "quote": "A lesson that succeeds in making pupils suspicious of every unfamiliar statement may have achieved rather less than its designers intended.",
+      "zh": "如果一堂课成功地让学生怀疑每个陌生说法，它所取得的效果可能远不及设计者的期望。"
+    },
+    {
+      "start": 498,
+      "end": 644,
+      "quote": "Consider a classroom exercise in which pupils are presented with two conflicting accounts of a local event and asked to identify the reliable one.",
+      "zh": "设想一个课堂练习：学生看到某一地方事件的两种相互冲突的叙述，并被要求找出可靠的一种。"
+    },
+    {
+      "start": 645,
+      "end": 909,
+      "quote": "If the teacher consistently supplies one carefully documented account and one obviously careless account, the children can learn to recognise superficial features without acquiring much understanding of the relationship between a claim and its supporting evidence.",
+      "zh": "如果教师总是提供一份记录详尽的叙述和一份明显草率的叙述，孩子们可能学会辨认表面特征，却没有深入理解说法与支持证据之间的关系。"
+    },
+    {
+      "start": 910,
+      "end": 1061,
+      "quote": "Outside the classroom, however, a misleading account may contain accurate details and a reliable source may candidly acknowledge gaps in its knowledge.",
+      "zh": "然而在课堂之外，误导性叙述可能含有准确细节，而可靠来源可能坦率承认自身知识的不足。"
+    },
+    {
+      "start": 1062,
+      "end": 1238,
+      "quote": "A pupil who regards such admissions as signs of weakness could become less adept at recognising trustworthy information precisely because the lessons appeared to be successful.",
+      "zh": "如果学生将这种坦诚视为软弱表现，那么恰恰因为课程看似成功，他可能变得更不善于辨认可信信息。"
+    },
+    {
+      "start": 1240,
+      "end": 1377,
+      "quote": "This does not mean that practical instruction in checking sources is pointless or that teachers should abandon clear examples altogether.",
+      "zh": "这并不意味着教授核查来源的实用方法毫无意义，或教师应完全放弃清晰的示例。"
+    },
+    {
+      "start": 1378,
+      "end": 1483,
+      "quote": "The difficulty arises when procedures introduced as aids to judgment gradually become substitutes for it.",
+      "zh": "困难在于原本作为判断辅助工具引入的程序逐渐成为判断本身的替代物。"
+    },
+    {
+      "start": 1484,
+      "end": 1659,
+      "quote": "Checking whether a statement appears on several websites, for instance, is useful only to the extent that the websites are not merely repeating the same unsupported assertion.",
+      "zh": "例如，核查一种说法是否出现在多个网站上，只有在这些网站并非仅仅重复同一未经支持的断言时才有价值。"
+    },
+    {
+      "start": 1660,
+      "end": 1736,
+      "quote": "What looks like corroboration can otherwise be nothing more than repetition.",
+      "zh": "否则，看似相互印证的东西可能只不过是重复。"
+    },
+    {
+      "start": 1738,
+      "end": 1928,
+      "quote": "Schools can address this problem by asking pupils to explain what further evidence would lead them to change their minds, rather than rewarding them solely for selecting the expected answer.",
+      "zh": "学校可以通过要求学生解释什么进一步证据会让他们改变观点来解决这一问题，而非仅因他们选出了预期答案就给予奖励。"
+    },
+    {
+      "start": 1929,
+      "end": 2116,
+      "quote": "A teacher could also ask two pupils who reached different conclusions to identify the observations on which they agree before examining the assumptions responsible for their disagreement.",
+      "zh": "教师也可以要求两位结论不同的学生先指出双方认同的观察结果，再审视造成分歧的假设。"
+    },
+    {
+      "start": 2117,
+      "end": 2256,
+      "quote": "The exercise would help distinguish an informed decision to suspend judgment from an inability to understand the material under discussion.",
+      "zh": "这一练习有助于区分有根据的暂缓判断与无法理解所讨论材料。"
+    },
+    {
+      "start": 2257,
+      "end": 2419,
+      "quote": "It would also permit pupils to revise their conclusions without treating a change of mind as evidence that their earlier reasoning had necessarily been worthless.",
+      "zh": "它也能允许学生修正结论，而不把改变观点当成其先前推理必然毫无价值的证据。"
+    },
+    {
+      "start": 2420,
+      "end": 2594,
+      "quote": "The aim is not to make the acquisition of knowledge unnecessarily difficult, but to cultivate an attitude in which confidence reflects the strength of the available evidence.",
+      "zh": "目标并非无谓地增加获取知识的难度，而是培养使确信程度反映现有证据强弱的态度。"
+    },
+    {
+      "start": 2595,
+      "end": 2696,
+      "quote": "That is an educational objective whose importance extends well beyond the teaching of digital skills.",
+      "zh": "这是一个重要性远超数字技能教学的教育目标。"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "type": "main_idea",
+      "stem": "Which of the following best captures the educational priority advocated in the passage?",
+      "options": {
+        "A": "Establishing shared verification routines as the basis of pupils' confidence.",
+        "B": "Cultivating judgments whose confidence is proportionate to the available evidence.",
+        "C": "Withholding judgment whenever reliable sources have not reached agreement.",
+        "D": "Making the resolution of disagreements the principal test of media literacy."
+      },
+      "answer": "B",
+      "analysis": {
+        "A": "第三段明确反对核查程序取代判断，而非把统一程序作为信心的依据。",
+        "B": "末段明确指出应使信心反映证据的强度，且全文围绕这一原则展开。",
+        "C": "作者认可有根据的暂缓判断，但并未要求可靠来源必须达成一致，更不主张一律暂缓。",
+        "D": "末段讨论解释分歧，但解决分歧并非教育目标本身，不能将一种课堂方法上升为主旨。"
+      },
+      "evidence": {
+        "start": 2420,
+        "end": 2594,
+        "quote": "The aim is not to make the acquisition of knowledge unnecessarily difficult, but to cultivate an attitude in which confidence reflects the strength of the available evidence."
+      },
+      "evidenceZh": "目标并非无谓地增加获取知识的难度，而是培养使确信程度反映现有证据强弱的态度。",
+      "promptZh": "下列哪项最准确地概括本文倡导的教育重点？",
+      "optionsZh": {
+        "A": "建立共同的核查程序，作为学生确信的基础。",
+        "B": "培养确信程度与现有证据相称的判断。",
+        "C": "可靠来源尚未达成一致时，一律暂缓判断。",
+        "D": "把解决分歧作为媒介素养的主要考核。"
+      }
+    },
+    {
+      "id": 2,
+      "type": "inference",
+      "stem": "What is the principal limitation of the classroom exercise described in Paragraph 2?",
+      "options": {
+        "A": "It requires pupils to judge reliability before acquiring enough factual knowledge.",
+        "B": "It treats a source's admission of uncertainty as sufficient grounds for trusting it.",
+        "C": "It allows pupils to associate reliability with presentation rather than evidential support.",
+        "D": "It provides conflicting accounts without asking pupils to reach a conclusion."
+      },
+      "answer": "C",
+      "analysis": {
+        "A": "段落强调表面特征与证据之间的区别，而非学生事实储备不足。",
+        "B": "承认不确定性出现在现实来源的例子中，不是课堂设置的信任标准。",
+        "C": "第二段明确指出，学生可能只识别表面特征，未理解说法与证据之间的关系。",
+        "D": "题干所述练习确实要求学生找出可靠叙述，故该项与情境矛盾。"
+      },
+      "evidence": {
+        "start": 645,
+        "end": 909,
+        "quote": "If the teacher consistently supplies one carefully documented account and one obviously careless account, the children can learn to recognise superficial features without acquiring much understanding of the relationship between a claim and its supporting evidence."
+      },
+      "evidenceZh": "如果教师总是提供一份记录详尽的叙述和一份明显草率的叙述，孩子们可能学会辨认表面特征，却没有深入理解说法与支持证据之间的关系。",
+      "promptZh": "第二段课堂练习的主要局限是什么？",
+      "optionsZh": {
+        "A": "要求学生在掌握充分事实知识之前判断可信度。",
+        "B": "把来源承认不确定性当作足以信任它的理由。",
+        "C": "让学生可能把可信度与呈现方式而非证据支持联系起来。",
+        "D": "提供冲突叙述，却没有要求学生得出结论。"
+      }
+    },
+    {
+      "id": 3,
+      "type": "vocabulary",
+      "stem": "The word “corroboration” in Paragraph 3 refers most nearly to",
+      "options": {
+        "A": "confirmation by supporting evidence.",
+        "B": "consistency in the wording of reports.",
+        "C": "reproduction of an existing claim.",
+        "D": "agreement on how a claim is interpreted."
+      },
+      "answer": "A",
+      "analysis": {
+        "A": "上句说明多个网站不能只是重复同一未经支持的说法，因此此处是以额外支持性证据相互印证。",
+        "B": "措辞一致可以来自复制，不能保证证据支持。",
+        "C": "原文明确区分真正印证与单纯重复。",
+        "D": "解释方式一致不等于存在支持主张的证据，且上下文讨论的是来源之间的证据关系。"
+      },
+      "evidence": {
+        "start": 1660,
+        "end": 1736,
+        "quote": "What looks like corroboration can otherwise be nothing more than repetition."
+      },
+      "evidenceZh": "否则，看似相互印证的东西可能只不过是重复。",
+      "promptZh": "第三段中的 corroboration 最接近下列何义？",
+      "optionsZh": {
+        "A": "由支持性证据形成的印证。",
+        "B": "报道措辞的一致。",
+        "C": "已有说法的复述。",
+        "D": "对某种说法解释方式的一致。"
+      },
+      "wordTarget": {
+        "start": 1676,
+        "end": 1689,
+        "quote": "corroboration"
+      }
+    },
+    {
+      "id": 4,
+      "type": "argument",
+      "stem": "The reference to several websites in Paragraph 3 is used to illustrate",
+      "options": {
+        "A": "the need to identify the first publication of every disputed claim.",
+        "B": "why apparent agreement between sources makes further checking unnecessary.",
+        "C": "how increasing the number of sources can compensate for weak evidence.",
+        "D": "why the usefulness of a verification method depends on the conditions under which it is applied."
+      },
+      "answer": "D",
+      "analysis": {
+        "A": "原文关注来源是否只是重复未经支持的断言，而非必须追溯每一项说法的首次发表。",
+        "B": "表面一致可能只是重复，恰恰不能排除进一步核查。",
+        "C": "数量本身不能提供额外支持性证据，原文正是在限定多来源核查的价值。",
+        "D": "只有在多个来源并非只是重复同一断言时，核查才有价值，说明必须理解程序背后的适用条件。"
+      },
+      "evidence": {
+        "start": 1484,
+        "end": 1659,
+        "quote": "Checking whether a statement appears on several websites, for instance, is useful only to the extent that the websites are not merely repeating the same unsupported assertion."
+      },
+      "evidenceZh": "例如，核查一种说法是否出现在多个网站上，只有在这些网站并非仅仅重复同一未经支持的断言时才有价值。",
+      "promptZh": "第三段提到多个网站，旨在说明什么？",
+      "optionsZh": {
+        "A": "有必要确定每一项有争议说法的首次发表出处。",
+        "B": "来源之间表面一致为何使进一步核查变得不必要。",
+        "C": "增加来源数量如何弥补证据薄弱。",
+        "D": "核查方法的有效性为何取决于其适用条件。"
+      }
+    },
+    {
+      "id": 5,
+      "type": "inference",
+      "stem": "Which assessment task most directly reflects the approach proposed in the final paragraph?",
+      "options": {
+        "A": "Rank conflicting claims by the number of sources that report them.",
+        "B": "Specify what new evidence would justify revising a current conclusion.",
+        "C": "Identify the verification steps followed before selecting an answer.",
+        "D": "Determine which source gives the most internally consistent account."
+      },
+      "answer": "B",
+      "analysis": {
+        "A": "第三段警告来源数量可能只反映重复，不是末段提出的考核重点。",
+        "B": "末段第一句直接提出让学生说明何种进一步证据会改变其观点。",
+        "C": "核查程序可以辅助判断，但末段重点是证据与结论的可修正关系，而非列出程序。",
+        "D": "内部一致性可能是有用线索，但不能单独代表证据强度，也非末段明确建议。"
+      },
+      "evidence": {
+        "start": 1738,
+        "end": 1928,
+        "quote": "Schools can address this problem by asking pupils to explain what further evidence would lead them to change their minds, rather than rewarding them solely for selecting the expected answer."
+      },
+      "evidenceZh": "学校可以通过要求学生解释什么进一步证据会让他们改变观点来解决这一问题，而非仅因他们选出了预期答案就给予奖励。",
+      "promptZh": "哪种考核任务最直接体现末段提出的方法？",
+      "optionsZh": {
+        "A": "按报道冲突说法的来源数量排序。",
+        "B": "说明什么新证据足以使当前结论得到修正。",
+        "C": "指出选定答案前遵循了哪些核查步骤。",
+        "D": "判断哪个来源给出了内部最一致的叙述。"
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "superficial",
+      "zh": "表面的"
+    },
+    {
+      "word": "candidly",
+      "zh": "坦率地"
+    },
+    {
+      "word": "adept",
+      "zh": "擅长的"
+    },
+    {
+      "word": "assertion",
+      "zh": "断言"
+    },
+    {
+      "word": "corroboration",
+      "zh": "相互印证"
+    },
+    {
+      "word": "suspend judgment",
+      "zh": "暂缓判断"
+    },
+    {
+      "word": "cultivate",
+      "zh": "培养"
+    }
+  ]
+}
