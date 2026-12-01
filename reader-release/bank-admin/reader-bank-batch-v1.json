@@ -1,0 +1,846 @@
+{
+  "packets": [
+    {
+      "id": "eng1-20261110-labour-01",
+      "exam": "english_1",
+      "kind": "reading",
+      "difficulty": "L4",
+      "title": "The Missing Rung on the Career Ladder",
+      "source": {
+        "publisher": "OECD",
+        "title": "Unemployment Rates, OECD - Updated: November 2026",
+        "date": "2026-11-10",
+        "url": "https://www.oecd.org/en/data/insights/statistical-releases/2026/11/unemployement-rates-updated-november-2026.html",
+        "rights": "original_adaptation"
+      },
+      "article": "The OECD's November 2026 unemployment release reported that the jobless rate among people aged fifteen to twenty-four had reached 11.5 percent, its highest point of that year. A figure of this sort invites governments to count how many young people have found work, but the number alone tells us surprisingly little about whether those jobs are opening up routes to more productive employment. What deserves attention is not simply the availability of an initial position but the relationship between that position and the next one.\n\nSuppose two firms respond to a shortage of experienced employees by recruiting school leavers. One assigns its recruits a succession of supervised tasks whose difficulty gradually increases, whereas the other uses them to perform a narrow set of duties that experienced workers would rather avoid. The immediate employment statistics would register both firms in much the same way, even though the opportunities they provide for subsequent advancement differ markedly. An employment programme that rewards placements alone may therefore encourage the second approach without ever intending to do so.\n\nIt is tempting to conclude that public subsidies should be conditional on an employer's promise to provide training, yet a promise can be easier to document than the development of competence itself. A company may comply with a requirement to deliver a specified number of training hours while leaving recruits no more capable of performing unfamiliar tasks. The problem is thus one of measurement rather than a straightforward choice between intervention and neglect. To treat easily verified inputs as reliable substitutes for outcomes is to mistake the administrative convenience of an indicator for its educational significance.\n\nNone of this implies that every temporary job is a dead end or that policymakers can predict an individual's career from a single assessment. Following a group of recruits over time, however, could reveal whether their range of responsibilities has expanded and whether employers elsewhere recognise the skills they have acquired. Such evidence is slower and more expensive to collect than a count of placements, and its interpretation requires care when local economic conditions change. But if the objective is to improve young people's prospects rather than simply their presence on a payroll, some of that additional effort is unavoidable.",
+      "sentences": [
+        {
+          "start": 0,
+          "end": 175,
+          "quote": "The OECD's November 2026 unemployment release reported that the jobless rate among people aged fifteen to twenty-four had reached 11.5 percent, its highest point of that year.",
+          "zh": "经合组织2026年11月发布的失业数据表明，15至24岁人群的失业率已达到11.5%，为当年最高值。"
+        },
+        {
+          "start": 176,
+          "end": 393,
+          "quote": "A figure of this sort invites governments to count how many young people have found work, but the number alone tells us surprisingly little about whether those jobs are opening up routes to more productive employment.",
+          "zh": "这类数据促使政府统计有多少年轻人找到工作，但仅凭这一数字，我们很难判断这些工作是否为更具生产性的就业开辟了道路。"
+        },
+        {
+          "start": 394,
+          "end": 532,
+          "quote": "What deserves attention is not simply the availability of an initial position but the relationship between that position and the next one.",
+          "zh": "值得关注的不只是初始岗位是否可获得，更是这一岗位与下一岗位之间的联系。"
+        },
+        {
+          "start": 534,
+          "end": 628,
+          "quote": "Suppose two firms respond to a shortage of experienced employees by recruiting school leavers.",
+          "zh": "假设两家公司都通过招聘刚离校的年轻人来应对经验丰富的员工短缺。"
+        },
+        {
+          "start": 629,
+          "end": 831,
+          "quote": "One assigns its recruits a succession of supervised tasks whose difficulty gradually increases, whereas the other uses them to perform a narrow set of duties that experienced workers would rather avoid.",
+          "zh": "一家公司让新员工在监督指导下完成难度逐渐增加的一系列任务，而另一家公司则让他们执行经验丰富的员工不愿承担的一小部分职责。"
+        },
+        {
+          "start": 832,
+          "end": 1002,
+          "quote": "The immediate employment statistics would register both firms in much the same way, even though the opportunities they provide for subsequent advancement differ markedly.",
+          "zh": "尽管两家公司提供的后续晋升机会截然不同，即时就业统计对两者的记录却大致相同。"
+        },
+        {
+          "start": 1003,
+          "end": 1133,
+          "quote": "An employment programme that rewards placements alone may therefore encourage the second approach without ever intending to do so.",
+          "zh": "因此，仅奖励就业安置数量的就业计划可能无意中鼓励第二种做法。"
+        },
+        {
+          "start": 1135,
+          "end": 1334,
+          "quote": "It is tempting to conclude that public subsidies should be conditional on an employer's promise to provide training, yet a promise can be easier to document than the development of competence itself.",
+          "zh": "人们容易得出结论，认为公共补贴应以雇主承诺提供培训为条件；然而，比起能力本身的发展，承诺更容易形成书面记录。"
+        },
+        {
+          "start": 1335,
+          "end": 1493,
+          "quote": "A company may comply with a requirement to deliver a specified number of training hours while leaving recruits no more capable of performing unfamiliar tasks.",
+          "zh": "一家公司可能遵守提供规定培训时数的要求，却没有让新员工更有能力完成陌生任务。"
+        },
+        {
+          "start": 1494,
+          "end": 1603,
+          "quote": "The problem is thus one of measurement rather than a straightforward choice between intervention and neglect.",
+          "zh": "因此，问题在于如何衡量效果，而不是在干预和放任之间作简单选择。"
+        },
+        {
+          "start": 1604,
+          "end": 1767,
+          "quote": "To treat easily verified inputs as reliable substitutes for outcomes is to mistake the administrative convenience of an indicator for its educational significance.",
+          "zh": "把容易核实的投入当成结果的可靠替代指标，就是把指标在行政上的便利性误认为其教育意义。"
+        },
+        {
+          "start": 1769,
+          "end": 1910,
+          "quote": "None of this implies that every temporary job is a dead end or that policymakers can predict an individual's career from a single assessment.",
+          "zh": "这些论述并不意味着每份临时工作都是没有前途的，也不意味着政策制定者可以凭一次评估预测个人职业生涯。"
+        },
+        {
+          "start": 1911,
+          "end": 2099,
+          "quote": "Following a group of recruits over time, however, could reveal whether their range of responsibilities has expanded and whether employers elsewhere recognise the skills they have acquired.",
+          "zh": "然而，长期追踪一批新员工可以揭示他们的职责范围是否扩大，以及其他雇主是否认可他们习得的技能。"
+        },
+        {
+          "start": 2100,
+          "end": 2257,
+          "quote": "Such evidence is slower and more expensive to collect than a count of placements, and its interpretation requires care when local economic conditions change.",
+          "zh": "收集这类证据比统计就业安置数量更慢、成本更高，而且当当地经济状况变化时，需要谨慎解释这些证据。"
+        },
+        {
+          "start": 2258,
+          "end": 2412,
+          "quote": "But if the objective is to improve young people's prospects rather than simply their presence on a payroll, some of that additional effort is unavoidable.",
+          "zh": "但是，如果目标是改善年轻人的发展前景，而不只是让他们出现在工资名册上，那么其中一些额外努力便不可避免。"
+        }
+      ],
+      "questions": [
+        {
+          "id": 1,
+          "type": "main_idea",
+          "stem": "Which of the following best states the author's central concern?",
+          "options": {
+            "A": "Public employment subsidies should be replaced by private training schemes.",
+            "B": "Young people's employment should be evaluated in terms of subsequent skill and career development.",
+            "C": "Temporary employment is increasingly replacing permanent work among school leavers.",
+            "D": "Employment statistics should be collected more frequently during economic downturns."
+          },
+          "answer": "B",
+          "analysis": {
+            "A": "作者未主张取消公共补贴。",
+            "B": "全文区分初次就业数量与后续能力及职业发展。",
+            "C": "未讨论临时岗位替代长期岗位的趋势。",
+            "D": "问题是衡量内容而非统计频率。"
+          },
+          "evidence": {
+            "start": 2258,
+            "end": 2412,
+            "quote": "But if the objective is to improve young people's prospects rather than simply their presence on a payroll, some of that additional effort is unavoidable."
+          },
+          "evidenceZh": "但是，如果目标是改善年轻人的发展前景，而不只是让他们出现在工资名册上，那么其中一些额外努力便不可避免。",
+          "promptZh": "下列哪项最能概括作者的核心关切？",
+          "optionsZh": {
+            "A": "公共就业补贴应由私人培训计划取代。",
+            "B": "应从后续技能及职业发展角度评价青年就业。",
+            "C": "临时就业越来越多地取代离校者的长期工作。",
+            "D": "经济衰退时期应更频繁地收集就业数据。"
+          }
+        },
+        {
+          "id": 2,
+          "type": "argument",
+          "stem": "The example of the two firms is intended to show that",
+          "options": {
+            "A": "the value of a placement cannot always be inferred from its contribution to employment figures.",
+            "B": "experienced workers benefit more from formal training than new recruits.",
+            "C": "a shortage of skilled labour necessarily leads to more demanding entry-level jobs.",
+            "D": "companies that offer limited duties face greater recruitment costs."
+          },
+          "answer": "A",
+          "analysis": {
+            "A": "两个岗位的就业统计贡献相近，但后续发展价值不同。",
+            "B": "没有比较培训收益。",
+            "C": "第二家公司恰好提供狭窄职责，反驳必然性。",
+            "D": "未比较招聘成本。"
+          },
+          "evidence": {
+            "start": 832,
+            "end": 1002,
+            "quote": "The immediate employment statistics would register both firms in much the same way, even though the opportunities they provide for subsequent advancement differ markedly."
+          },
+          "evidenceZh": "尽管两家公司提供的后续晋升机会截然不同，即时就业统计对两者的记录却大致相同。",
+          "promptZh": "两家公司的例子意在说明什么？",
+          "optionsZh": {
+            "A": "不能总是从一个岗位对就业数据的贡献推断其价值。",
+            "B": "经验员工比新员工更能从正式培训中受益。",
+            "C": "熟练劳动力短缺必然带来更有挑战性的入门岗位。",
+            "D": "只提供有限职责的公司面临更高招聘成本。"
+          }
+        },
+        {
+          "id": 3,
+          "type": "vocabulary",
+          "stem": "The word “conditional” in Paragraph 3 is closest in meaning to",
+          "options": {
+            "A": "temporary.",
+            "B": "competitive.",
+            "C": "unrestricted.",
+            "D": "dependent."
+          },
+          "answer": "D",
+          "analysis": {
+            "A": "并非暂时性。",
+            "B": "并非竞争性。",
+            "C": "与有条件含义相反。",
+            "D": "conditional on表示取决于某项条件。"
+          },
+          "evidence": {
+            "start": 1135,
+            "end": 1334,
+            "quote": "It is tempting to conclude that public subsidies should be conditional on an employer's promise to provide training, yet a promise can be easier to document than the development of competence itself."
+          },
+          "evidenceZh": "人们容易得出结论，认为公共补贴应以雇主承诺提供培训为条件；然而，比起能力本身的发展，承诺更容易形成书面记录。",
+          "promptZh": "第三段中的 conditional 最接近哪个词的含义？",
+          "optionsZh": {
+            "A": "暂时的。",
+            "B": "竞争性的。",
+            "C": "不受限制的。",
+            "D": "取决于某条件的。"
+          }
+        },
+        {
+          "id": 4,
+          "type": "inference",
+          "stem": "What can be inferred about measuring the number of training hours?",
+          "options": {
+            "A": "It is likely to discourage employers from recruiting school leavers.",
+            "B": "It is inherently more costly than following workers over time.",
+            "C": "It may capture compliance without establishing meaningful skill gains.",
+            "D": "It can replace assessments of performance in unfamiliar tasks."
+          },
+          "answer": "C",
+          "analysis": {
+            "A": "没有招聘意愿方面的证据。",
+            "B": "原文说追踪结果比计数更昂贵。",
+            "C": "满足时数规定不等于获得实际能力。",
+            "D": "作者反对将投入当结果。"
+          },
+          "evidence": {
+            "start": 1335,
+            "end": 1493,
+            "quote": "A company may comply with a requirement to deliver a specified number of training hours while leaving recruits no more capable of performing unfamiliar tasks."
+          },
+          "evidenceZh": "一家公司可能遵守提供规定培训时数的要求，却没有让新员工更有能力完成陌生任务。",
+          "promptZh": "关于衡量培训时数，可以推断出什么？",
+          "optionsZh": {
+            "A": "可能使雇主不愿招聘离校者。",
+            "B": "其成本必然高于长期追踪员工。",
+            "C": "可能记录合规情况，却无法确认有意义的技能提升。",
+            "D": "可以替代陌生任务表现评估。"
+          }
+        },
+        {
+          "id": 5,
+          "type": "attitude",
+          "stem": "The author's view of following recruits over time is best described as",
+          "options": {
+            "A": "supportive but conscious of its practical limitations.",
+            "B": "sceptical because individual careers cannot be predicted.",
+            "C": "enthusiastic about replacing all existing indicators.",
+            "D": "indifferent to the reliability of the resulting evidence."
+          },
+          "answer": "A",
+          "analysis": {
+            "A": "认可追踪价值，同时承认成本和解释局限。",
+            "B": "不能预测个人职业不等于否定群体追踪。",
+            "C": "未要求完全取代现有指标。",
+            "D": "明确强调谨慎解释。"
+          },
+          "evidence": {
+            "start": 2100,
+            "end": 2257,
+            "quote": "Such evidence is slower and more expensive to collect than a count of placements, and its interpretation requires care when local economic conditions change."
+          },
+          "evidenceZh": "收集这类证据比统计就业安置数量更慢、成本更高，而且当当地经济状况变化时，需要谨慎解释这些证据。",
+          "promptZh": "作者对长期追踪新员工的看法最适合怎样描述？",
+          "optionsZh": {
+            "A": "支持，但意识到实际局限。",
+            "B": "因不能预测个人职业而持怀疑态度。",
+            "C": "热衷于取代全部现有指标。",
+            "D": "不关心所得证据的可靠性。"
+          }
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "succession",
+          "zh": "一系列；连续发生"
+        },
+        {
+          "word": "placements",
+          "zh": "就业安置"
+        },
+        {
+          "word": "competence",
+          "zh": "胜任能力"
+        },
+        {
+          "word": "substitutes",
+          "zh": "替代物"
+        },
+        {
+          "word": "prospects",
+          "zh": "发展前景"
+        },
+        {
+          "word": "unavoidable",
+          "zh": "不可避免的"
+        }
+      ]
+    },
+    {
+      "id": "eng1-20261128-adaptation-01",
+      "exam": "english_1",
+      "kind": "reading",
+      "difficulty": "L4",
+      "title": "When Adaptation Changes the Question",
+      "source": {
+        "publisher": "The Guardian",
+        "title": "Trump crackdown shatters US hopes for Guatemalans displaced by climate crisis",
+        "date": "2026-11-28",
+        "url": "https://www.theguardian.com/world/2026/nov/28/guatemala-climate-crisis-trump-deportation-crackdown",
+        "rights": "original_adaptation"
+      },
+      "article": "Reports from drought-affected communities in Guatemala have brought attention to the difficult decisions facing families whose livelihoods depend on agriculture. The most obvious response to a failed harvest is to ask what could be done to prevent the next one, a question that naturally directs attention towards water supplies and more resilient crops. Useful as those measures may be, they address only part of the problem, because the consequences of an agricultural failure depend on the options available to a household afterwards.\n\nConsider two farmers who expect a season of uncertain rainfall and have been offered identical equipment for conserving water. The farmer with savings may experiment with unfamiliar crops and wait to see whether the investment pays off, while the farmer with outstanding debts cannot afford an additional season of disappointing returns. Even a technically sound investment can consequently be beyond the reach of the person for whom its benefits would be greatest. A programme evaluated exclusively by the equipment it distributes would fail to register this difference.\n\nThis observation complicates a familiar distinction between emergency relief and long-term adaptation. Food assistance is generally thought of as a response to an immediate need, whereas the construction of infrastructure is more readily described as an investment in the future. Yet assistance that prevents a household from disposing of productive assets during a difficult year may preserve the very means by which it could adapt in later years. The distinction between the two forms of support is therefore less clear when one considers their effects over time rather than their stated objectives.\n\nNor should the success of an adaptation policy be identified with a decision by every recipient to remain in agriculture. Some households may reasonably prefer to diversify their sources of income, and a policy that makes such a choice possible can be valuable even if the area under cultivation contracts. Whether a family stays on the land or seeks another livelihood is not, in itself, a sufficient indication of its ability to withstand future shocks. The appropriate measure of progress is the extent to which people can choose among viable responses, rather than being compelled to accept whichever option remains when all the others have disappeared.",
+      "sentences": [
+        {
+          "start": 0,
+          "end": 161,
+          "quote": "Reports from drought-affected communities in Guatemala have brought attention to the difficult decisions facing families whose livelihoods depend on agriculture.",
+          "zh": "来自危地马拉受旱灾影响社区的报道，使人们关注到依靠农业维持生计的家庭所面临的艰难决策。"
+        },
+        {
+          "start": 162,
+          "end": 354,
+          "quote": "The most obvious response to a failed harvest is to ask what could be done to prevent the next one, a question that naturally directs attention towards water supplies and more resilient crops.",
+          "zh": "面对歉收，最直观的回应是询问如何防止下一次歉收，这自然会使人们关注水资源供应和更具抗逆性的作物。"
+        },
+        {
+          "start": 355,
+          "end": 537,
+          "quote": "Useful as those measures may be, they address only part of the problem, because the consequences of an agricultural failure depend on the options available to a household afterwards.",
+          "zh": "尽管这些措施可能很有用，它们只解决了部分问题，因为农业生产失败的后果取决于家庭随后拥有的选择。"
+        },
+        {
+          "start": 539,
+          "end": 665,
+          "quote": "Consider two farmers who expect a season of uncertain rainfall and have been offered identical equipment for conserving water.",
+          "zh": "设想两名预期某季降雨不确定的农民，他们获得了完全相同的节水设备。"
+        },
+        {
+          "start": 666,
+          "end": 876,
+          "quote": "The farmer with savings may experiment with unfamiliar crops and wait to see whether the investment pays off, while the farmer with outstanding debts cannot afford an additional season of disappointing returns.",
+          "zh": "拥有储蓄的农民可以尝试陌生作物并等待投资见效，而尚有债务的农民则无法再承受一个收益令人失望的季节。"
+        },
+        {
+          "start": 877,
+          "end": 1004,
+          "quote": "Even a technically sound investment can consequently be beyond the reach of the person for whom its benefits would be greatest.",
+          "zh": "因此，即便技术上合理的投资，对最能从中受益的人来说也可能是可望而不可即的。"
+        },
+        {
+          "start": 1005,
+          "end": 1110,
+          "quote": "A programme evaluated exclusively by the equipment it distributes would fail to register this difference.",
+          "zh": "只以发放设备数量来评价的项目无法反映这一差别。"
+        },
+        {
+          "start": 1112,
+          "end": 1214,
+          "quote": "This observation complicates a familiar distinction between emergency relief and long-term adaptation.",
+          "zh": "这一观察使应急救济与长期适应之间的常见区分变得更复杂。"
+        },
+        {
+          "start": 1215,
+          "end": 1391,
+          "quote": "Food assistance is generally thought of as a response to an immediate need, whereas the construction of infrastructure is more readily described as an investment in the future.",
+          "zh": "粮食援助通常被视为对即时需求的回应，而基础设施建设则更容易被描述为对未来的投资。"
+        },
+        {
+          "start": 1392,
+          "end": 1560,
+          "quote": "Yet assistance that prevents a household from disposing of productive assets during a difficult year may preserve the very means by which it could adapt in later years.",
+          "zh": "然而，能够防止家庭在困难年份处置生产性资产的援助，可能保住该家庭今后适应变化所必需的手段。"
+        },
+        {
+          "start": 1561,
+          "end": 1713,
+          "quote": "The distinction between the two forms of support is therefore less clear when one considers their effects over time rather than their stated objectives.",
+          "zh": "因此，如果考察两种支持随时间产生的影响，而非其明示目标，两者的界限就不那么清晰了。"
+        },
+        {
+          "start": 1715,
+          "end": 1836,
+          "quote": "Nor should the success of an adaptation policy be identified with a decision by every recipient to remain in agriculture.",
+          "zh": "也不应把适应政策的成功等同于每一位受益者都决定继续从事农业。"
+        },
+        {
+          "start": 1837,
+          "end": 2021,
+          "quote": "Some households may reasonably prefer to diversify their sources of income, and a policy that makes such a choice possible can be valuable even if the area under cultivation contracts.",
+          "zh": "有些家庭可能有理由选择使收入来源多样化；即使耕种面积缩小，使这一选择成为可能的政策也可能有价值。"
+        },
+        {
+          "start": 2022,
+          "end": 2170,
+          "quote": "Whether a family stays on the land or seeks another livelihood is not, in itself, a sufficient indication of its ability to withstand future shocks.",
+          "zh": "家庭继续务农还是寻求其他生计，本身不足以说明其抵御未来冲击的能力。"
+        },
+        {
+          "start": 2171,
+          "end": 2372,
+          "quote": "The appropriate measure of progress is the extent to which people can choose among viable responses, rather than being compelled to accept whichever option remains when all the others have disappeared.",
+          "zh": "恰当的进步衡量标准是人们能够在可行应对方式之间作出选择的程度，而不是在其他选项全部消失后被迫接受仅剩的一种。"
+        }
+      ],
+      "questions": [
+        {
+          "id": 1,
+          "type": "main_idea",
+          "stem": "The passage is primarily concerned with",
+          "options": {
+            "A": "establishing which crops are most resistant to drought.",
+            "B": "demonstrating that agricultural infrastructure should replace emergency assistance.",
+            "C": "reconsidering climate adaptation in terms of households' capacity to choose viable responses.",
+            "D": "showing that rural households should abandon agriculture when rainfall declines."
+          },
+          "answer": "C",
+          "analysis": {
+            "A": "未比较作物抗旱性。",
+            "B": "第三段论证两种支持可能互补。",
+            "C": "结尾将适应成效界定为可行选择能力。",
+            "D": "末段反对统一要求离农或留农。"
+          },
+          "evidence": {
+            "start": 2171,
+            "end": 2372,
+            "quote": "The appropriate measure of progress is the extent to which people can choose among viable responses, rather than being compelled to accept whichever option remains when all the others have disappeared."
+          },
+          "evidenceZh": "恰当的进步衡量标准是人们能够在可行应对方式之间作出选择的程度，而不是在其他选项全部消失后被迫接受仅剩的一种。",
+          "promptZh": "本文主要关注什么？",
+          "optionsZh": {
+            "A": "确定哪些作物最耐旱。",
+            "B": "证明农业基础设施应取代应急援助。",
+            "C": "从家庭选择可行应对方式的能力重新思考气候适应。",
+            "D": "证明降雨减少时农村家庭应放弃农业。"
+          }
+        },
+        {
+          "id": 2,
+          "type": "inference",
+          "stem": "What does the comparison between the two farmers suggest?",
+          "options": {
+            "A": "Financial circumstances may determine whether a household can exploit a useful technology.",
+            "B": "Equipment distribution is more effective when all farmers receive identical devices.",
+            "C": "The use of unfamiliar crops generally causes households to accumulate debt.",
+            "D": "Households without savings are less interested in conserving water."
+          },
+          "answer": "A",
+          "analysis": {
+            "A": "相同设备及不同财务约束导致不同投资可能性。",
+            "B": "相同设备是控制条件，不能据此判定有效性。",
+            "C": "原文债务先于投资决定，未说新作物导致债务。",
+            "D": "约束不是兴趣差异。"
+          },
+          "evidence": {
+            "start": 877,
+            "end": 1004,
+            "quote": "Even a technically sound investment can consequently be beyond the reach of the person for whom its benefits would be greatest."
+          },
+          "evidenceZh": "因此，即便技术上合理的投资，对最能从中受益的人来说也可能是可望而不可即的。",
+          "promptZh": "两位农民的比较表明什么？",
+          "optionsZh": {
+            "A": "财务状况可能决定家庭能否利用有用技术。",
+            "B": "所有农民收到相同设备时，设备发放更有效。",
+            "C": "使用陌生作物通常导致家庭积累债务。",
+            "D": "没有储蓄的家庭对节水兴趣更低。"
+          }
+        },
+        {
+          "id": 3,
+          "type": "vocabulary",
+          "stem": "The phrase “disposing of” in Paragraph 3 is closest in meaning to",
+          "options": {
+            "A": "protecting.",
+            "B": "getting rid of.",
+            "C": "making use of.",
+            "D": "investing in."
+          },
+          "answer": "B",
+          "analysis": {
+            "A": "保有资产是援助的效果，不是该短语含义。",
+            "B": "困难时卖掉或处置资产；援助阻止这一行为。",
+            "C": "并非利用。",
+            "D": "并非投资。"
+          },
+          "evidence": {
+            "start": 1392,
+            "end": 1560,
+            "quote": "Yet assistance that prevents a household from disposing of productive assets during a difficult year may preserve the very means by which it could adapt in later years."
+          },
+          "evidenceZh": "然而，能够防止家庭在困难年份处置生产性资产的援助，可能保住该家庭今后适应变化所必需的手段。",
+          "promptZh": "第三段中的 disposing of 最接近什么含义？",
+          "optionsZh": {
+            "A": "保护。",
+            "B": "处置掉。",
+            "C": "利用。",
+            "D": "投资于。"
+          }
+        },
+        {
+          "id": 4,
+          "type": "argument",
+          "stem": "Paragraph 3 serves mainly to",
+          "options": {
+            "A": "explain why infrastructure is generally less useful than food assistance.",
+            "B": "describe the procedures for delivering relief to rural communities.",
+            "C": "argue that emergency relief should be evaluated solely by its immediate effects.",
+            "D": "illustrate how a measure meeting an immediate need can also support future adaptation."
+          },
+          "answer": "D",
+          "analysis": {
+            "A": "作者没有比较哪种普遍更有效。",
+            "B": "没有介绍援助执行流程。",
+            "C": "恰恰反对只考察即时效果。",
+            "D": "防止出售生产资产的援助同时维护长期适应能力。"
+          },
+          "evidence": {
+            "start": 1392,
+            "end": 1560,
+            "quote": "Yet assistance that prevents a household from disposing of productive assets during a difficult year may preserve the very means by which it could adapt in later years."
+          },
+          "evidenceZh": "然而，能够防止家庭在困难年份处置生产性资产的援助，可能保住该家庭今后适应变化所必需的手段。",
+          "promptZh": "第三段主要起什么作用？",
+          "optionsZh": {
+            "A": "解释基础设施通常为何不如粮食援助有用。",
+            "B": "描述向农村社区提供救济的流程。",
+            "C": "主张只根据即时效果评价应急援助。",
+            "D": "说明满足即时需求的措施也能支持未来适应。"
+          }
+        },
+        {
+          "id": 5,
+          "type": "attitude",
+          "stem": "The author would most likely regard an adaptation policy that measures success only by the number of farmers remaining in agriculture as",
+          "options": {
+            "A": "appropriate in regions facing chronic drought.",
+            "B": "inadequate because it neglects the alternatives available to households.",
+            "C": "preferable to a policy that evaluates financial constraints.",
+            "D": "unnecessary only when migration is already widespread."
+          },
+          "answer": "B",
+          "analysis": {
+            "A": "明确否认继续务农人数是充分指标。",
+            "B": "末段指出留农与否不足以反映抵御冲击能力，重点是选择范围。",
+            "C": "未支持忽视财务约束。",
+            "D": "没有提出迁移规模这一条件。"
+          },
+          "evidence": {
+            "start": 2022,
+            "end": 2170,
+            "quote": "Whether a family stays on the land or seeks another livelihood is not, in itself, a sufficient indication of its ability to withstand future shocks."
+          },
+          "evidenceZh": "家庭继续务农还是寻求其他生计，本身不足以说明其抵御未来冲击的能力。",
+          "promptZh": "作者最可能如何看待仅以继续务农人数衡量成功的适应政策？",
+          "optionsZh": {
+            "A": "适用于长期干旱地区。",
+            "B": "不充分，因为忽视了家庭拥有的其他选择。",
+            "C": "优于评估财务约束的政策。",
+            "D": "仅在迁移已广泛发生时才没有必要。"
+          }
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "livelihoods",
+          "zh": "生计"
+        },
+        {
+          "word": "outstanding debts",
+          "zh": "未偿债务"
+        },
+        {
+          "word": "exclusively",
+          "zh": "仅仅；排他地"
+        },
+        {
+          "word": "productive assets",
+          "zh": "生产性资产"
+        },
+        {
+          "word": "diversify",
+          "zh": "使多样化"
+        },
+        {
+          "word": "viable",
+          "zh": "可行的"
+        }
+      ]
+    },
+    {
+      "id": "eng1-20261129-relational-01",
+      "exam": "english_1",
+      "kind": "reading",
+      "difficulty": "L4",
+      "title": "The Practice That Efficiency Removes",
+      "source": {
+        "publisher": "The Guardian",
+        "title": "Are we in the middle of a crisis of relational intelligence?",
+        "date": "2026-11-29",
+        "url": "https://www.theguardian.com/books/2026/nov/29/are-we-in-the-middle-of-a-crisis-of-relational-intelligence",
+        "rights": "original_adaptation"
+      },
+      "article": "A recent commentary on social skills prompts a broader question about how institutions measure the benefits of digital services. When a technology makes an everyday encounter unnecessary, the apparent gain is the time no longer spent on that encounter. The less visible cost, however, may be the disappearance of occasions on which people acquire abilities they will need in entirely different settings. This possibility does not establish that digital services cause social difficulties, but it complicates the way their benefits ought to be measured.\n\nImagine a university that replaces most routine inquiries at its administrative offices with an efficient online form. Students obtain answers more quickly, and staff are spared a considerable number of repetitive conversations. Yet the older arrangement also required students to explain an unfamiliar problem, notice when an explanation had failed, and revise their account in response to another person's questions. These were not the stated objectives of the administrative service, which is precisely why its replacement might escape attention as an educational issue.\n\nIt would be misleading to infer that institutions should preserve every inefficient procedure for the sake of personal development. Some encounters offer little useful practice, and their burden falls disproportionately on people who already find bureaucratic demands difficult. Moreover, communication through a digital medium can itself provide opportunities to negotiate disagreement or cooperate with people who would otherwise never meet. The relevant distinction is not between online and offline activity, but between arrangements that exercise an ability and those that leave it dormant.\n\nA school or employer concerned about this problem might respond by creating workshops devoted to communication. Such training has a place, but it may struggle to reproduce the small uncertainties that make spontaneous encounters instructive. What matters is whether the broader environment repeatedly gives people a reason to exercise judgment in dealing with others. An institution that evaluates a new service solely by the transactions it eliminates may therefore overlook a benefit supplied by the very activities it has removed.",
+      "sentences": [
+        {
+          "start": 0,
+          "end": 128,
+          "quote": "A recent commentary on social skills prompts a broader question about how institutions measure the benefits of digital services.",
+          "zh": "近期一篇关于社交能力的评论引出了一个更广泛的问题：机构如何衡量数字服务的收益。"
+        },
+        {
+          "start": 129,
+          "end": 252,
+          "quote": "When a technology makes an everyday encounter unnecessary, the apparent gain is the time no longer spent on that encounter.",
+          "zh": "当技术使某种日常交往不再必要时，表面上的收益就是不必再花时间进行这种交往。"
+        },
+        {
+          "start": 253,
+          "end": 403,
+          "quote": "The less visible cost, however, may be the disappearance of occasions on which people acquire abilities they will need in entirely different settings.",
+          "zh": "然而，不那么显眼的代价可能是，人们失去了习得日后在截然不同场合所需能力的机会。"
+        },
+        {
+          "start": 404,
+          "end": 552,
+          "quote": "This possibility does not establish that digital services cause social difficulties, but it complicates the way their benefits ought to be measured.",
+          "zh": "这种可能性不能证明数字服务导致社交困难，却使衡量其收益的方法变得更复杂。"
+        },
+        {
+          "start": 554,
+          "end": 672,
+          "quote": "Imagine a university that replaces most routine inquiries at its administrative offices with an efficient online form.",
+          "zh": "设想一所大学用高效的在线表格取代行政办公室的大部分日常咨询。"
+        },
+        {
+          "start": 673,
+          "end": 782,
+          "quote": "Students obtain answers more quickly, and staff are spared a considerable number of repetitive conversations.",
+          "zh": "学生更快得到答复，工作人员也省去了大量重复性的交谈。"
+        },
+        {
+          "start": 783,
+          "end": 972,
+          "quote": "Yet the older arrangement also required students to explain an unfamiliar problem, notice when an explanation had failed, and revise their account in response to another person's questions.",
+          "zh": "但旧有安排也要求学生解释陌生的问题，察觉解释何时未能奏效，并根据他人的提问调整自己的叙述。"
+        },
+        {
+          "start": 973,
+          "end": 1127,
+          "quote": "These were not the stated objectives of the administrative service, which is precisely why its replacement might escape attention as an educational issue.",
+          "zh": "这些并不是行政服务明示的目标，恰恰因此，替代这种服务可能不会被视为教育问题而受到关注。"
+        },
+        {
+          "start": 1129,
+          "end": 1260,
+          "quote": "It would be misleading to infer that institutions should preserve every inefficient procedure for the sake of personal development.",
+          "zh": "如果据此推断机构应为了个人发展而保留所有低效流程，就会产生误导。"
+        },
+        {
+          "start": 1261,
+          "end": 1407,
+          "quote": "Some encounters offer little useful practice, and their burden falls disproportionately on people who already find bureaucratic demands difficult.",
+          "zh": "有些交往几乎不提供有效练习，而其负担又不成比例地落在本就难以应付繁琐行政要求的人身上。"
+        },
+        {
+          "start": 1408,
+          "end": 1572,
+          "quote": "Moreover, communication through a digital medium can itself provide opportunities to negotiate disagreement or cooperate with people who would otherwise never meet.",
+          "zh": "此外，通过数字媒介交流本身也可以创造机会，让原本无缘相见的人协商分歧或开展合作。"
+        },
+        {
+          "start": 1573,
+          "end": 1724,
+          "quote": "The relevant distinction is not between online and offline activity, but between arrangements that exercise an ability and those that leave it dormant.",
+          "zh": "真正重要的区别不是线上与线下活动之分，而是某种安排能锻炼一项能力，还是让它闲置不用。"
+        },
+        {
+          "start": 1726,
+          "end": 1837,
+          "quote": "A school or employer concerned about this problem might respond by creating workshops devoted to communication.",
+          "zh": "关注这一问题的学校或雇主可能会通过开设专门的沟通培训来应对。"
+        },
+        {
+          "start": 1838,
+          "end": 1967,
+          "quote": "Such training has a place, but it may struggle to reproduce the small uncertainties that make spontaneous encounters instructive.",
+          "zh": "这类训练有其作用，但可能难以再现使自发交往具有教育价值的那些细微的不确定性。"
+        },
+        {
+          "start": 1968,
+          "end": 2093,
+          "quote": "What matters is whether the broader environment repeatedly gives people a reason to exercise judgment in dealing with others.",
+          "zh": "关键在于，更广泛的环境是否反复给人们提供理由，让他们在与他人打交道时运用判断力。"
+        },
+        {
+          "start": 2094,
+          "end": 2259,
+          "quote": "An institution that evaluates a new service solely by the transactions it eliminates may therefore overlook a benefit supplied by the very activities it has removed.",
+          "zh": "因此，如果机构仅根据新服务消除了多少交易来评价它，就可能忽视恰恰由这些被取消的活动提供的收益。"
+        }
+      ],
+      "questions": [
+        {
+          "id": 1,
+          "type": "main_idea",
+          "stem": "Which statement best captures the central argument?",
+          "options": {
+            "A": "Digital services should be assessed partly by the opportunities for skill development they alter.",
+            "B": "Administrative delays are essential for developing social skills.",
+            "C": "Communication workshops offer the most effective response to social difficulties.",
+            "D": "Digital communication is generally less cooperative than face-to-face interaction."
+          },
+          "answer": "A",
+          "analysis": {
+            "A": "全文主线：评价便利性时，需纳入技能练习机会的变化。",
+            "B": "第三段否定保留所有低效流程。",
+            "C": "第四段限定培训的价值，未比较最有效方案。",
+            "D": "第三段明确承认数字沟通也能促进合作。"
+          },
+          "evidence": {
+            "start": 2094,
+            "end": 2259,
+            "quote": "An institution that evaluates a new service solely by the transactions it eliminates may therefore overlook a benefit supplied by the very activities it has removed."
+          },
+          "evidenceZh": "因此，如果机构仅根据新服务消除了多少交易来评价它，就可能忽视恰恰由这些被取消的活动提供的收益。"
+        },
+        {
+          "id": 2,
+          "type": "argument",
+          "stem": "The university example primarily serves to illustrate that",
+          "options": {
+            "A": "staff often underestimate the time needed for online inquiries.",
+            "B": "students generally acquire interpersonal abilities through formal instruction.",
+            "C": "a service can have an unrecognised educational function that disappears when it is redesigned.",
+            "D": "digital forms prevent students from obtaining useful answers."
+          },
+          "answer": "C",
+          "analysis": {
+            "A": "无时间估计证据。",
+            "B": "旧服务的附带教育功能并非正式教学目标。",
+            "C": "第二段先承认效率，后揭示原服务未被计算的学习机会。",
+            "D": "第二段明确承认在线答复更快。"
+          },
+          "evidence": {
+            "start": 973,
+            "end": 1127,
+            "quote": "These were not the stated objectives of the administrative service, which is precisely why its replacement might escape attention as an educational issue."
+          },
+          "evidenceZh": "这些并不是行政服务明示的目标，恰恰因此，替代这种服务可能不会被视为教育问题而受到关注。"
+        },
+        {
+          "id": 3,
+          "type": "vocabulary",
+          "stem": "The word “dormant” in Paragraph 3 is closest in meaning to",
+          "options": {
+            "A": "difficult to assess.",
+            "B": "inactive.",
+            "C": "increasingly specialised.",
+            "D": "widely transferable."
+          },
+          "answer": "B",
+          "analysis": {
+            "A": "原句对比的是能力是否被运用，而非能否评价。",
+            "B": "与 exercise an ability 对照，指闲置不用。",
+            "C": "无专业化含义。",
+            "D": "可迁移并非该词语义。"
+          },
+          "evidence": {
+            "start": 1573,
+            "end": 1724,
+            "quote": "The relevant distinction is not between online and offline activity, but between arrangements that exercise an ability and those that leave it dormant."
+          },
+          "evidenceZh": "真正重要的区别不是线上与线下活动之分，而是某种安排能锻炼一项能力，还是让它闲置不用。",
+          "wordTarget": {
+            "start": 1716,
+            "end": 1723,
+            "quote": "dormant"
+          }
+        },
+        {
+          "id": 4,
+          "type": "inference",
+          "stem": "Which inference about communication workshops is best supported?",
+          "options": {
+            "A": "Their effectiveness increases when routine interactions disappear.",
+            "B": "They impose the same burden as inefficient administrative procedures.",
+            "C": "They should focus exclusively on face-to-face encounters.",
+            "D": "They may be insufficient if everyday settings rarely call for interpersonal judgment."
+          },
+          "answer": "D",
+          "analysis": {
+            "A": "原文未比较不同环境中的培训效果。",
+            "B": "没有比较培训与行政负担。",
+            "C": "第三段指出线上与线下并非决定性区别。",
+            "D": "第四段指出培训难以复制自发交流的不确定性，且日常环境需要反复锻炼判断力。"
+          },
+          "evidence": {
+            "start": 1968,
+            "end": 2093,
+            "quote": "What matters is whether the broader environment repeatedly gives people a reason to exercise judgment in dealing with others."
+          },
+          "evidenceZh": "关键在于，更广泛的环境是否反复给人们提供理由，让他们在与他人打交道时运用判断力。"
+        },
+        {
+          "id": 5,
+          "type": "attitude",
+          "stem": "The author’s attitude towards replacing routine encounters with technology is best described as",
+          "options": {
+            "A": "nostalgic about previous administrative systems.",
+            "B": "supportive regardless of educational consequences.",
+            "C": "qualified, with attention to efficiency and less obvious costs.",
+            "D": "convinced that convenience causes social decline."
+          },
+          "answer": "C",
+          "analysis": {
+            "A": "第三段否定保留所有低效流程。",
+            "B": "作者强调不能忽视潜在教育成本。",
+            "C": "全文承认效率收益，也指出尚未充分测量的成本，并保留因果判断。",
+            "D": "首段明确不声称已证明因果。"
+          },
+          "evidence": {
+            "start": 404,
+            "end": 552,
+            "quote": "This possibility does not establish that digital services cause social difficulties, but it complicates the way their benefits ought to be measured."
+          },
+          "evidenceZh": "这种可能性不能证明数字服务导致社交困难，却使衡量其收益的方法变得更复杂。"
+        }
+      ],
+      "vocabulary": [
+        {
+          "word": "encounter",
+          "zh": "交往；接触"
+        },
+        {
+          "word": "disproportionately",
+          "zh": "不成比例地"
+        },
+        {
+          "word": "dormant",
+          "zh": "闲置的"
+        },
+        {
+          "word": "spontaneous",
+          "zh": "自发的"
+        },
+        {
+          "word": "reproduce",
+          "zh": "再现；复制"
+        }
+      ]
+    }
+  ]
+}
