@@ -1,0 +1,45 @@
+name: AVENQIR / private recovery inventory
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'recovery/main-site/audit_private_state.py'
+      - '.github/workflows/avenqir-private-recovery-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  statuses: write
+concurrency:
+  group: avenqir-production
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.repository == 'initial2024/avenqir-site' && github.ref == 'refs/heads/main' && github.actor == 'initial2024'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Syntax check
+        run: python3 -m py_compile recovery/main-site/audit_private_state.py
+      - name: Read-only FTPS inventory, no private data in logs
+        env:
+          FTPS_USERNAME: ${{ secrets.AVENQIR_FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.AVENQIR_FTPS_PASSWORD }}
+        run: python3 -u recovery/main-site/audit_private_state.py
+      - name: Record audit execution
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          e=os.environ
+          state={'success':'success','failure':'failure','cancelled':'error'}.get(e['JOB_RESULT'],'error')
+          data={'state':state,'context':'avenqir/private-recovery-inventory','description':'Read-only recovery inventory '+state,'target_url':e['GITHUB_SERVER_URL']+'/'+e['GITHUB_REPOSITORY']+'/actions/runs/'+e['GITHUB_RUN_ID']}
+          req=urllib.request.Request('https://api.github.com/repos/'+e['GITHUB_REPOSITORY']+'/statuses/'+e['GITHUB_SHA'],data=json.dumps(data).encode(),headers={'Authorization':'Bearer '+e['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'},method='POST')
+          with urllib.request.urlopen(req,timeout=20) as r:print('RECOVERY_AUDIT_RECEIPT_HTTP',r.status)
+          PY
