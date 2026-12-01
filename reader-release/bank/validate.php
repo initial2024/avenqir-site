@@ -20,6 +20,12 @@ try{
    $matching=array_values(array_filter($p['sentences'],fn($s)=>$s['start']===$q['evidence']['start']&&$s['end']===$q['evidence']['end']&&$s['quote']===$q['evidence']['quote']));
    if(count($matching)!==1||$matching[0]['zh']!==$q['evidenceZh'])throw new RuntimeException('Evidence translation mismatch '.$p['id'].' Q'.$q['id']);
   }
+  preg_match_all("/[A-Za-z]+(?:['’-][A-Za-z]+)*/u",$p['article'],$words);
+  if(count($words[0])!==$row['word_count'])throw new RuntimeException('Word count mismatch');
+  foreach($p['questions'] as $q)if(isset($q['wordTarget'])){
+   $t=$q['wordTarget'];$chars=preg_split('//u',$p['article'],-1,PREG_SPLIT_NO_EMPTY);
+   if(!is_int($t['start'])||!is_int($t['end'])||$t['start']<0||$t['end']<=$t['start']||$t['end']>count($chars)||implode('',array_slice($chars,$t['start'],$t['end']-$t['start']))!==$t['quote'])throw new RuntimeException('Word target mismatch');
+  }
   $blind=\AveReader\Quality::blindPayload($p);
   foreach($blind['questions'] as $q)if(isset($q['answer'])||isset($q['analysis'])||isset($q['evidence']))throw new RuntimeException('Blind leak');
   if(\AveReader\Quality::approved($p,'author-fixture',[],str_repeat('x',32)))throw new RuntimeException('Unreviewed approved');

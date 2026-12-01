@@ -1,0 +1,1 @@
+Author-only batch import, 1–100 immutable candidates, same-origin V48 API. No review, issue, history mutation, public reader integration or learner writes. Candidate inventory is not approved inventory. New batch filenames are versioned.

@@ -1,0 +1,315 @@
+{
+  "id": "eng1-20261124-biodiversity-01",
+  "exam": "english_1",
+  "kind": "reading",
+  "difficulty": "L4",
+  "title": "The Cost of an Uncounted Habitat",
+  "source": {
+    "publisher": "The Guardian",
+    "title": "Outcry grows over Labour plan to exempt most brownfield sites from nature protection rules",
+    "date": "2026-11-24",
+    "url": "https://www.theguardian.com/politics/2026/nov/24/outcry-uk-plans-to-exempt-brownfield-sites-nature-protection-rules",
+    "rights": "original_adaptation"
+  },
+  "article": "Recent debate in Britain over environmental requirements for building on previously developed land illustrates the difficulty of designing a rule that is both inexpensive to administer and sensitive to local ecological conditions. At first sight, the previous use of a site appears to offer a convenient indication of its present value to wildlife. Land already occupied by buildings or industrial facilities might reasonably be expected to contain fewer valuable habitats than land that has remained largely undisturbed. Yet a description of how land was used in the past is not necessarily a reliable description of what has subsequently happened to it.\n\nImagine two disused industrial sites of similar size, one paved almost entirely with concrete and another containing patches of vegetation that have developed without deliberate management. Both might be assigned to the same administrative category, although the loss associated with redeveloping them could be quite different. If the category is used to determine whether an assessment is required, the distinction between the two sites will not even enter the calculation. An exemption can consequently remove not only a requirement to address environmental damage but also an opportunity to discover whether damage is likely to occur.\n\nThe obvious objection is that requiring an extensive survey for every modest building project could consume resources that might be used more productively elsewhere. An environmental policy that ignores the cost of collecting information may be difficult to implement, and excessive procedural demands can undermine public support for otherwise worthwhile objectives. However, the alternative to an exhaustive survey need not be the absence of any investigation. A preliminary examination that identifies sites with potentially significant ecological features could concentrate detailed assessments where their findings are most likely to affect a decision.\n\nThe argument for such a graduated procedure rests on a distinction between uncertainty that can safely be tolerated and uncertainty that can alter the merits of a proposal. Where an initial assessment indicates that a particular feature is readily replaceable, collecting much more information about it may add little to the decision. Where the feature could be irreplaceable, the value of discovering its presence before a decision is made becomes considerably greater. The same reasoning applies when damage can be avoided through a relatively small alteration to a project, since information collected only after construction has begun may arrive too late to make that alteration economical. A well-designed rule should therefore economise on investigation without systematically concealing the circumstances in which investigation matters most.",
+  "sentences": [
+    {
+      "start": 0,
+      "end": 230,
+      "quote": "Recent debate in Britain over environmental requirements for building on previously developed land illustrates the difficulty of designing a rule that is both inexpensive to administer and sensitive to local ecological conditions.",
+      "zh": "英国近期关于在已开发土地上建设的环境要求之讨论，说明制定既便于低成本执行又顾及当地生态条件的规则并不容易。"
+    },
+    {
+      "start": 231,
+      "end": 348,
+      "quote": "At first sight, the previous use of a site appears to offer a convenient indication of its present value to wildlife.",
+      "zh": "乍看之下，土地先前的用途似乎可以便捷地反映其目前对野生生物的价值。"
+    },
+    {
+      "start": 349,
+      "end": 521,
+      "quote": "Land already occupied by buildings or industrial facilities might reasonably be expected to contain fewer valuable habitats than land that has remained largely undisturbed.",
+      "zh": "人们或许有理由预期，曾被建筑或工业设施占用的土地比基本未受扰动的土地拥有更少的珍贵栖息地。"
+    },
+    {
+      "start": 522,
+      "end": 655,
+      "quote": "Yet a description of how land was used in the past is not necessarily a reliable description of what has subsequently happened to it.",
+      "zh": "然而，对土地过去用途的描述未必能可靠地描述其后来发生的变化。"
+    },
+    {
+      "start": 657,
+      "end": 846,
+      "quote": "Imagine two disused industrial sites of similar size, one paved almost entirely with concrete and another containing patches of vegetation that have developed without deliberate management.",
+      "zh": "设想两处面积相近的废弃工业用地，一处几乎完全铺着混凝土，另一处拥有未经人为管理而自行生长的片片植被。"
+    },
+    {
+      "start": 847,
+      "end": 984,
+      "quote": "Both might be assigned to the same administrative category, although the loss associated with redeveloping them could be quite different.",
+      "zh": "两者可能被归入同一行政类别，尽管重新开发所造成的损失可能截然不同。"
+    },
+    {
+      "start": 985,
+      "end": 1131,
+      "quote": "If the category is used to determine whether an assessment is required, the distinction between the two sites will not even enter the calculation.",
+      "zh": "如果使用该类别决定是否需要评估，那么两处土地的差别甚至不会进入考量。"
+    },
+    {
+      "start": 1132,
+      "end": 1294,
+      "quote": "An exemption can consequently remove not only a requirement to address environmental damage but also an opportunity to discover whether damage is likely to occur.",
+      "zh": "因此，豁免不仅可能取消处理环境损害的要求，也可能消除发现损害是否可能发生的机会。"
+    },
+    {
+      "start": 1296,
+      "end": 1461,
+      "quote": "The obvious objection is that requiring an extensive survey for every modest building project could consume resources that might be used more productively elsewhere.",
+      "zh": "显而易见的反对意见是，要求每一个小型建设项目都进行全面调查，可能耗费本可在其他地方更有效利用的资源。"
+    },
+    {
+      "start": 1462,
+      "end": 1663,
+      "quote": "An environmental policy that ignores the cost of collecting information may be difficult to implement, and excessive procedural demands can undermine public support for otherwise worthwhile objectives.",
+      "zh": "忽视信息收集成本的环境政策可能难以实施，过度的程序要求可能损害公众对原本有价值目标的支持。"
+    },
+    {
+      "start": 1664,
+      "end": 1758,
+      "quote": "However, the alternative to an exhaustive survey need not be the absence of any investigation.",
+      "zh": "然而，全面调查的替代方案不一定是完全不开展调查。"
+    },
+    {
+      "start": 1759,
+      "end": 1953,
+      "quote": "A preliminary examination that identifies sites with potentially significant ecological features could concentrate detailed assessments where their findings are most likely to affect a decision.",
+      "zh": "通过初步检查识别可能具有重要生态特征的地点，可以将详细评估集中在其结论最可能影响决策的地方。"
+    },
+    {
+      "start": 1955,
+      "end": 2127,
+      "quote": "The argument for such a graduated procedure rests on a distinction between uncertainty that can safely be tolerated and uncertainty that can alter the merits of a proposal.",
+      "zh": "支持这种分级程序的理由，建立在可以安全容忍的不确定性与能够改变提案利弊判断的不确定性之间的区别上。"
+    },
+    {
+      "start": 2128,
+      "end": 2289,
+      "quote": "Where an initial assessment indicates that a particular feature is readily replaceable, collecting much more information about it may add little to the decision.",
+      "zh": "如果初步评估表明某项特征容易替代，收集更多相关信息可能对决策帮助不大。"
+    },
+    {
+      "start": 2290,
+      "end": 2425,
+      "quote": "Where the feature could be irreplaceable, the value of discovering its presence before a decision is made becomes considerably greater.",
+      "zh": "如果该特征可能无法替代，在作出决策前发现其存在的价值便大大增加。"
+    },
+    {
+      "start": 2426,
+      "end": 2649,
+      "quote": "The same reasoning applies when damage can be avoided through a relatively small alteration to a project, since information collected only after construction has begun may arrive too late to make that alteration economical.",
+      "zh": "如果只需相对小幅地修改项目就能避免损害，同样的推理也适用，因为在建设开始后才收集的信息，可能来得太晚，以致无法经济地进行修改。"
+    },
+    {
+      "start": 2650,
+      "end": 2803,
+      "quote": "A well-designed rule should therefore economise on investigation without systematically concealing the circumstances in which investigation matters most.",
+      "zh": "因此，设计良好的规则应节省调查资源，但不应系统性地掩盖调查最重要的情形。"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "type": "main_idea",
+      "stem": "The passage is primarily concerned with",
+      "options": {
+        "A": "the advantages of preserving all former industrial sites.",
+        "B": "the need for proportionate investigation before applying environmental exemptions.",
+        "C": "the economic benefits of urban redevelopment.",
+        "D": "the relative effectiveness of methods of habitat restoration."
+      },
+      "answer": "B",
+      "analysis": {
+        "A": "未主张全部保留。",
+        "B": "全文权衡调查成本与遗漏生态价值风险，提出分级调查。",
+        "C": "开发经济收益非主线。",
+        "D": "未比较恢复方法。"
+      },
+      "evidence": {
+        "start": 2650,
+        "end": 2803,
+        "quote": "A well-designed rule should therefore economise on investigation without systematically concealing the circumstances in which investigation matters most."
+      },
+      "evidenceZh": "因此，设计良好的规则应节省调查资源，但不应系统性地掩盖调查最重要的情形。",
+      "promptZh": "本文主要关注什么？",
+      "optionsZh": {
+        "A": "保留所有旧工业用地的优势。",
+        "B": "实施环境豁免前开展适度调查的必要性。",
+        "C": "城市再开发的经济收益。",
+        "D": "栖息地恢复方法的相对成效。"
+      }
+    },
+    {
+      "id": 2,
+      "type": "inference",
+      "stem": "What can be inferred from the comparison in Paragraph 2?",
+      "options": {
+        "A": "Administrative categories are determined principally by current ecological features.",
+        "B": "Former industrial sites usually suffer more damage than undeveloped land.",
+        "C": "Similar administrative treatment can conceal differences relevant to environmental decisions.",
+        "D": "Unmanaged vegetation is necessarily more valuable than planted vegetation."
+      },
+      "answer": "C",
+      "analysis": {
+        "A": "例子表明相同类别可有不同生态特征。",
+        "B": "未比较普遍损害。",
+        "C": "分类相同但损失不同，分类可能掩盖相关差异。",
+        "D": "未比较植被的普遍价值。"
+      },
+      "evidence": {
+        "start": 847,
+        "end": 984,
+        "quote": "Both might be assigned to the same administrative category, although the loss associated with redeveloping them could be quite different."
+      },
+      "evidenceZh": "两者可能被归入同一行政类别，尽管重新开发所造成的损失可能截然不同。",
+      "promptZh": "从第二段对比可推断出什么？",
+      "optionsZh": {
+        "A": "行政类别主要由当前生态特征决定。",
+        "B": "旧工业用地通常比未开发土地受到更多损害。",
+        "C": "相似的行政处理可能掩盖与环境决策有关的差异。",
+        "D": "未经管理的植被必然比人为栽植的更有价值。"
+      }
+    },
+    {
+      "id": 3,
+      "type": "argument",
+      "stem": "The opening sentence of Paragraph 3 serves to",
+      "options": {
+        "A": "acknowledge a practical difficulty that the proposed approach must accommodate.",
+        "B": "demonstrate that ecological investigation is ineffective.",
+        "C": "establish that small projects should be exempt from assessment.",
+        "D": "explain why public opposition is the main obstacle to redevelopment."
+      },
+      "answer": "A",
+      "analysis": {
+        "A": "承认全面调查的成本，为分级调查铺垫。",
+        "B": "并未否定调查有效性。",
+        "C": "后文支持初步检查。",
+        "D": "未主张公众反对是主要障碍。"
+      },
+      "evidence": {
+        "start": 1296,
+        "end": 1461,
+        "quote": "The obvious objection is that requiring an extensive survey for every modest building project could consume resources that might be used more productively elsewhere."
+      },
+      "evidenceZh": "显而易见的反对意见是，要求每一个小型建设项目都进行全面调查，可能耗费本可在其他地方更有效利用的资源。",
+      "promptZh": "第三段开头一句的作用是什么？",
+      "optionsZh": {
+        "A": "承认所提出的方法必须兼顾的实际困难。",
+        "B": "证明生态调查无效。",
+        "C": "确立小项目应免于评估。",
+        "D": "解释公众反对为何是再开发主要障碍。"
+      }
+    },
+    {
+      "id": 4,
+      "type": "vocabulary",
+      "stem": "The word “graduated” in Paragraph 4 is closest in meaning to",
+      "options": {
+        "A": "concluded.",
+        "B": "standardised.",
+        "C": "voluntary.",
+        "D": "adjusted by degrees."
+      },
+      "answer": "D",
+      "analysis": {
+        "A": "不是结束。",
+        "B": "分级不是统一标准化。",
+        "C": "没有自愿含义。",
+        "D": "对应先初查再按重要性深入调查。"
+      },
+      "evidence": {
+        "start": 1955,
+        "end": 2127,
+        "quote": "The argument for such a graduated procedure rests on a distinction between uncertainty that can safely be tolerated and uncertainty that can alter the merits of a proposal."
+      },
+      "evidenceZh": "支持这种分级程序的理由，建立在可以安全容忍的不确定性与能够改变提案利弊判断的不确定性之间的区别上。",
+      "promptZh": "第四段 graduated 最接近何义？",
+      "optionsZh": {
+        "A": "结束的。",
+        "B": "标准化的。",
+        "C": "自愿的。",
+        "D": "分级调整的。"
+      },
+      "wordTarget": {
+        "start": 1979,
+        "end": 1988,
+        "quote": "graduated"
+      }
+    },
+    {
+      "id": 5,
+      "type": "inference",
+      "stem": "The author would most likely regard additional investigation as worthwhile when",
+      "options": {
+        "A": "an applicant has already agreed to restore any lost habitat.",
+        "B": "a site is assigned to a category normally associated with little ecological value.",
+        "C": "its findings could change the balance of reasons for accepting a proposal.",
+        "D": "the same procedure can be applied to every development."
+      },
+      "answer": "C",
+      "analysis": {
+        "A": "承诺恢复不保证信息有额外价值。",
+        "B": "分类不足以决定调查价值。",
+        "C": "能改变决策利弊的信息值得投入。",
+        "D": "作者主张按实际情况分级。"
+      },
+      "evidence": {
+        "start": 1955,
+        "end": 2127,
+        "quote": "The argument for such a graduated procedure rests on a distinction between uncertainty that can safely be tolerated and uncertainty that can alter the merits of a proposal."
+      },
+      "evidenceZh": "支持这种分级程序的理由，建立在可以安全容忍的不确定性与能够改变提案利弊判断的不确定性之间的区别上。",
+      "promptZh": "作者最可能认为什么情况下值得进行额外调查？",
+      "optionsZh": {
+        "A": "申请人已承诺恢复所有丧失的栖息地。",
+        "B": "地点属于通常被认为生态价值较低的类别。",
+        "C": "调查发现可能改变接受提案的理由权衡。",
+        "D": "所有开发项目可以应用同一程序。"
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "undisturbed",
+      "zh": "未受扰动的"
+    },
+    {
+      "word": "redeveloping",
+      "zh": "重新开发"
+    },
+    {
+      "word": "exemption",
+      "zh": "豁免"
+    },
+    {
+      "word": "exhaustive",
+      "zh": "详尽的"
+    },
+    {
+      "word": "preliminary",
+      "zh": "初步的"
+    },
+    {
+      "word": "graduated",
+      "zh": "分级的"
+    },
+    {
+      "word": "irreplaceable",
+      "zh": "不可替代的"
+    },
+    {
+      "word": "economise",
+      "zh": "节约"
+    }
+  ]
+}
