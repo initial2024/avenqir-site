@@ -1,0 +1,290 @@
+{
+  "id": "eng1-20261110-labour-01",
+  "exam": "english_1",
+  "kind": "reading",
+  "difficulty": "L4",
+  "title": "The Missing Rung on the Career Ladder",
+  "source": {
+    "publisher": "OECD",
+    "title": "Unemployment Rates, OECD - Updated: November 2026",
+    "date": "2026-11-10",
+    "url": "https://www.oecd.org/en/data/insights/statistical-releases/2026/11/unemployement-rates-updated-november-2026.html",
+    "rights": "original_adaptation"
+  },
+  "article": "The OECD's November 2026 unemployment release reported that the jobless rate among people aged fifteen to twenty-four had reached 11.5 percent, its highest point of that year. A figure of this sort invites governments to count how many young people have found work, but the number alone tells us surprisingly little about whether those jobs are opening up routes to more productive employment. What deserves attention is not simply the availability of an initial position but the relationship between that position and the next one.\n\nSuppose two firms respond to a shortage of experienced employees by recruiting school leavers. One assigns its recruits a succession of supervised tasks whose difficulty gradually increases, whereas the other uses them to perform a narrow set of duties that experienced workers would rather avoid. The immediate employment statistics would register both firms in much the same way, even though the opportunities they provide for subsequent advancement differ markedly. An employment programme that rewards placements alone may therefore encourage the second approach without ever intending to do so.\n\nIt is tempting to conclude that public subsidies should be conditional on an employer's promise to provide training, yet a promise can be easier to document than the development of competence itself. A company may comply with a requirement to deliver a specified number of training hours while leaving recruits no more capable of performing unfamiliar tasks. The problem is thus one of measurement rather than a straightforward choice between intervention and neglect. To treat easily verified inputs as reliable substitutes for outcomes is to mistake the administrative convenience of an indicator for its educational significance.\n\nNone of this implies that every temporary job is a dead end or that policymakers can predict an individual's career from a single assessment. Following a group of recruits over time, however, could reveal whether their range of responsibilities has expanded and whether employers elsewhere recognise the skills they have acquired. Such evidence is slower and more expensive to collect than a count of placements, and its interpretation requires care when local economic conditions change. But if the objective is to improve young people's prospects rather than simply their presence on a payroll, some of that additional effort is unavoidable.",
+  "sentences": [
+    {
+      "start": 0,
+      "end": 175,
+      "quote": "The OECD's November 2026 unemployment release reported that the jobless rate among people aged fifteen to twenty-four had reached 11.5 percent, its highest point of that year.",
+      "zh": "经合组织2026年11月发布的失业数据表明，15至24岁人群的失业率已达到11.5%，为当年最高值。"
+    },
+    {
+      "start": 176,
+      "end": 393,
+      "quote": "A figure of this sort invites governments to count how many young people have found work, but the number alone tells us surprisingly little about whether those jobs are opening up routes to more productive employment.",
+      "zh": "这类数据促使政府统计有多少年轻人找到工作，但仅凭这一数字，我们很难判断这些工作是否为更具生产性的就业开辟了道路。"
+    },
+    {
+      "start": 394,
+      "end": 532,
+      "quote": "What deserves attention is not simply the availability of an initial position but the relationship between that position and the next one.",
+      "zh": "值得关注的不只是初始岗位是否可获得，更是这一岗位与下一岗位之间的联系。"
+    },
+    {
+      "start": 534,
+      "end": 628,
+      "quote": "Suppose two firms respond to a shortage of experienced employees by recruiting school leavers.",
+      "zh": "假设两家公司都通过招聘刚离校的年轻人来应对经验丰富的员工短缺。"
+    },
+    {
+      "start": 629,
+      "end": 831,
+      "quote": "One assigns its recruits a succession of supervised tasks whose difficulty gradually increases, whereas the other uses them to perform a narrow set of duties that experienced workers would rather avoid.",
+      "zh": "一家公司让新员工在监督指导下完成难度逐渐增加的一系列任务，而另一家公司则让他们执行经验丰富的员工不愿承担的一小部分职责。"
+    },
+    {
+      "start": 832,
+      "end": 1002,
+      "quote": "The immediate employment statistics would register both firms in much the same way, even though the opportunities they provide for subsequent advancement differ markedly.",
+      "zh": "尽管两家公司提供的后续晋升机会截然不同，即时就业统计对两者的记录却大致相同。"
+    },
+    {
+      "start": 1003,
+      "end": 1133,
+      "quote": "An employment programme that rewards placements alone may therefore encourage the second approach without ever intending to do so.",
+      "zh": "因此，仅奖励就业安置数量的就业计划可能无意中鼓励第二种做法。"
+    },
+    {
+      "start": 1135,
+      "end": 1334,
+      "quote": "It is tempting to conclude that public subsidies should be conditional on an employer's promise to provide training, yet a promise can be easier to document than the development of competence itself.",
+      "zh": "人们容易得出结论，认为公共补贴应以雇主承诺提供培训为条件；然而，比起能力本身的发展，承诺更容易形成书面记录。"
+    },
+    {
+      "start": 1335,
+      "end": 1493,
+      "quote": "A company may comply with a requirement to deliver a specified number of training hours while leaving recruits no more capable of performing unfamiliar tasks.",
+      "zh": "一家公司可能遵守提供规定培训时数的要求，却没有让新员工更有能力完成陌生任务。"
+    },
+    {
+      "start": 1494,
+      "end": 1603,
+      "quote": "The problem is thus one of measurement rather than a straightforward choice between intervention and neglect.",
+      "zh": "因此，问题在于如何衡量效果，而不是在干预和放任之间作简单选择。"
+    },
+    {
+      "start": 1604,
+      "end": 1767,
+      "quote": "To treat easily verified inputs as reliable substitutes for outcomes is to mistake the administrative convenience of an indicator for its educational significance.",
+      "zh": "把容易核实的投入当成结果的可靠替代指标，就是把指标在行政上的便利性误认为其教育意义。"
+    },
+    {
+      "start": 1769,
+      "end": 1910,
+      "quote": "None of this implies that every temporary job is a dead end or that policymakers can predict an individual's career from a single assessment.",
+      "zh": "这些论述并不意味着每份临时工作都是没有前途的，也不意味着政策制定者可以凭一次评估预测个人职业生涯。"
+    },
+    {
+      "start": 1911,
+      "end": 2099,
+      "quote": "Following a group of recruits over time, however, could reveal whether their range of responsibilities has expanded and whether employers elsewhere recognise the skills they have acquired.",
+      "zh": "然而，长期追踪一批新员工可以揭示他们的职责范围是否扩大，以及其他雇主是否认可他们习得的技能。"
+    },
+    {
+      "start": 2100,
+      "end": 2257,
+      "quote": "Such evidence is slower and more expensive to collect than a count of placements, and its interpretation requires care when local economic conditions change.",
+      "zh": "收集这类证据比统计就业安置数量更慢、成本更高，而且当当地经济状况变化时，需要谨慎解释这些证据。"
+    },
+    {
+      "start": 2258,
+      "end": 2412,
+      "quote": "But if the objective is to improve young people's prospects rather than simply their presence on a payroll, some of that additional effort is unavoidable.",
+      "zh": "但是，如果目标是改善年轻人的发展前景，而不只是让他们出现在工资名册上，那么其中一些额外努力便不可避免。"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "type": "main_idea",
+      "stem": "Which of the following best states the author's central concern?",
+      "options": {
+        "A": "Public employment subsidies should be replaced by private training schemes.",
+        "B": "Young people's employment should be evaluated in terms of subsequent skill and career development.",
+        "C": "Temporary employment is increasingly replacing permanent work among school leavers.",
+        "D": "Employment statistics should be collected more frequently during economic downturns."
+      },
+      "answer": "B",
+      "analysis": {
+        "A": "作者未主张取消公共补贴。",
+        "B": "全文区分初次就业数量与后续能力及职业发展。",
+        "C": "未讨论临时岗位替代长期岗位的趋势。",
+        "D": "问题是衡量内容而非统计频率。"
+      },
+      "evidence": {
+        "start": 2258,
+        "end": 2412,
+        "quote": "But if the objective is to improve young people's prospects rather than simply their presence on a payroll, some of that additional effort is unavoidable."
+      },
+      "evidenceZh": "但是，如果目标是改善年轻人的发展前景，而不只是让他们出现在工资名册上，那么其中一些额外努力便不可避免。",
+      "promptZh": "下列哪项最能概括作者的核心关切？",
+      "optionsZh": {
+        "A": "公共就业补贴应由私人培训计划取代。",
+        "B": "应从后续技能及职业发展角度评价青年就业。",
+        "C": "临时就业越来越多地取代离校者的长期工作。",
+        "D": "经济衰退时期应更频繁地收集就业数据。"
+      }
+    },
+    {
+      "id": 2,
+      "type": "argument",
+      "stem": "The example of the two firms is intended to show that",
+      "options": {
+        "A": "the value of a placement cannot always be inferred from its contribution to employment figures.",
+        "B": "experienced workers benefit more from formal training than new recruits.",
+        "C": "a shortage of skilled labour necessarily leads to more demanding entry-level jobs.",
+        "D": "companies that offer limited duties face greater recruitment costs."
+      },
+      "answer": "A",
+      "analysis": {
+        "A": "两个岗位的就业统计贡献相近，但后续发展价值不同。",
+        "B": "没有比较培训收益。",
+        "C": "第二家公司恰好提供狭窄职责，反驳必然性。",
+        "D": "未比较招聘成本。"
+      },
+      "evidence": {
+        "start": 832,
+        "end": 1002,
+        "quote": "The immediate employment statistics would register both firms in much the same way, even though the opportunities they provide for subsequent advancement differ markedly."
+      },
+      "evidenceZh": "尽管两家公司提供的后续晋升机会截然不同，即时就业统计对两者的记录却大致相同。",
+      "promptZh": "两家公司的例子意在说明什么？",
+      "optionsZh": {
+        "A": "不能总是从一个岗位对就业数据的贡献推断其价值。",
+        "B": "经验员工比新员工更能从正式培训中受益。",
+        "C": "熟练劳动力短缺必然带来更有挑战性的入门岗位。",
+        "D": "只提供有限职责的公司面临更高招聘成本。"
+      }
+    },
+    {
+      "id": 3,
+      "type": "vocabulary",
+      "stem": "The word “conditional” in Paragraph 3 is closest in meaning to",
+      "options": {
+        "A": "temporary.",
+        "B": "competitive.",
+        "C": "unrestricted.",
+        "D": "dependent."
+      },
+      "answer": "D",
+      "analysis": {
+        "A": "并非暂时性。",
+        "B": "并非竞争性。",
+        "C": "与有条件含义相反。",
+        "D": "conditional on表示取决于某项条件。"
+      },
+      "evidence": {
+        "start": 1135,
+        "end": 1334,
+        "quote": "It is tempting to conclude that public subsidies should be conditional on an employer's promise to provide training, yet a promise can be easier to document than the development of competence itself."
+      },
+      "evidenceZh": "人们容易得出结论，认为公共补贴应以雇主承诺提供培训为条件；然而，比起能力本身的发展，承诺更容易形成书面记录。",
+      "promptZh": "第三段中的 conditional 最接近哪个词的含义？",
+      "optionsZh": {
+        "A": "暂时的。",
+        "B": "竞争性的。",
+        "C": "不受限制的。",
+        "D": "取决于某条件的。"
+      }
+    },
+    {
+      "id": 4,
+      "type": "inference",
+      "stem": "What can be inferred about measuring the number of training hours?",
+      "options": {
+        "A": "It is likely to discourage employers from recruiting school leavers.",
+        "B": "It is inherently more costly than following workers over time.",
+        "C": "It may capture compliance without establishing meaningful skill gains.",
+        "D": "It can replace assessments of performance in unfamiliar tasks."
+      },
+      "answer": "C",
+      "analysis": {
+        "A": "没有招聘意愿方面的证据。",
+        "B": "原文说追踪结果比计数更昂贵。",
+        "C": "满足时数规定不等于获得实际能力。",
+        "D": "作者反对将投入当结果。"
+      },
+      "evidence": {
+        "start": 1335,
+        "end": 1493,
+        "quote": "A company may comply with a requirement to deliver a specified number of training hours while leaving recruits no more capable of performing unfamiliar tasks."
+      },
+      "evidenceZh": "一家公司可能遵守提供规定培训时数的要求，却没有让新员工更有能力完成陌生任务。",
+      "promptZh": "关于衡量培训时数，可以推断出什么？",
+      "optionsZh": {
+        "A": "可能使雇主不愿招聘离校者。",
+        "B": "其成本必然高于长期追踪员工。",
+        "C": "可能记录合规情况，却无法确认有意义的技能提升。",
+        "D": "可以替代陌生任务表现评估。"
+      }
+    },
+    {
+      "id": 5,
+      "type": "attitude",
+      "stem": "The author's view of following recruits over time is best described as",
+      "options": {
+        "A": "supportive but conscious of its practical limitations.",
+        "B": "sceptical because individual careers cannot be predicted.",
+        "C": "enthusiastic about replacing all existing indicators.",
+        "D": "indifferent to the reliability of the resulting evidence."
+      },
+      "answer": "A",
+      "analysis": {
+        "A": "认可追踪价值，同时承认成本和解释局限。",
+        "B": "不能预测个人职业不等于否定群体追踪。",
+        "C": "未要求完全取代现有指标。",
+        "D": "明确强调谨慎解释。"
+      },
+      "evidence": {
+        "start": 2100,
+        "end": 2257,
+        "quote": "Such evidence is slower and more expensive to collect than a count of placements, and its interpretation requires care when local economic conditions change."
+      },
+      "evidenceZh": "收集这类证据比统计就业安置数量更慢、成本更高，而且当当地经济状况变化时，需要谨慎解释这些证据。",
+      "promptZh": "作者对长期追踪新员工的看法最适合怎样描述？",
+      "optionsZh": {
+        "A": "支持，但意识到实际局限。",
+        "B": "因不能预测个人职业而持怀疑态度。",
+        "C": "热衷于取代全部现有指标。",
+        "D": "不关心所得证据的可靠性。"
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "succession",
+      "zh": "一系列；连续发生"
+    },
+    {
+      "word": "placements",
+      "zh": "就业安置"
+    },
+    {
+      "word": "competence",
+      "zh": "胜任能力"
+    },
+    {
+      "word": "substitutes",
+      "zh": "替代物"
+    },
+    {
+      "word": "prospects",
+      "zh": "发展前景"
+    },
+    {
+      "word": "unavoidable",
+      "zh": "不可避免的"
+    }
+  ]
+}

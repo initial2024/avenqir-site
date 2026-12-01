@@ -1,0 +1,30 @@
+{
+  "schema": "ave-public-candidate-bank-v1",
+  "notice": "Original essays only; candidate content and solutions are public by user authorization. Never includes learner data. No independent review asserted.",
+  "packets": [
+    {
+      "id": "eng1-20261110-labour-01",
+      "path": "packets/eng1-20261110-labour-01.json",
+      "source_date": "2026-11-10",
+      "difficulty": "L4",
+      "review": "PENDING_INDEPENDENT",
+      "word_count": 367
+    },
+    {
+      "id": "eng1-20261128-adaptation-01",
+      "path": "packets/eng1-20261128-adaptation-01.json",
+      "source_date": "2026-11-28",
+      "difficulty": "L4",
+      "review": "PENDING_INDEPENDENT",
+      "word_count": 367
+    },
+    {
+      "id": "eng1-20261129-relational-01",
+      "path": "packets/eng1-20261129-relational-01.json",
+      "source_date": "2026-11-29",
+      "difficulty": "L4",
+      "review": "PENDING_INDEPENDENT",
+      "word_count": 330
+    }
+  ]
+}

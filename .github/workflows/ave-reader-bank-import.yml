@@ -1,0 +1,35 @@
+name: AVE reader / candidate bank validation and authorized import
+on:
+  push:
+    branches: [main]
+    paths: ['reader-release/bank/**', '.github/workflows/ave-reader-bank-import.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ave-private-candidate-import
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: php reader-release/bank/validate.php
+      - run: node --check reader-release/bank/import.cjs
+  import:
+    needs: validate
+    if: github.repository == 'initial2024/avenqir-site' && github.ref == 'refs/heads/main' && github.actor == 'initial2024'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Import only immutable candidates via authorized production API
+        env:
+          AVE_READER_CONFIG_JSON: ${{ secrets.AVE_READER_CONFIG_JSON }}
+        run: node reader-release/bank/import.cjs

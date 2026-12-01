@@ -1,0 +1,290 @@
+{
+  "id": "eng1-20261128-adaptation-01",
+  "exam": "english_1",
+  "kind": "reading",
+  "difficulty": "L4",
+  "title": "When Adaptation Changes the Question",
+  "source": {
+    "publisher": "The Guardian",
+    "title": "Trump crackdown shatters US hopes for Guatemalans displaced by climate crisis",
+    "date": "2026-11-28",
+    "url": "https://www.theguardian.com/world/2026/nov/28/guatemala-climate-crisis-trump-deportation-crackdown",
+    "rights": "original_adaptation"
+  },
+  "article": "Reports from drought-affected communities in Guatemala have brought attention to the difficult decisions facing families whose livelihoods depend on agriculture. The most obvious response to a failed harvest is to ask what could be done to prevent the next one, a question that naturally directs attention towards water supplies and more resilient crops. Useful as those measures may be, they address only part of the problem, because the consequences of an agricultural failure depend on the options available to a household afterwards.\n\nConsider two farmers who expect a season of uncertain rainfall and have been offered identical equipment for conserving water. The farmer with savings may experiment with unfamiliar crops and wait to see whether the investment pays off, while the farmer with outstanding debts cannot afford an additional season of disappointing returns. Even a technically sound investment can consequently be beyond the reach of the person for whom its benefits would be greatest. A programme evaluated exclusively by the equipment it distributes would fail to register this difference.\n\nThis observation complicates a familiar distinction between emergency relief and long-term adaptation. Food assistance is generally thought of as a response to an immediate need, whereas the construction of infrastructure is more readily described as an investment in the future. Yet assistance that prevents a household from disposing of productive assets during a difficult year may preserve the very means by which it could adapt in later years. The distinction between the two forms of support is therefore less clear when one considers their effects over time rather than their stated objectives.\n\nNor should the success of an adaptation policy be identified with a decision by every recipient to remain in agriculture. Some households may reasonably prefer to diversify their sources of income, and a policy that makes such a choice possible can be valuable even if the area under cultivation contracts. Whether a family stays on the land or seeks another livelihood is not, in itself, a sufficient indication of its ability to withstand future shocks. The appropriate measure of progress is the extent to which people can choose among viable responses, rather than being compelled to accept whichever option remains when all the others have disappeared.",
+  "sentences": [
+    {
+      "start": 0,
+      "end": 161,
+      "quote": "Reports from drought-affected communities in Guatemala have brought attention to the difficult decisions facing families whose livelihoods depend on agriculture.",
+      "zh": "来自危地马拉受旱灾影响社区的报道，使人们关注到依靠农业维持生计的家庭所面临的艰难决策。"
+    },
+    {
+      "start": 162,
+      "end": 354,
+      "quote": "The most obvious response to a failed harvest is to ask what could be done to prevent the next one, a question that naturally directs attention towards water supplies and more resilient crops.",
+      "zh": "面对歉收，最直观的回应是询问如何防止下一次歉收，这自然会使人们关注水资源供应和更具抗逆性的作物。"
+    },
+    {
+      "start": 355,
+      "end": 537,
+      "quote": "Useful as those measures may be, they address only part of the problem, because the consequences of an agricultural failure depend on the options available to a household afterwards.",
+      "zh": "尽管这些措施可能很有用，它们只解决了部分问题，因为农业生产失败的后果取决于家庭随后拥有的选择。"
+    },
+    {
+      "start": 539,
+      "end": 665,
+      "quote": "Consider two farmers who expect a season of uncertain rainfall and have been offered identical equipment for conserving water.",
+      "zh": "设想两名预期某季降雨不确定的农民，他们获得了完全相同的节水设备。"
+    },
+    {
+      "start": 666,
+      "end": 876,
+      "quote": "The farmer with savings may experiment with unfamiliar crops and wait to see whether the investment pays off, while the farmer with outstanding debts cannot afford an additional season of disappointing returns.",
+      "zh": "拥有储蓄的农民可以尝试陌生作物并等待投资见效，而尚有债务的农民则无法再承受一个收益令人失望的季节。"
+    },
+    {
+      "start": 877,
+      "end": 1004,
+      "quote": "Even a technically sound investment can consequently be beyond the reach of the person for whom its benefits would be greatest.",
+      "zh": "因此，即便技术上合理的投资，对最能从中受益的人来说也可能是可望而不可即的。"
+    },
+    {
+      "start": 1005,
+      "end": 1110,
+      "quote": "A programme evaluated exclusively by the equipment it distributes would fail to register this difference.",
+      "zh": "只以发放设备数量来评价的项目无法反映这一差别。"
+    },
+    {
+      "start": 1112,
+      "end": 1214,
+      "quote": "This observation complicates a familiar distinction between emergency relief and long-term adaptation.",
+      "zh": "这一观察使应急救济与长期适应之间的常见区分变得更复杂。"
+    },
+    {
+      "start": 1215,
+      "end": 1391,
+      "quote": "Food assistance is generally thought of as a response to an immediate need, whereas the construction of infrastructure is more readily described as an investment in the future.",
+      "zh": "粮食援助通常被视为对即时需求的回应，而基础设施建设则更容易被描述为对未来的投资。"
+    },
+    {
+      "start": 1392,
+      "end": 1560,
+      "quote": "Yet assistance that prevents a household from disposing of productive assets during a difficult year may preserve the very means by which it could adapt in later years.",
+      "zh": "然而，能够防止家庭在困难年份处置生产性资产的援助，可能保住该家庭今后适应变化所必需的手段。"
+    },
+    {
+      "start": 1561,
+      "end": 1713,
+      "quote": "The distinction between the two forms of support is therefore less clear when one considers their effects over time rather than their stated objectives.",
+      "zh": "因此，如果考察两种支持随时间产生的影响，而非其明示目标，两者的界限就不那么清晰了。"
+    },
+    {
+      "start": 1715,
+      "end": 1836,
+      "quote": "Nor should the success of an adaptation policy be identified with a decision by every recipient to remain in agriculture.",
+      "zh": "也不应把适应政策的成功等同于每一位受益者都决定继续从事农业。"
+    },
+    {
+      "start": 1837,
+      "end": 2021,
+      "quote": "Some households may reasonably prefer to diversify their sources of income, and a policy that makes such a choice possible can be valuable even if the area under cultivation contracts.",
+      "zh": "有些家庭可能有理由选择使收入来源多样化；即使耕种面积缩小，使这一选择成为可能的政策也可能有价值。"
+    },
+    {
+      "start": 2022,
+      "end": 2170,
+      "quote": "Whether a family stays on the land or seeks another livelihood is not, in itself, a sufficient indication of its ability to withstand future shocks.",
+      "zh": "家庭继续务农还是寻求其他生计，本身不足以说明其抵御未来冲击的能力。"
+    },
+    {
+      "start": 2171,
+      "end": 2372,
+      "quote": "The appropriate measure of progress is the extent to which people can choose among viable responses, rather than being compelled to accept whichever option remains when all the others have disappeared.",
+      "zh": "恰当的进步衡量标准是人们能够在可行应对方式之间作出选择的程度，而不是在其他选项全部消失后被迫接受仅剩的一种。"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "type": "main_idea",
+      "stem": "The passage is primarily concerned with",
+      "options": {
+        "A": "establishing which crops are most resistant to drought.",
+        "B": "demonstrating that agricultural infrastructure should replace emergency assistance.",
+        "C": "reconsidering climate adaptation in terms of households' capacity to choose viable responses.",
+        "D": "showing that rural households should abandon agriculture when rainfall declines."
+      },
+      "answer": "C",
+      "analysis": {
+        "A": "未比较作物抗旱性。",
+        "B": "第三段论证两种支持可能互补。",
+        "C": "结尾将适应成效界定为可行选择能力。",
+        "D": "末段反对统一要求离农或留农。"
+      },
+      "evidence": {
+        "start": 2171,
+        "end": 2372,
+        "quote": "The appropriate measure of progress is the extent to which people can choose among viable responses, rather than being compelled to accept whichever option remains when all the others have disappeared."
+      },
+      "evidenceZh": "恰当的进步衡量标准是人们能够在可行应对方式之间作出选择的程度，而不是在其他选项全部消失后被迫接受仅剩的一种。",
+      "promptZh": "本文主要关注什么？",
+      "optionsZh": {
+        "A": "确定哪些作物最耐旱。",
+        "B": "证明农业基础设施应取代应急援助。",
+        "C": "从家庭选择可行应对方式的能力重新思考气候适应。",
+        "D": "证明降雨减少时农村家庭应放弃农业。"
+      }
+    },
+    {
+      "id": 2,
+      "type": "inference",
+      "stem": "What does the comparison between the two farmers suggest?",
+      "options": {
+        "A": "Financial circumstances may determine whether a household can exploit a useful technology.",
+        "B": "Equipment distribution is more effective when all farmers receive identical devices.",
+        "C": "The use of unfamiliar crops generally causes households to accumulate debt.",
+        "D": "Households without savings are less interested in conserving water."
+      },
+      "answer": "A",
+      "analysis": {
+        "A": "相同设备及不同财务约束导致不同投资可能性。",
+        "B": "相同设备是控制条件，不能据此判定有效性。",
+        "C": "原文债务先于投资决定，未说新作物导致债务。",
+        "D": "约束不是兴趣差异。"
+      },
+      "evidence": {
+        "start": 877,
+        "end": 1004,
+        "quote": "Even a technically sound investment can consequently be beyond the reach of the person for whom its benefits would be greatest."
+      },
+      "evidenceZh": "因此，即便技术上合理的投资，对最能从中受益的人来说也可能是可望而不可即的。",
+      "promptZh": "两位农民的比较表明什么？",
+      "optionsZh": {
+        "A": "财务状况可能决定家庭能否利用有用技术。",
+        "B": "所有农民收到相同设备时，设备发放更有效。",
+        "C": "使用陌生作物通常导致家庭积累债务。",
+        "D": "没有储蓄的家庭对节水兴趣更低。"
+      }
+    },
+    {
+      "id": 3,
+      "type": "vocabulary",
+      "stem": "The phrase “disposing of” in Paragraph 3 is closest in meaning to",
+      "options": {
+        "A": "protecting.",
+        "B": "getting rid of.",
+        "C": "making use of.",
+        "D": "investing in."
+      },
+      "answer": "B",
+      "analysis": {
+        "A": "保有资产是援助的效果，不是该短语含义。",
+        "B": "困难时卖掉或处置资产；援助阻止这一行为。",
+        "C": "并非利用。",
+        "D": "并非投资。"
+      },
+      "evidence": {
+        "start": 1392,
+        "end": 1560,
+        "quote": "Yet assistance that prevents a household from disposing of productive assets during a difficult year may preserve the very means by which it could adapt in later years."
+      },
+      "evidenceZh": "然而，能够防止家庭在困难年份处置生产性资产的援助，可能保住该家庭今后适应变化所必需的手段。",
+      "promptZh": "第三段中的 disposing of 最接近什么含义？",
+      "optionsZh": {
+        "A": "保护。",
+        "B": "处置掉。",
+        "C": "利用。",
+        "D": "投资于。"
+      }
+    },
+    {
+      "id": 4,
+      "type": "argument",
+      "stem": "Paragraph 3 serves mainly to",
+      "options": {
+        "A": "explain why infrastructure is generally less useful than food assistance.",
+        "B": "describe the procedures for delivering relief to rural communities.",
+        "C": "argue that emergency relief should be evaluated solely by its immediate effects.",
+        "D": "illustrate how a measure meeting an immediate need can also support future adaptation."
+      },
+      "answer": "D",
+      "analysis": {
+        "A": "作者没有比较哪种普遍更有效。",
+        "B": "没有介绍援助执行流程。",
+        "C": "恰恰反对只考察即时效果。",
+        "D": "防止出售生产资产的援助同时维护长期适应能力。"
+      },
+      "evidence": {
+        "start": 1392,
+        "end": 1560,
+        "quote": "Yet assistance that prevents a household from disposing of productive assets during a difficult year may preserve the very means by which it could adapt in later years."
+      },
+      "evidenceZh": "然而，能够防止家庭在困难年份处置生产性资产的援助，可能保住该家庭今后适应变化所必需的手段。",
+      "promptZh": "第三段主要起什么作用？",
+      "optionsZh": {
+        "A": "解释基础设施通常为何不如粮食援助有用。",
+        "B": "描述向农村社区提供救济的流程。",
+        "C": "主张只根据即时效果评价应急援助。",
+        "D": "说明满足即时需求的措施也能支持未来适应。"
+      }
+    },
+    {
+      "id": 5,
+      "type": "attitude",
+      "stem": "The author would most likely regard an adaptation policy that measures success only by the number of farmers remaining in agriculture as",
+      "options": {
+        "A": "appropriate in regions facing chronic drought.",
+        "B": "inadequate because it neglects the alternatives available to households.",
+        "C": "preferable to a policy that evaluates financial constraints.",
+        "D": "unnecessary only when migration is already widespread."
+      },
+      "answer": "B",
+      "analysis": {
+        "A": "明确否认继续务农人数是充分指标。",
+        "B": "末段指出留农与否不足以反映抵御冲击能力，重点是选择范围。",
+        "C": "未支持忽视财务约束。",
+        "D": "没有提出迁移规模这一条件。"
+      },
+      "evidence": {
+        "start": 2022,
+        "end": 2170,
+        "quote": "Whether a family stays on the land or seeks another livelihood is not, in itself, a sufficient indication of its ability to withstand future shocks."
+      },
+      "evidenceZh": "家庭继续务农还是寻求其他生计，本身不足以说明其抵御未来冲击的能力。",
+      "promptZh": "作者最可能如何看待仅以继续务农人数衡量成功的适应政策？",
+      "optionsZh": {
+        "A": "适用于长期干旱地区。",
+        "B": "不充分，因为忽视了家庭拥有的其他选择。",
+        "C": "优于评估财务约束的政策。",
+        "D": "仅在迁移已广泛发生时才没有必要。"
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "livelihoods",
+      "zh": "生计"
+    },
+    {
+      "word": "outstanding debts",
+      "zh": "未偿债务"
+    },
+    {
+      "word": "exclusively",
+      "zh": "仅仅；排他地"
+    },
+    {
+      "word": "productive assets",
+      "zh": "生产性资产"
+    },
+    {
+      "word": "diversify",
+      "zh": "使多样化"
+    },
+    {
+      "word": "viable",
+      "zh": "可行的"
+    }
+  ]
+}
