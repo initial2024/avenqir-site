@@ -5,6 +5,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/'v4'))
 from deploy import DiagnosticFTPS,put,get,names,REMOTE,lint
+from canonical_replace import replace_canonical
 public_reader=('reader-sso-v59.php','reader-adapter-v59.js','reader-learn-v59.php')
 public_issuer=('reader-passkey-v59.php','reader-passkey-v59.js')
 files={n:(HERE/n).read_bytes() for n in (*public_reader,*public_issuer)}
@@ -18,6 +19,7 @@ subprocess.run(['node',str(HERE/'test_channels.cjs')],check=True)
 subprocess.run(['node',str(HERE/'test.cjs')],check=True)
 subprocess.run(['php',str(HERE.parent.parent/'tests'/'test_passkey_crypto.php')],check=True)
 subprocess.run(['python3',str(HERE/'test_route.py')],check=True)
+subprocess.run(['python3',str(HERE/'test_canonical_replace.py')],check=True)
 print('V59_VERIFY_PASS',flush=True)
 if os.environ.get('PHASE','verify')=='verify':sys.exit(0)
 if os.environ.get('PHASE')!='upload':raise ValueError('Phase')
@@ -42,19 +44,15 @@ try:
     if not {'reader-sso-core-v57.php','reader-sso-key-v57.php'}.issubset(names(f)):raise ValueError('SSO prerequisite')
     f.cwd(issuer)
     for n in reversed(public_issuer):upload(f,n,files[n],'issuer')
-    # Replace only the exact previously verified canonical file, restore it on readback failure.
-    if old!=overlay:
-        try:
-            put(f,'passkey.php',overlay)
-            if get(f,'passkey.php')!=overlay:raise ValueError('Canonical readback mismatch')
-        except Exception:
-            put(f,'passkey.php',original)
-            if get(f,'passkey.php')!=original:raise RuntimeError('Canonical rollback failed')
-            raise
-    print('V59_CANONICAL_ENTRY_READBACK_PASS',flush=True)
+    # Install all reader dependencies before switching the canonical entry.
     root=enter(f,REMOTE)
     if not {'reader-sso-v58.php','reader-learn-v58.php','reader-core'}.issubset(names(f)):raise ValueError('Reader prerequisite')
     for n in public_reader:upload(f,n,files[n],'reader')
+    f.cwd(issuer)
+    if f.pwd().rstrip('/')!=issuer:raise ValueError('Issuer root changed')
+    replace_canonical(f,original,overlay,get,names)
+    if get(f,'passkey.php')!=overlay:raise ValueError('Canonical readback mismatch')
+    print('V59_CANONICAL_ENTRY_READBACK_PASS',flush=True)
     print('V59_DUAL_DOMAIN_DEPLOY_PASS',flush=True)
 finally:
     try:f.quit()
