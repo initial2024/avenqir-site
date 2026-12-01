@@ -1,0 +1,262 @@
+{
+  "id": "eng1-20261129-relational-01",
+  "exam": "english_1",
+  "kind": "reading",
+  "difficulty": "L4",
+  "title": "The Practice That Efficiency Removes",
+  "source": {
+    "publisher": "The Guardian",
+    "title": "Are we in the middle of a crisis of relational intelligence?",
+    "date": "2026-11-29",
+    "url": "https://www.theguardian.com/books/2026/nov/29/are-we-in-the-middle-of-a-crisis-of-relational-intelligence",
+    "rights": "original_adaptation"
+  },
+  "article": "A recent commentary on social skills prompts a broader question about how institutions measure the benefits of digital services. When a technology makes an everyday encounter unnecessary, the apparent gain is the time no longer spent on that encounter. The less visible cost, however, may be the disappearance of occasions on which people acquire abilities they will need in entirely different settings. This possibility does not establish that digital services cause social difficulties, but it complicates the way their benefits ought to be measured.\n\nImagine a university that replaces most routine inquiries at its administrative offices with an efficient online form. Students obtain answers more quickly, and staff are spared a considerable number of repetitive conversations. Yet the older arrangement also required students to explain an unfamiliar problem, notice when an explanation had failed, and revise their account in response to another person's questions. These were not the stated objectives of the administrative service, which is precisely why its replacement might escape attention as an educational issue.\n\nIt would be misleading to infer that institutions should preserve every inefficient procedure for the sake of personal development. Some encounters offer little useful practice, and their burden falls disproportionately on people who already find bureaucratic demands difficult. Moreover, communication through a digital medium can itself provide opportunities to negotiate disagreement or cooperate with people who would otherwise never meet. The relevant distinction is not between online and offline activity, but between arrangements that exercise an ability and those that leave it dormant.\n\nA school or employer concerned about this problem might respond by creating workshops devoted to communication. Such training has a place, but it may struggle to reproduce the small uncertainties that make spontaneous encounters instructive. What matters is whether the broader environment repeatedly gives people a reason to exercise judgment in dealing with others. An institution that evaluates a new service solely by the transactions it eliminates may therefore overlook a benefit supplied by the very activities it has removed.",
+  "sentences": [
+    {
+      "start": 0,
+      "end": 128,
+      "quote": "A recent commentary on social skills prompts a broader question about how institutions measure the benefits of digital services.",
+      "zh": "近期一篇关于社交能力的评论引出了一个更广泛的问题：机构如何衡量数字服务的收益。"
+    },
+    {
+      "start": 129,
+      "end": 252,
+      "quote": "When a technology makes an everyday encounter unnecessary, the apparent gain is the time no longer spent on that encounter.",
+      "zh": "当技术使某种日常交往不再必要时，表面上的收益就是不必再花时间进行这种交往。"
+    },
+    {
+      "start": 253,
+      "end": 403,
+      "quote": "The less visible cost, however, may be the disappearance of occasions on which people acquire abilities they will need in entirely different settings.",
+      "zh": "然而，不那么显眼的代价可能是，人们失去了习得日后在截然不同场合所需能力的机会。"
+    },
+    {
+      "start": 404,
+      "end": 552,
+      "quote": "This possibility does not establish that digital services cause social difficulties, but it complicates the way their benefits ought to be measured.",
+      "zh": "这种可能性不能证明数字服务导致社交困难，却使衡量其收益的方法变得更复杂。"
+    },
+    {
+      "start": 554,
+      "end": 672,
+      "quote": "Imagine a university that replaces most routine inquiries at its administrative offices with an efficient online form.",
+      "zh": "设想一所大学用高效的在线表格取代行政办公室的大部分日常咨询。"
+    },
+    {
+      "start": 673,
+      "end": 782,
+      "quote": "Students obtain answers more quickly, and staff are spared a considerable number of repetitive conversations.",
+      "zh": "学生更快得到答复，工作人员也省去了大量重复性的交谈。"
+    },
+    {
+      "start": 783,
+      "end": 972,
+      "quote": "Yet the older arrangement also required students to explain an unfamiliar problem, notice when an explanation had failed, and revise their account in response to another person's questions.",
+      "zh": "但旧有安排也要求学生解释陌生的问题，察觉解释何时未能奏效，并根据他人的提问调整自己的叙述。"
+    },
+    {
+      "start": 973,
+      "end": 1127,
+      "quote": "These were not the stated objectives of the administrative service, which is precisely why its replacement might escape attention as an educational issue.",
+      "zh": "这些并不是行政服务明示的目标，恰恰因此，替代这种服务可能不会被视为教育问题而受到关注。"
+    },
+    {
+      "start": 1129,
+      "end": 1260,
+      "quote": "It would be misleading to infer that institutions should preserve every inefficient procedure for the sake of personal development.",
+      "zh": "如果据此推断机构应为了个人发展而保留所有低效流程，就会产生误导。"
+    },
+    {
+      "start": 1261,
+      "end": 1407,
+      "quote": "Some encounters offer little useful practice, and their burden falls disproportionately on people who already find bureaucratic demands difficult.",
+      "zh": "有些交往几乎不提供有效练习，而其负担又不成比例地落在本就难以应付繁琐行政要求的人身上。"
+    },
+    {
+      "start": 1408,
+      "end": 1572,
+      "quote": "Moreover, communication through a digital medium can itself provide opportunities to negotiate disagreement or cooperate with people who would otherwise never meet.",
+      "zh": "此外，通过数字媒介交流本身也可以创造机会，让原本无缘相见的人协商分歧或开展合作。"
+    },
+    {
+      "start": 1573,
+      "end": 1724,
+      "quote": "The relevant distinction is not between online and offline activity, but between arrangements that exercise an ability and those that leave it dormant.",
+      "zh": "真正重要的区别不是线上与线下活动之分，而是某种安排能锻炼一项能力，还是让它闲置不用。"
+    },
+    {
+      "start": 1726,
+      "end": 1837,
+      "quote": "A school or employer concerned about this problem might respond by creating workshops devoted to communication.",
+      "zh": "关注这一问题的学校或雇主可能会通过开设专门的沟通培训来应对。"
+    },
+    {
+      "start": 1838,
+      "end": 1967,
+      "quote": "Such training has a place, but it may struggle to reproduce the small uncertainties that make spontaneous encounters instructive.",
+      "zh": "这类训练有其作用，但可能难以再现使自发交往具有教育价值的那些细微的不确定性。"
+    },
+    {
+      "start": 1968,
+      "end": 2093,
+      "quote": "What matters is whether the broader environment repeatedly gives people a reason to exercise judgment in dealing with others.",
+      "zh": "关键在于，更广泛的环境是否反复给人们提供理由，让他们在与他人打交道时运用判断力。"
+    },
+    {
+      "start": 2094,
+      "end": 2259,
+      "quote": "An institution that evaluates a new service solely by the transactions it eliminates may therefore overlook a benefit supplied by the very activities it has removed.",
+      "zh": "因此，如果机构仅根据新服务消除了多少交易来评价它，就可能忽视恰恰由这些被取消的活动提供的收益。"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "type": "main_idea",
+      "stem": "Which statement best captures the central argument?",
+      "options": {
+        "A": "Digital services should be assessed partly by the opportunities for skill development they alter.",
+        "B": "Administrative delays are essential for developing social skills.",
+        "C": "Communication workshops offer the most effective response to social difficulties.",
+        "D": "Digital communication is generally less cooperative than face-to-face interaction."
+      },
+      "answer": "A",
+      "analysis": {
+        "A": "全文主线：评价便利性时，需纳入技能练习机会的变化。",
+        "B": "第三段否定保留所有低效流程。",
+        "C": "第四段限定培训的价值，未比较最有效方案。",
+        "D": "第三段明确承认数字沟通也能促进合作。"
+      },
+      "evidence": {
+        "start": 2094,
+        "end": 2259,
+        "quote": "An institution that evaluates a new service solely by the transactions it eliminates may therefore overlook a benefit supplied by the very activities it has removed."
+      },
+      "evidenceZh": "因此，如果机构仅根据新服务消除了多少交易来评价它，就可能忽视恰恰由这些被取消的活动提供的收益。"
+    },
+    {
+      "id": 2,
+      "type": "argument",
+      "stem": "The university example primarily serves to illustrate that",
+      "options": {
+        "A": "staff often underestimate the time needed for online inquiries.",
+        "B": "students generally acquire interpersonal abilities through formal instruction.",
+        "C": "a service can have an unrecognised educational function that disappears when it is redesigned.",
+        "D": "digital forms prevent students from obtaining useful answers."
+      },
+      "answer": "C",
+      "analysis": {
+        "A": "无时间估计证据。",
+        "B": "旧服务的附带教育功能并非正式教学目标。",
+        "C": "第二段先承认效率，后揭示原服务未被计算的学习机会。",
+        "D": "第二段明确承认在线答复更快。"
+      },
+      "evidence": {
+        "start": 973,
+        "end": 1127,
+        "quote": "These were not the stated objectives of the administrative service, which is precisely why its replacement might escape attention as an educational issue."
+      },
+      "evidenceZh": "这些并不是行政服务明示的目标，恰恰因此，替代这种服务可能不会被视为教育问题而受到关注。"
+    },
+    {
+      "id": 3,
+      "type": "vocabulary",
+      "stem": "The word “dormant” in Paragraph 3 is closest in meaning to",
+      "options": {
+        "A": "difficult to assess.",
+        "B": "inactive.",
+        "C": "increasingly specialised.",
+        "D": "widely transferable."
+      },
+      "answer": "B",
+      "analysis": {
+        "A": "原句对比的是能力是否被运用，而非能否评价。",
+        "B": "与 exercise an ability 对照，指闲置不用。",
+        "C": "无专业化含义。",
+        "D": "可迁移并非该词语义。"
+      },
+      "evidence": {
+        "start": 1573,
+        "end": 1724,
+        "quote": "The relevant distinction is not between online and offline activity, but between arrangements that exercise an ability and those that leave it dormant."
+      },
+      "evidenceZh": "真正重要的区别不是线上与线下活动之分，而是某种安排能锻炼一项能力，还是让它闲置不用。",
+      "wordTarget": {
+        "start": 1716,
+        "end": 1723,
+        "quote": "dormant"
+      }
+    },
+    {
+      "id": 4,
+      "type": "inference",
+      "stem": "Which inference about communication workshops is best supported?",
+      "options": {
+        "A": "Their effectiveness increases when routine interactions disappear.",
+        "B": "They impose the same burden as inefficient administrative procedures.",
+        "C": "They should focus exclusively on face-to-face encounters.",
+        "D": "They may be insufficient if everyday settings rarely call for interpersonal judgment."
+      },
+      "answer": "D",
+      "analysis": {
+        "A": "原文未比较不同环境中的培训效果。",
+        "B": "没有比较培训与行政负担。",
+        "C": "第三段指出线上与线下并非决定性区别。",
+        "D": "第四段指出培训难以复制自发交流的不确定性，且日常环境需要反复锻炼判断力。"
+      },
+      "evidence": {
+        "start": 1968,
+        "end": 2093,
+        "quote": "What matters is whether the broader environment repeatedly gives people a reason to exercise judgment in dealing with others."
+      },
+      "evidenceZh": "关键在于，更广泛的环境是否反复给人们提供理由，让他们在与他人打交道时运用判断力。"
+    },
+    {
+      "id": 5,
+      "type": "attitude",
+      "stem": "The author’s attitude towards replacing routine encounters with technology is best described as",
+      "options": {
+        "A": "nostalgic about previous administrative systems.",
+        "B": "supportive regardless of educational consequences.",
+        "C": "qualified, with attention to efficiency and less obvious costs.",
+        "D": "convinced that convenience causes social decline."
+      },
+      "answer": "C",
+      "analysis": {
+        "A": "第三段否定保留所有低效流程。",
+        "B": "作者强调不能忽视潜在教育成本。",
+        "C": "全文承认效率收益，也指出尚未充分测量的成本，并保留因果判断。",
+        "D": "首段明确不声称已证明因果。"
+      },
+      "evidence": {
+        "start": 404,
+        "end": 552,
+        "quote": "This possibility does not establish that digital services cause social difficulties, but it complicates the way their benefits ought to be measured."
+      },
+      "evidenceZh": "这种可能性不能证明数字服务导致社交困难，却使衡量其收益的方法变得更复杂。"
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "encounter",
+      "zh": "交往；接触"
+    },
+    {
+      "word": "disproportionately",
+      "zh": "不成比例地"
+    },
+    {
+      "word": "dormant",
+      "zh": "闲置的"
+    },
+    {
+      "word": "spontaneous",
+      "zh": "自发的"
+    },
+    {
+      "word": "reproduce",
+      "zh": "再现；复制"
+    }
+  ]
+}
