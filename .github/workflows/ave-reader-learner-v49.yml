@@ -1,0 +1,60 @@
+name: AVE Reader / V4.9 mobile learner portal
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'reader-release/v49/**'
+      - '.github/workflows/ave-reader-learner-v49.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  statuses: write
+concurrency:
+  group: avenqir-production
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Python deployment syntax
+        run: python3 -m py_compile reader-release/v49/deploy_public.py
+      - name: Verify learner DOM, status flow, security invariants, PHP & JS
+        run: python3 -u reader-release/v49/deploy_public.py
+  deploy:
+    needs: verify
+    if: >-
+      vars.AVENQIR_DEPLOY_PAUSED != 'true' &&
+      github.repository == 'initial2024/avenqir-site' &&
+      github.actor == 'initial2024' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Release V49 learner-only page into isolated reader domain
+        env:
+          PHASE: upload
+          FTPS_USERNAME: ${{ secrets.AVENQIR_FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.AVENQIR_FTPS_PASSWORD }}
+        run: python3 -u reader-release/v49/deploy_public.py
+      - name: Publish signed-by-Actions deployment state without user data
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request
+          e=os.environ
+          state={'success':'success','failure':'failure','cancelled':'error'}.get(e['JOB_RESULT'],'error')
+          data={'state':state,'context':'ave-reader/v49-learner-portal','description':'V49 learner FTPS '+state,'target_url':e['GITHUB_SERVER_URL']+'/'+e['GITHUB_REPOSITORY']+'/actions/runs/'+e['GITHUB_RUN_ID']}
+          request=urllib.request.Request('https://api.github.com/repos/'+e['GITHUB_REPOSITORY']+'/statuses/'+e['GITHUB_SHA'],data=json.dumps(data).encode(),headers={'Authorization':'Bearer '+e['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'},method='POST')
+          with urllib.request.urlopen(request,timeout=20) as r:print('V49_DEPLOY_RECEIPT_HTTP',r.status)
+          PY
