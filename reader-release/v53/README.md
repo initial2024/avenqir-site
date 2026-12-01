@@ -1,0 +1,2 @@
+# V5.3 private formal-only reader
+Uses the unchanged V5.2 original renderer and CSS. No candidate fetch, local scoring fallback, public practice entry or learner-side issue. Login then authoritative status dashboard; open existing official packet explicitly. Keeps V5.2 official draft storage key; no candidate migration. Creates new PHP/adapter only, leaves public reader and database untouched. Source tests do not verify real authenticated API access or formal issuance. Do not infer issuance from the release. Previous paths retained for rollback.
