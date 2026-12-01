@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Read-only AVENQIR primary-site recovery inventory. Never print private contents."""
-import ftplib, ssl, os, io, json, re, sys
+import ftplib, ssl, os, io, json, re, sys, hashlib
 from pathlib import PurePosixPath
 ROOT='avenqir.bg5.net/htdocs'
 def listing(f):
@@ -42,6 +42,7 @@ def main():
                 except Exception:emit(d.upper()+'_DENY_RULE','UNREADABLE')
             else:emit(d.upper()+'_DENY_RULE','MISSING_OR_HIDDEN')
             targets=('feedback-config.php',) if d=='_private' else ('auth.php','passkeys.php','links.php')
+            auth_tag=None
             for n in targets:
                 key=n.replace('-','_').replace('.php','').upper()
                 if n not in items:emit(key,'MISSING');continue
@@ -57,10 +58,14 @@ def main():
                         emit(key+'_STRUCTURE', 'VALID' if obj is not None else 'INVALID')
                         if obj is not None and n=='auth.php':
                             emit('AUTH_PASSWORD_HASH_PRESENT',yes(isinstance(obj.get('password_hash'),str) and bool(obj['password_hash'])))
-                            emit('AUTH_TOTP_PRESENT',yes(isinstance(obj.get('totp_secret'),str) and bool(obj['totp_secret'])))
+                            emit('AUTH_TOTP_PRESENT',yes(isinstance(obj.get('totp_secret'),str) and re.fullmatch(r'[A-Z2-7]{32}',obj['totp_secret']) is not None))
+                            base=obj.get('password_hash','');rev=obj.get('security_rev','')
+                            if isinstance(base,str) and isinstance(rev,str):auth_tag=hashlib.sha256((base+('|' + rev if rev else '')).encode()).hexdigest()
                         if obj is not None and n=='passkeys.php':
                             emit('PASSKEY_RECORDS_PRESENT',yes(isinstance(obj.get('keys'),(dict,list)) and bool(obj['keys'])))
                             emit('PASSKEY_REV_PRESENT',yes(isinstance(obj.get('rev'),str) and bool(obj['rev'])))
+                            emit('PASSKEY_AUTH_REV_MATCH',yes(auth_tag is not None and obj.get('rev')==auth_tag))
+                            emit('PASSKEY_USER_PRESENT',yes(isinstance(obj.get('user'),str) and bool(obj['user'])))
                 except Exception:emit(key+'_READ','UNAVAILABLE')
             # Candidate backup names are counted only, not downloaded or disclosed.
             emit(d.upper()+'_POSSIBLE_BACKUP_COUNT',sum(1 for n in items if re.search(r'backup|\.bak(?:\.|$)|\.old(?:\.|$)',n,re.I)))
