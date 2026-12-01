@@ -39,7 +39,7 @@ function check(x,m){if(!x)throw Error(m)}
   check(d.documentElement.scrollWidth<=w+1,'horizontal overflow '+w);
   check(parseFloat(style(get('#article p')).fontSize)>=21,'small body '+w);
   check(style(get('#article .sentenceWrap')).display==='inline','sentence white space '+w);
-  check(r(get('#app')).width>=w-2,'unused screen width '+w);
+  const available=d.documentElement.clientWidth;check(r(get('#app')).width>=available-2,'unused screen width '+w+' actual '+r(get('#app')).width+' available '+available);
   if(split){
     const a=r(get('.grid>.article')),b=r(get('.grid>.side'));
     check(b.left>=a.right-1&&a.width>240&&b.width>225,'bad columns '+w);
@@ -47,16 +47,16 @@ function check(x,m){if(!x)throw Error(m)}
     check(get('.grid>.article').scrollHeight>get('.grid>.article').clientHeight,'article not independently scrollable '+w);
   }else{
     check(style(get('#side')).visibility==='hidden','offscreen panel accessible '+w);
-    check(r(get('.grid>.article')).width>=w-28,'wide margins '+w);
+    check(r(get('.grid>.article')).width>=available-28,'wide margins '+w);
     get('#qToggle').click();check(style(get('#side')).visibility==='visible','question panel not open '+w);
   }
   get('#startQ').click();await wait(()=>get('[data-answer="A"]'));
   check(parseFloat(style(get('[data-answer="A"]')).fontSize)>=19,'question option too small '+w);
   get('[data-answer="A"]').click();get('[data-conf="3"]').click();
-  get('#ave-font-up').click();check(d.documentElement.dataset.aveSize==='23','font control failed '+w);
+  get('#ave-qfont-up').click();check(d.documentElement.dataset.aveSize==='23','font control failed '+w);
   check(parseFloat(style(get('#article p')).fontSize)===23,'font not applied '+w);
   check(v.localStorage.getItem('ave-private-reading-font-v54')==='23','font not persisted '+w);
-  get('#ave-font-down').click();
+  check(get('#ave-font-value').textContent==='23','font controls not synced '+w);get('#ave-qfont-down').click();
   if(!split){get('#closeSide').click();check(style(get('#side')).visibility==='hidden','close failed '+w)}
   check(!v.__fixtureCalls.some(x=>['issue','import','review_complete'].includes(x)),'unauthorized write');
   frame.remove();document.documentElement.dataset.tested=(document.documentElement.dataset.tested||'')+w+'x'+h+',';

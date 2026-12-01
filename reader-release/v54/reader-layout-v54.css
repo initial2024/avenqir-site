@@ -112,3 +112,5 @@ body{font-size:17px;line-height:1.55}
 }
 @media(max-width:360px){#app .themeBtn{padding:3px 5px;font-size:13px}#app #saveState{flex-basis:100%;max-width:none;text-align:left}#app .card{padding:9px}}
 @media(prefers-reduced-motion:reduce){#app .side,.card,.btn{transition:none!important}}
+
+#app .ave-question-font{margin-left:auto}#app .ave-question-font .btn{min-width:36px;min-height:36px;padding:3px 5px}#app .ave-question-font output{font-size:13px}#app .side>.qhead{gap:5px}

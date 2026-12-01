@@ -325,9 +325,8 @@ window.AvePort={request};
 function installFontControls(){
  const sizes=[18,20,21,23,25,27],key='ave-private-reading-font-v54';
  let value=21;try{const s=Number(localStorage.getItem(key));if(sizes.includes(s))value=s;}catch{}
- function apply(){document.documentElement.dataset.aveSize=String(value);$('ave-font-value').textContent=String(value);$('ave-font-down').disabled=value===sizes[0];$('ave-font-up').disabled=value===sizes[sizes.length-1];try{localStorage.setItem(key,String(value));}catch{}}
- $('ave-font-down').onclick=()=>{value=sizes[Math.max(0,sizes.indexOf(value)-1)];apply()};
- $('ave-font-up').onclick=()=>{value=sizes[Math.min(sizes.length-1,sizes.indexOf(value)+1)];apply()};
+ function apply(){document.documentElement.dataset.aveSize=String(value);for(const base of ['ave-font','ave-qfont']){$(base+'-value').textContent=String(value);$(base+'-down').disabled=value===sizes[0];$(base+'-up').disabled=value===sizes[sizes.length-1];}try{localStorage.setItem(key,String(value));}catch{}}
+ for(const base of ['ave-font','ave-qfont']){$(base+'-down').onclick=()=>{value=sizes[Math.max(0,sizes.indexOf(value)-1)];apply()};$(base+'-up').onclick=()=>{value=sizes[Math.min(sizes.length-1,sizes.indexOf(value)+1)];apply()};}
  apply();
 }
 function mount(){
