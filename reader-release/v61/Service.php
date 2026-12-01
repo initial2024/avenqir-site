@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AveReader;
+if(!defined('AVE_READER_INTERNAL')||AVE_READER_INTERNAL!==true){http_response_code(404);exit;}
 require_once __DIR__.'/Scheduler.php';require_once __DIR__.'/Store.php';
 final class Fault extends \RuntimeException {public function __construct(public readonly int $status,string $message){parent::__construct($message);}}
 final class Service {

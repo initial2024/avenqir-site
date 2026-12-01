@@ -19,6 +19,8 @@ if os.environ.get('PHASE','verify')=='verify':sys.exit(0)
 if os.environ.get('PHASE')!='upload':raise ValueError('Phase')
 bundle=json.loads((HERE.parent/'v4'/'payload.json').read_text())
 old_service=base64.b64decode(next(f['base64'] for f in bundle['files'] if f['path'].endswith('/Service.php')))
+# V4.3 production builder adds an internal-only guard to every core module.
+old_service=old_service.replace(b'namespace AveReader;',"namespace AveReader;\nif(!defined('AVE_READER_INTERNAL')||AVE_READER_INTERNAL!==true){http_response_code(404);exit;}".encode('utf-8'),1)
 old_admin=(HERE.parent.parent/'site'/'passkey.php').read_bytes()
 overlay=(HERE.parent/'v59'/'passkey.php').read_bytes()
 def enter(f,path):
