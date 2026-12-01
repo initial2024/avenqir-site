@@ -1,0 +1,156 @@
+{
+  "schema": "ave-independent-preflight-v2",
+  "packet": "eng1-20261130-literacy-02",
+  "sourceCommit": "5274bfde3300a5edcfaaa2e5bee69acaca6ed78b",
+  "sourcePath": "reader-release/review-work/eng1-20261130-literacy-02.json",
+  "sourceVerification": {
+    "publisher": "The Guardian",
+    "date": "2026-11-30",
+    "url": "https://www.theguardian.com/education/2026/nov/30/children-as-young-as-five-to-learn-digital-skills-in-national-curriculum-revamp-in-england",
+    "verifiedFact": "English school curriculum proposals include digital and media literacy."
+  },
+  "reviewStatus": "PREFLIGHT_PASS_PRODUCTION_PENDING",
+  "blindMatches": 5,
+  "refuted": 15,
+  "editorChecks": 7,
+  "records": [
+    {
+      "role": "blind",
+      "requestedModel": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "actualModel": "@cf/meta/llama-3.3-70b-instruct-sd",
+      "receipt": "chatcmpl-a440d6f9-805e-4746-858d-b33ae8ca97cf",
+      "finish": "stop",
+      "result": {
+        "answers": {
+          "1": {
+            "choice": "B",
+            "reason": "The passage emphasizes cultivating an attitude where confidence reflects the strength of available evidence."
+          },
+          "2": {
+            "choice": "C",
+            "reason": "The exercise allows pupils to associate reliability with superficial features rather than evidential support."
+          },
+          "3": {
+            "choice": "A",
+            "reason": "Corroboration refers to confirmation by supporting evidence, which is the context in Paragraph 3."
+          },
+          "4": {
+            "choice": "D",
+            "reason": "The reference illustrates that the usefulness of checking sources depends on whether those sources are independently verified or just repeating the same assertion."
+          },
+          "5": {
+            "choice": "B",
+            "reason": "The proposed approach involves asking pupils to explain what further evidence would lead them to change their minds, reflecting the task of specifying new evidence for revision."
+          }
+        },
+        "issues": []
+      },
+      "rawResponse": "```json\n{\n  \"answers\": {\n    \"1\": {\"choice\": \"B\", \"reason\": \"The passage emphasizes cultivating an attitude where confidence reflects the strength of available evidence.\"},\n    \"2\": {\"choice\": \"C\", \"reason\": \"The exercise allows pupils to associate reliability with superficial features rather than evidential support.\"},\n    \"3\": {\"choice\": \"A\", \"reason\": \"Corroboration refers to confirmation by supporting evidence, which is the context in Paragraph 3.\"},\n    \"4\": {\"choice\": \"D\", \"reason\": \"The reference illustrates that the usefulness of checking sources depends on whether those sources are independently verified or just repeating the same assertion.\"},\n    \"5\": {\"choice\": \"B\", \"reason\": \"The proposed approach involves asking pupils to explain what further evidence would lead them to change their minds, reflecting the task of specifying new evidence for revision.\"}\n  },\n  \"issues\": []\n}\n```"
+    },
+    {
+      "role": "editor",
+      "requestedModel": "@cf/google/gemma-4-26b-a4b-it",
+      "actualModel": "@cf/google/gemma-4-26b-a4b-it-external",
+      "receipt": "942f0d0379db41aba91cd98cfceb55be",
+      "finish": "stop",
+      "result": {
+        "checks": {
+          "source_verified": true,
+          "rights_checked": true,
+          "english1_fit": true,
+          "translation_checked": true,
+          "evidence_checked": true,
+          "distractors_checked": true,
+          "no_answer_leak": true
+        },
+        "issues": [],
+        "rationale": "The audit confirms the material is of high quality and suitable for an English Level 4 (advanced/academic) exam. 1. **Source & Rights**: The text is a high-quality original commentary inspired by a specific (future-dated) Guardian premise, avoiding direct copyright infringement by being an 'original adaptation' of an idea rather than a verbatim copy. 2. **Translation**: The Chinese translations are precise, maintaining the formal and nuanced tone of the English source (e.g., 'suspend judgment' as '暂缓判断', 'corroboration' as '相互印证'). 3. **Difficulty & Fit**: The vocabulary (e.g., 'corroboration', 'assertion', 'candidly') and the abstract nature of the arguments are perfectly aligned with English 1/Text 3/4 exam standards. 4. **Distractors**: The distractors are sophisticated. In Question 1, Option A is a 'trap' based on a misunderstanding of the text's warning against procedures; in Question 2, Option B tests the ability to distinguish between a real-world example and the classroom limitation. 5. **Logic**: There is no answer leakage; the evidence provided for each answer is directly mapped to the text and logically sound. The distinction between 'repetition' and 'corroboration' is the central pivot of the text, and the questions effectively test this nuance."
+      },
+      "rawResponse": "```json\n{\n  \"checks\": {\n    \"source_verified\": true,\n    \"rights_checked\": true,\n    \"english1_fit\": true,\n    \"translation_checked\": true,\n    \"evidence_checked\": true,\n    \"distractors_checked\": true,\n    \"no_answer_leak\": true\n  },\n  \"issues\": [],\n  \"rationale\": \"The audit confirms the material is of high quality and suitable for an English Level 4 (advanced/academic) exam. 1. **Source & Rights**: The text is a high-quality original commentary inspired by a specific (future-dated) Guardian premise, avoiding direct copyright infringement by being an 'original adaptation' of an idea rather than a verbatim copy. 2. **Translation**: The Chinese translations are precise, maintaining the formal and nuanced tone of the English source (e.g., 'suspend judgment' as '暂缓判断', 'corroboration' as '相互印证'). 3. **Difficulty & Fit**: The vocabulary (e.g., 'corroboration', 'assertion', 'candidly') and the abstract nature of the arguments are perfectly aligned with English 1/Text 3/4 exam standards. 4. **Distractors**: The distractors are sophisticated. In Question 1, Option A is a 'trap' based on a misunderstanding of the text's warning against procedures; in Question 2, Option B tests the ability to distinguish between a real-world example and the classroom limitation. 5. **Logic**: There is no answer leakage; the evidence provided for each answer is directly mapped to the text and logically sound. The distinction between 'repetition' and 'corroboration' is the central pivot of the text, and the questions effectively test this nuance.\"\n}\n```"
+    },
+    {
+      "role": "counter",
+      "requestedModel": "@cf/qwen/qwen3.8-27b",
+      "actualModel": "@cf/qwen/qwen3.8-27b",
+      "receipt": "chatcmpl-107b2759-1506-4959-aa1b-95912292765e",
+      "finish": "stop",
+      "result": {
+        "challenges": {
+          "1": {
+            "A": {
+              "verdict": "refuted",
+              "reason": "Paragraph 3 explicitly warns that 'procedures introduced as aids to judgment gradually become substitutes for it.' The final paragraph states the aim is 'to cultivate an attitude in which confidence reflects the strength of the available evidence,' not verification routines. Option A inverts the passage's central caution."
+            },
+            "C": {
+              "verdict": "refuted",
+              "reason": "The passage mentions 'an informed decision to suspend judgment' as one outcome the proposed exercise helps distinguish from mere incomprehension. It does not advocate withholding judgment 'whenever' sources disagree. The 'whenever' makes this a blanket rule the passage never endorses; the passage's priority is proportionality of confidence to evidence, not a default to suspension."
+            },
+            "D": {
+              "verdict": "refuted",
+              "reason": "The exercise involving two pupils with different conclusions is a pedagogical method, not a 'test.' The passage's stated aim is 'to cultivate an attitude in which confidence reflects the strength of the available evidence.' Resolution of disagreements is a means, not the 'principal test' of media literacy."
+            }
+          },
+          "2": {
+            "A": {
+              "verdict": "refuted",
+              "reason": "The passage identifies the limitation as pupils learning to 'recognise superficial features without acquiring much understanding of the relationship between a claim and its supporting evidence.' The problem is the nature of the learning (surface features vs. evidential reasoning), not a deficit of prior factual knowledge."
+            },
+            "B": {
+              "verdict": "refuted",
+              "reason": "The passage states the opposite concern: 'A pupil who regards such admissions as signs of weakness could become less adept at recognising trustworthy information.' The exercise does not treat admissions of uncertainty as grounds for trust; rather, its binary design risks teaching pupils to treat such admissions as weakness."
+            },
+            "D": {
+              "verdict": "refuted",
+              "reason": "The text explicitly states pupils are 'asked to identify the reliable one.' They are asked to reach a conclusion, directly contradicting this option."
+            }
+          },
+          "3": {
+            "B": {
+              "verdict": "refuted",
+              "reason": "The passage contrasts corroboration with mere repetition: 'What looks like corroboration can otherwise be nothing more than repetition.' Consistency in wording is precisely the superficial feature that constitutes repetition, not corroboration. The word is used in its standard evidential sense (confirmation by independent supporting evidence)."
+            },
+            "C": {
+              "verdict": "refuted",
+              "reason": "The passage explicitly distinguishes corroboration from repetition: 'What looks like corroboration can otherwise be nothing more than repetition.' Reproduction of an existing claim is what corroboration is NOT in this context; it is the degenerate case the passage warns about."
+            },
+            "D": {
+              "verdict": "refuted",
+              "reason": "The passage discusses whether 'a statement appears on several websites' — this concerns the claim itself being reported, not how it is interpreted. 'Agreement on interpretation' is a distinct concept not at issue in the paragraph."
+            }
+          },
+          "4": {
+            "A": {
+              "verdict": "refuted",
+              "reason": "The passage never mentions identifying first publications. The website example illustrates the conditional usefulness of a checking method: it works 'only to the extent that the websites are not merely repeating the same unsupported assertion.'"
+            },
+            "B": {
+              "verdict": "refuted",
+              "reason": "The passage argues the opposite: apparent agreement (repetition) is NOT sufficient and the method is useful only under specific conditions. It does not say agreement makes further checking unnecessary; it says the method's value is conditional."
+            },
+            "C": {
+              "verdict": "refuted",
+              "reason": "The passage explicitly denies this: 'What looks like corroboration can otherwise be nothing more than repetition.' More sources repeating the same unsupported assertion do not compensate for weak evidence; they merely create an illusion of support."
+            }
+          },
+          "5": {
+            "A": {
+              "verdict": "refuted",
+              "reason": "Paragraph 3 directly warns against this approach: checking whether a statement appears on several websites is useful 'only to the extent that the websites are not merely repeating the same unsupported assertion.' Ranking by source count is the exact procedural substitute for judgment the passage cautions against."
+            },
+            "C": {
+              "verdict": "refuted",
+              "reason": "The final paragraph proposes asking pupils to 'explain what further evidence would lead them to change their minds' — a task about evidential reasoning and the conditions for revision. Identifying verification steps is a procedural audit, which the passage treats as a potential 'substitute for judgment' (Paragraph 3), not as the advocated approach."
+            },
+            "D": {
+              "verdict": "refuted",
+              "reason": "Internal consistency is a 'superficial feature' of the kind the passage warns against in Paragraph 2 ('recognise superficial features without acquiring much understanding of the relationship between a claim and its supporting evidence'). The advocated approach concerns the evidential basis for confidence, not internal coherence of a single source."
+            }
+          }
+        },
+        "open_issues": []
+      },
+      "rawResponse": "\n\n```json\n{\n  \"challenges\": {\n    \"1\": {\n      \"A\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"Paragraph 3 explicitly warns that 'procedures introduced as aids to judgment gradually become substitutes for it.' The final paragraph states the aim is 'to cultivate an attitude in which confidence reflects the strength of the available evidence,' not verification routines. Option A inverts the passage's central caution.\"\n      },\n      \"C\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage mentions 'an informed decision to suspend judgment' as one outcome the proposed exercise helps distinguish from mere incomprehension. It does not advocate withholding judgment 'whenever' sources disagree. The 'whenever' makes this a blanket rule the passage never endorses; the passage's priority is proportionality of confidence to evidence, not a default to suspension.\"\n      },\n      \"D\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The exercise involving two pupils with different conclusions is a pedagogical method, not a 'test.' The passage's stated aim is 'to cultivate an attitude in which confidence reflects the strength of the available evidence.' Resolution of disagreements is a means, not the 'principal test' of media literacy.\"\n      }\n    },\n    \"2\": {\n      \"A\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage identifies the limitation as pupils learning to 'recognise superficial features without acquiring much understanding of the relationship between a claim and its supporting evidence.' The problem is the nature of the learning (surface features vs. evidential reasoning), not a deficit of prior factual knowledge.\"\n      },\n      \"B\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage states the opposite concern: 'A pupil who regards such admissions as signs of weakness could become less adept at recognising trustworthy information.' The exercise does not treat admissions of uncertainty as grounds for trust; rather, its binary design risks teaching pupils to treat such admissions as weakness.\"\n      },\n      \"D\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The text explicitly states pupils are 'asked to identify the reliable one.' They are asked to reach a conclusion, directly contradicting this option.\"\n      }\n    },\n    \"3\": {\n      \"B\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage contrasts corroboration with mere repetition: 'What looks like corroboration can otherwise be nothing more than repetition.' Consistency in wording is precisely the superficial feature that constitutes repetition, not corroboration. The word is used in its standard evidential sense (confirmation by independent supporting evidence).\"\n      },\n      \"C\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage explicitly distinguishes corroboration from repetition: 'What looks like corroboration can otherwise be nothing more than repetition.' Reproduction of an existing claim is what corroboration is NOT in this context; it is the degenerate case the passage warns about.\"\n      },\n      \"D\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage discusses whether 'a statement appears on several websites' — this concerns the claim itself being reported, not how it is interpreted. 'Agreement on interpretation' is a distinct concept not at issue in the paragraph.\"\n      }\n    },\n    \"4\": {\n      \"A\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage never mentions identifying first publications. The website example illustrates the conditional usefulness of a checking method: it works 'only to the extent that the websites are not merely repeating the same unsupported assertion.'\"\n      },\n      \"B\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage argues the opposite: apparent agreement (repetition) is NOT sufficient and the method is useful only under specific conditions. It does not say agreement makes further checking unnecessary; it says the method's value is conditional.\"\n      },\n      \"C\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage explicitly denies this: 'What looks like corroboration can otherwise be nothing more than repetition.' More sources repeating the same unsupported assertion do not compensate for weak evidence; they merely create an illusion of support.\"\n      }\n    },\n    \"5\": {\n      \"A\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"Paragraph 3 directly warns against this approach: checking whether a statement appears on several websites is useful 'only to the extent that the websites are not merely repeating the same unsupported assertion.' Ranking by source count is the exact procedural substitute for judgment the passage cautions against.\"\n      },\n      \"C\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The final paragraph proposes asking pupils to 'explain what further evidence would lead them to change their minds' — a task about evidential reasoning and the conditions for revision. Identifying verification steps is a procedural audit, which the passage treats as a potential 'substitute for judgment' (Paragraph 3), not as the advocated approach.\"\n      },\n      \"D\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"Internal consistency is a 'superficial feature' of the kind the passage warns against in Paragraph 2 ('recognise superficial features without acquiring much understanding of the relationship between a claim and its supporting evidence'). The advocated approach concerns the evidential basis for confidence, not internal coherence of a single source.\"\n      }\n    }\n  },\n  \"open_issues\": []\n}\n```"
+    }
+  ],
+  "note": "Actual external model outputs, not production-authenticated review receipts. No learner data. Blind input contains exact allowlisted packet, no answer key. No approval or issuance."
+}
