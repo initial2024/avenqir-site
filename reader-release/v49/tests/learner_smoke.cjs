@@ -54,7 +54,7 @@ async function fetchMock(url,options){
  }
  return {ok:true,status:200,headers:{get:()=> 'application/json; charset=utf-8'},json:async()=>({ok:true,data:payload})};
 }
-const ctx={document,window:{scrollTo(){}},fetch:fetchMock,confirm:()=>true,
+const ctx={document,window:{scrollTo(){},addEventListener(){}},fetch:fetchMock,confirm:()=>true,
  setTimeout,clearTimeout,AbortSignal,console};
 vm.runInNewContext(src,ctx,{timeout:3000,filename:'reader-learn-v49.js'});
 async function run(){
