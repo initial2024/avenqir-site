@@ -16,7 +16,7 @@ assert.throws(()=>a.describeStatus({...status,inventory:{L3:0,L4:-1,L5:0}},'2026
 const html=fs.readFileSync(path.join(__dirname,'reader-learn-v61.php'),'utf8'),js=fs.readFileSync(path.join(__dirname,'reader-adapter-v61.js'),'utf8');
 assert.ok(!/ave-candidate|practice-v50-bank|今日自主练习|async function candidate/.test(html+js));
 assert.ok(js.includes("ave-unified-v52:official:"));
-assert.ok(js.includes("service('whoami')"));assert.ok(js.includes("service('status')"));assert.ok(js.includes("service('submit'"));
+assert.ok(js.includes("service('whoami')"));assert.ok(js.includes("formalRequest({action:'claim'})"));assert.ok(js.includes("response.status"));assert.ok(js.includes("service('submit'"));
 assert.ok(!/service\('(issue|import|review_complete)'/.test(js));
 assert.ok(js.includes("script.src='/reader-legacy-v54.js'"));
 console.log('V61_PRIVATE_ONLY_STATUS_GATE_PASS');

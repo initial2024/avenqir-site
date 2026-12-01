@@ -26,7 +26,16 @@ try{
  $at=strtotime('2026-12-03T00:00:00+08:00');$r=$run($claim,$at);check($r['receipt']['action']==='ISSUED'&&$r['status']['latest']['state']==='issued','formal issue');
  $s=json_decode(file_get_contents($path),true);check(count($s['history'])===1&&count($s['issued'])===1&&$s['history'][0]['issued_at']===$at,'single snapshot');
  check($run($claim,$at)['receipt']['action']==='CONTINUE','duplicate issue');
- $exercise=$svc->call($actor,'exercise',['id'=>$p['id']],'2026-12-03',$at);foreach($exercise['packet']['questions'] as $q)check(!isset($q['answer'],$q['analysis']),'answer isolation');
+ $exercise=$svc->call($actor,'exercise',['id'=>$p['id']],'2026-12-03',$at);foreach($exercise['packet']['questions'] as $q)check(!isset($q['answer'])&&!isset($q['analysis']),'answer isolation');
  try{\AveReader\FormalTrainingV61::run($store,$key,$owner,'Asia/Shanghai',['id'=>'other','role'=>'publisher'],$claim,$at);throw new RuntimeException('role accepted');}catch(\AveReader\Fault $e){check($e->status===403,'role denied');}
+ // Test weekly cap with reviewed fixture rows, no fabricated production records.
+ $later=strtotime('2026-12-09T00:00:00+08:00');
+ $quota=$s;$quota['history']=[];$quota['issued']=[];
+ foreach(['2026-12-03','2026-12-05','2026-12-07'] as $i=>$day){
+  $quota['history'][]=['id'=>'fixture-previous-'.$i,'issued_date'=>$day,'issued_at'=>strtotime($day.'T00:00:01+08:00'),'state'=>'reviewed','difficulty'=>'L4','score'=>4,'digest'=>hash('sha256','packet'.$i),'article_digest'=>hash('sha256','article'.$i)];
+ }
+ file_put_contents($path,json_encode($quota));
+ check($run($claim,$later+2)['receipt']['reason']==='HOLD_QUOTA','weekly quota');
  echo "V61_NATIVE_APPROVAL_BASELINE_COOLDOWN_REAL_ISSUE_DEDUP_PASS\n";
+ echo "V61_ROLLING_QUOTA_PASS\n";
 }finally{foreach(glob($d.'/*') as $f)unlink($f);rmdir($d);}
