@@ -1,0 +1,45 @@
+name: AVENQIR / private directory guard recovery
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'recovery/main-site/prepare_guards.py'
+      - '.github/workflows/avenqir-recovery-guards.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  statuses: write
+concurrency:
+  group: avenqir-production
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'initial2024/avenqir-site' && github.ref == 'refs/heads/main' && github.actor == 'initial2024'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    environment: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Syntax check
+        run: python3 -m py_compile recovery/main-site/prepare_guards.py
+      - name: Restore only non-secret missing protection files
+        env:
+          FTPS_USERNAME: ${{ secrets.AVENQIR_FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.AVENQIR_FTPS_PASSWORD }}
+        run: python3 -u recovery/main-site/prepare_guards.py
+      - name: Report non-secret execution state
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          e=os.environ
+          state={'success':'success','failure':'failure','cancelled':'error'}.get(e['JOB_RESULT'],'error')
+          data={'state':state,'context':'avenqir/private-recovery-guards','description':'Create-only protection recovery '+state,'target_url':e['GITHUB_SERVER_URL']+'/'+e['GITHUB_REPOSITORY']+'/actions/runs/'+e['GITHUB_RUN_ID']}
+          req=urllib.request.Request('https://api.github.com/repos/'+e['GITHUB_REPOSITORY']+'/statuses/'+e['GITHUB_SHA'],data=json.dumps(data).encode(),headers={'Authorization':'Bearer '+e['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'},method='POST')
+          with urllib.request.urlopen(req,timeout=20) as r:print('GUARD_RECOVERY_RECEIPT_HTTP',r.status)
+          PY
