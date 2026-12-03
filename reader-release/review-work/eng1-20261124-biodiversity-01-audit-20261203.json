@@ -1,0 +1,156 @@
+{
+  "schema": "ave-independent-preflight-v2",
+  "packet": "eng1-20261124-biodiversity-01",
+  "sourceCommit": "923d894cbb0bb8b01705b9e9afd92bc646f028af",
+  "sourcePath": "reader-release/bank/packets/eng1-20261124-biodiversity-01.json",
+  "sourceVerification": {
+    "publisher": "The Guardian",
+    "date": "2026-11-24",
+    "url": "https://www.theguardian.com/politics/2026/nov/24/outcry-uk-plans-to-exempt-brownfield-sites-nature-protection-rules",
+    "verifiedFact": "The announced brownfield exemption from biodiversity net gain rules in England was not yet in force."
+  },
+  "reviewStatus": "PREFLIGHT_PASS_PRODUCTION_PENDING",
+  "blindMatches": 5,
+  "refuted": 15,
+  "editorChecks": 7,
+  "records": [
+    {
+      "role": "blind",
+      "requestedModel": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "actualModel": "@cf/meta/llama-3.3-70b-instruct-sd",
+      "receipt": "chatcmpl-991cf446-5087-43d5-88df-d0f9df490b4a",
+      "finish": "stop",
+      "result": {
+        "answers": {
+          "1": {
+            "choice": "B",
+            "reason": "The passage discusses the difficulty of designing a rule that balances administrative costs with sensitivity to local ecological conditions, and argues for a proportionate investigation approach before applying environmental exemptions, as seen in the sentence: 'A preliminary examination that identifies sites with potentially significant ecological features could concentrate detailed assessments where their findings are most likely to affect a decision.'"
+          },
+          "2": {
+            "choice": "C",
+            "reason": "The comparison in Paragraph 2 highlights the difference between two disused industrial sites, one with concrete and one with vegetation, which could be assigned to the same administrative category despite having different ecological values, as stated: 'Both might be assigned to the same administrative category, although the loss associated with redeveloping them could be quite different.'"
+          },
+          "3": {
+            "choice": "A",
+            "reason": "The opening sentence of Paragraph 3 acknowledges the practical difficulty of requiring extensive surveys for every project, and sets up the discussion of a more balanced approach, as seen in the sentence: 'The obvious objection is that requiring an extensive survey for every modest building project could consume resources that might be used more productively elsewhere.'"
+          },
+          "4": {
+            "choice": "D",
+            "reason": "The word 'graduated' in Paragraph 4 refers to a procedure that is adjusted by degrees, or tailored to the specific circumstances of each site, as explained: 'A preliminary examination that identifies sites with potentially significant ecological features could concentrate detailed assessments where their findings are most likely to affect a decision.'"
+          },
+          "5": {
+            "choice": "C",
+            "reason": "The author argues that additional investigation is worthwhile when its findings could change the balance of reasons for accepting a proposal, as stated: 'The argument for such a graduated procedure rests on a distinction between uncertainty that can safely be tolerated and uncertainty that can alter the merits of a proposal.'"
+          }
+        },
+        "issues": []
+      },
+      "rawResponse": "```json\n{\n  \"answers\": {\n    \"1\": {\n      \"choice\": \"B\",\n      \"reason\": \"The passage discusses the difficulty of designing a rule that balances administrative costs with sensitivity to local ecological conditions, and argues for a proportionate investigation approach before applying environmental exemptions, as seen in the sentence: 'A preliminary examination that identifies sites with potentially significant ecological features could concentrate detailed assessments where their findings are most likely to affect a decision.'\"\n    },\n    \"2\": {\n      \"choice\": \"C\",\n      \"reason\": \"The comparison in Paragraph 2 highlights the difference between two disused industrial sites, one with concrete and one with vegetation, which could be assigned to the same administrative category despite having different ecological values, as stated: 'Both might be assigned to the same administrative category, although the loss associated with redeveloping them could be quite different.'\"\n    },\n    \"3\": {\n      \"choice\": \"A\",\n      \"reason\": \"The opening sentence of Paragraph 3 acknowledges the practical difficulty of requiring extensive surveys for every project, and sets up the discussion of a more balanced approach, as seen in the sentence: 'The obvious objection is that requiring an extensive survey for every modest building project could consume resources that might be used more productively elsewhere.'\"\n    },\n    \"4\": {\n      \"choice\": \"D\",\n      \"reason\": \"The word 'graduated' in Paragraph 4 refers to a procedure that is adjusted by degrees, or tailored to the specific circumstances of each site, as explained: 'A preliminary examination that identifies sites with potentially significant ecological features could concentrate detailed assessments where their findings are most likely to affect a decision.'\"\n    },\n    \"5\": {\n      \"choice\": \"C\",\n      \"reason\": \"The author argues that additional investigation is worthwhile when its findings could change the balance of reasons for accepting a proposal, as stated: 'The argument for such a graduated procedure rests on a distinction between uncertainty that can safely be tolerated and uncertainty that can alter the merits of a proposal.'\"\n    }\n  },\n  \"issues\": []\n}\n```"
+    },
+    {
+      "role": "editor",
+      "requestedModel": "@cf/google/gemma-4-26b-a4b-it",
+      "actualModel": "@cf/google/gemma-4-26b-a4b-it-external",
+      "receipt": "ad7c55fcfa1142ef95b4ebd17dcc0c5f",
+      "finish": "stop",
+      "result": {
+        "checks": {
+          "source_verified": true,
+          "rights_checked": true,
+          "english1_fit": true,
+          "translation_checked": true,
+          "evidence_checked": true,
+          "distractors_checked": true,
+          "no_answer_leak": true
+        },
+        "issues": [],
+        "rationale": "The item is high-quality and ready for deployment. The source is correctly framed as an 'original adaptation' to avoid copyright infringement while maintaining the intellectual rigor of the Guardian report. The English level (L4/B2-C1) is appropriate for an English 1 exam, featuring complex sentence structures and academic vocabulary (e.g., 'graduated', 'economise', 'merits'). The translation is precise, capturing the nuance of 'graduated procedure' as '分级程序' and 'merits' as '利弊判断'. Distractors in the multiple-choice questions are well-constructed: they are plausible but logically flawed based on the text (e.g., Q1 Option A is a common misinterpretation of the 'industrial sites' example; Q2 Option D introduces an external value judgment not present in the text). The evidence mapping is accurate, and there is no leakage between the stem and the correct answer. The vocabulary list is highly relevant to the passage's core themes."
+      },
+      "rawResponse": "```json\n{\n  \"checks\": {\n    \"source_verified\": true,\n    \"rights_checked\": true,\n    \"english1_fit\": true,\n    \"translation_checked\": true,\n    \"evidence_checked\": true,\n    \"distractors_checked\": true,\n    \"no_answer_leak\": true\n  },\n  \"issues\": [],\n  \"rationale\": \"The item is high-quality and ready for deployment. The source is correctly framed as an 'original adaptation' to avoid copyright infringement while maintaining the intellectual rigor of the Guardian report. The English level (L4/B2-C1) is appropriate for an English 1 exam, featuring complex sentence structures and academic vocabulary (e.g., 'graduated', 'economise', 'merits'). The translation is precise, capturing the nuance of 'graduated procedure' as '分级程序' and 'merits' as '利弊判断'. Distractors in the multiple-choice questions are well-constructed: they are plausible but logically flawed based on the text (e.g., Q1 Option A is a common misinterpretation of the 'industrial sites' example; Q2 Option D introduces an external value judgment not present in the text). The evidence mapping is accurate, and there is no leakage between the stem and the correct answer. The vocabulary list is highly relevant to the passage's core themes.\"\n}\n```"
+    },
+    {
+      "role": "counter",
+      "requestedModel": "@cf/qwen/qwen3.8-27b",
+      "actualModel": "@cf/qwen/qwen3.8-27b",
+      "receipt": "chatcmpl-d72d786d-cc9d-4113-ace4-30823b224110",
+      "finish": "stop",
+      "result": {
+        "challenges": {
+          "1": {
+            "A": {
+              "verdict": "refuted",
+              "reason": "The passage uses former industrial sites only as illustrative examples of a broader administrative problem. It never advocates for preserving all such sites; its concern is the design of assessment rules, not preservation policy."
+            },
+            "C": {
+              "verdict": "refuted",
+              "reason": "The passage discusses the costs of investigation and the need to balance them, but it is not concerned with the economic benefits of redevelopment itself. The subject is procedural design, not redevelopment economics."
+            },
+            "D": {
+              "verdict": "refuted",
+              "reason": "The passage contains no discussion of habitat restoration methods or their relative effectiveness. It addresses the timing and scope of ecological assessment, not restoration techniques."
+            }
+          },
+          "2": {
+            "A": {
+              "verdict": "refuted",
+              "reason": "The passage explicitly argues the opposite: categories are based on past use, which is an unreliable proxy for current ecological features. The entire point of the comparison is that categories fail to capture present conditions."
+            },
+            "B": {
+              "verdict": "refuted",
+              "reason": "The passage compares two disused industrial sites with different current conditions. It does not compare industrial sites to undeveloped land in terms of damage, nor does it claim industrial sites 'usually' suffer more damage."
+            },
+            "D": {
+              "verdict": "refuted",
+              "reason": "The passage contrasts unmanaged vegetation with concrete paving, not with planted vegetation. The word 'necessarily' introduces a universal claim the passage never makes. The comparison is between managed (concrete) and unmanaged (vegetation) surfaces, not between two types of vegetation."
+            }
+          },
+          "3": {
+            "B": {
+              "verdict": "refuted",
+              "reason": "The sentence addresses the cost of extensive surveys, not their effectiveness. The passage never claims ecological investigation is ineffective; it argues that the scope of investigation should be calibrated to the stakes."
+            },
+            "C": {
+              "verdict": "refuted",
+              "reason": "The passage argues against blanket exemption and in favor of a graduated approach. The opening sentence raises an objection to universal extensive surveys, not an argument that small projects should be exempt from all assessment."
+            },
+            "D": {
+              "verdict": "refuted",
+              "reason": "Public support is mentioned as a secondary consideration ('excessive procedural demands can undermine public support'), not as the 'main obstacle.' The opening sentence's primary function is to flag the resource-allocation problem, not to explain public opposition."
+            }
+          },
+          "4": {
+            "A": {
+              "verdict": "refuted",
+              "reason": "'Graduated' in this context means varying in intensity or scope according to circumstances. 'Concluded' means finished or terminated, which is unrelated to the sense of a procedure that scales with need."
+            },
+            "B": {
+              "verdict": "refuted",
+              "reason": "'Standardised' implies uniformity, which is the opposite of a graduated procedure. The passage explicitly contrasts a one-size-fits-all approach with one that varies the level of investigation based on preliminary findings."
+            },
+            "C": {
+              "verdict": "refuted",
+              "reason": "'Voluntary' refers to whether something is done by choice. 'Graduated' refers to the structure of the procedure (varying in degree), not to whether participation is compulsory or optional."
+            }
+          },
+          "5": {
+            "A": {
+              "verdict": "refuted",
+              "reason": "The passage's criterion for worthwhile investigation is whether findings could alter the decision. If an applicant has already committed to restoring lost habitat, the analogous passage logic ('readily replaceable') suggests additional information adds little to the decision. The option describes a scenario where the marginal value of information is low."
+            },
+            "B": {
+              "verdict": "refuted",
+              "reason": "The passage's central argument is precisely that administrative categories are unreliable indicators of ecological value. The author would reject using category assignment as a basis for deciding whether investigation is worthwhile, as this is the very error the passage criticises."
+            },
+            "D": {
+              "verdict": "refuted",
+              "reason": "The passage advocates a graduated procedure that varies with circumstances, explicitly rejecting a uniform approach. Applying the same procedure to every development is the opposite of what the author recommends."
+            }
+          }
+        },
+        "open_issues": []
+      },
+      "rawResponse": "\n\n```json\n{\n  \"challenges\": {\n    \"1\": {\n      \"A\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage uses former industrial sites only as illustrative examples of a broader administrative problem. It never advocates for preserving all such sites; its concern is the design of assessment rules, not preservation policy.\"\n      },\n      \"C\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage discusses the costs of investigation and the need to balance them, but it is not concerned with the economic benefits of redevelopment itself. The subject is procedural design, not redevelopment economics.\"\n      },\n      \"D\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage contains no discussion of habitat restoration methods or their relative effectiveness. It addresses the timing and scope of ecological assessment, not restoration techniques.\"\n      }\n    },\n    \"2\": {\n      \"A\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage explicitly argues the opposite: categories are based on past use, which is an unreliable proxy for current ecological features. The entire point of the comparison is that categories fail to capture present conditions.\"\n      },\n      \"B\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage compares two disused industrial sites with different current conditions. It does not compare industrial sites to undeveloped land in terms of damage, nor does it claim industrial sites 'usually' suffer more damage.\"\n      },\n      \"D\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage contrasts unmanaged vegetation with concrete paving, not with planted vegetation. The word 'necessarily' introduces a universal claim the passage never makes. The comparison is between managed (concrete) and unmanaged (vegetation) surfaces, not between two types of vegetation.\"\n      }\n    },\n    \"3\": {\n      \"B\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The sentence addresses the cost of extensive surveys, not their effectiveness. The passage never claims ecological investigation is ineffective; it argues that the scope of investigation should be calibrated to the stakes.\"\n      },\n      \"C\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage argues against blanket exemption and in favor of a graduated approach. The opening sentence raises an objection to universal extensive surveys, not an argument that small projects should be exempt from all assessment.\"\n      },\n      \"D\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"Public support is mentioned as a secondary consideration ('excessive procedural demands can undermine public support'), not as the 'main obstacle.' The opening sentence's primary function is to flag the resource-allocation problem, not to explain public opposition.\"\n      }\n    },\n    \"4\": {\n      \"A\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"'Graduated' in this context means varying in intensity or scope according to circumstances. 'Concluded' means finished or terminated, which is unrelated to the sense of a procedure that scales with need.\"\n      },\n      \"B\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"'Standardised' implies uniformity, which is the opposite of a graduated procedure. The passage explicitly contrasts a one-size-fits-all approach with one that varies the level of investigation based on preliminary findings.\"\n      },\n      \"C\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"'Voluntary' refers to whether something is done by choice. 'Graduated' refers to the structure of the procedure (varying in degree), not to whether participation is compulsory or optional.\"\n      }\n    },\n    \"5\": {\n      \"A\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage's criterion for worthwhile investigation is whether findings could alter the decision. If an applicant has already committed to restoring lost habitat, the analogous passage logic ('readily replaceable') suggests additional information adds little to the decision. The option describes a scenario where the marginal value of information is low.\"\n      },\n      \"B\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage's central argument is precisely that administrative categories are unreliable indicators of ecological value. The author would reject using category assignment as a basis for deciding whether investigation is worthwhile, as this is the very error the passage criticises.\"\n      },\n      \"D\": {\n        \"verdict\": \"refuted\",\n        \"reason\": \"The passage advocates a graduated procedure that varies with circumstances, explicitly rejecting a uniform approach. Applying the same procedure to every development is the opposite of what the author recommends.\"\n      }\n    }\n  },\n  \"open_issues\": []\n}\n```"
+    }
+  ],
+  "note": "Actual external model outputs; not production approval. Public original question content only. No learner data."
+}
