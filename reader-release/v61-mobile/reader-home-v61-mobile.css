@@ -1,0 +1,19 @@
+/* Private dashboard only. Preserve legacy formal exercise typography and layouts. */
+#ave-home{box-sizing:border-box;padding:clamp(10px,2.5vw,20px);overflow-wrap:anywhere}
+#ave-home .gate-card{padding:clamp(12px,3vw,18px)}
+#ave-home h2{font-size:clamp(21px,5vw,26px);line-height:1.3;margin:.45em 0}
+#ave-home p{line-height:1.5;margin:.65em 0}
+#ave-home #ave-baseline{border:1px solid var(--line,#ccc);border-radius:12px;padding:12px;margin:14px 0}
+#ave-home #ave-baseline h3{font-size:20px;line-height:1.35;margin:0 0 8px}
+#ave-home #ave-baseline label:not(.ave-consent){display:block;margin:12px 0 4px}
+#ave-home #ave-baseline input[type=date],#ave-home #ave-baseline select{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:44px;font:inherit;color:inherit;background:var(--card,#fff);border:1px solid var(--line,#ccc);border-radius:8px;padding:7px}
+#ave-home .ave-consent{display:flex!important;align-items:flex-start;gap:10px;margin:12px 0;line-height:1.5;text-align:left}
+#ave-home #ave-baseline input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important;width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;max-width:22px!important;flex:0 0 22px;margin:3px 0 0!important;padding:0!important;accent-color:var(--accent,#2463a5)}
+#ave-home #ave-baseline-apply{width:100%;display:block;margin:8px 0 12px;min-height:44px}
+#ave-home .btn:disabled{opacity:.55;cursor:not-allowed}
+#ave-home details{margin:12px 0;font-size:15px}
+#ave-home summary{cursor:pointer;line-height:1.5;padding:6px 0}
+#ave-home .ave-home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#ave-home .ave-home-actions #ave-open{grid-column:1/-1}
+#ave-home .ave-home-actions .btn{width:100%;white-space:normal;min-height:44px;box-sizing:border-box}
+#ave-home [hidden]{display:none!important}
