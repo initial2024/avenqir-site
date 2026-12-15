@@ -1,0 +1,17 @@
+name: Reader public route diagnosis (read only)
+on:
+  push:
+    branches: ['diagnostic/reader-v61-route-20261215']
+    paths: ['.github/workflows/reader-v61-route-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  anonymous:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Classify public anonymous reader response
+        run: node reader-release/v61-study/route-diagnostic.cjs
