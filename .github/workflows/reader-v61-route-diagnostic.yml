@@ -1,4 +1,4 @@
-name: Reader public route diagnosis (read only)
+name: Reader certificate-chain diagnosis (read only)
 on:
   push:
     branches: ['diagnostic/reader-v61-route-20261215']
@@ -6,12 +6,12 @@ on:
 permissions:
   contents: read
 jobs:
-  anonymous:
+  tls_metadata:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Classify public anonymous reader response
-        run: node reader-release/v61-study/route-diagnostic.cjs
+      - name: Verify the hostname and inspect peer certificate metadata without HTTP
+        run: python3 reader-release/v61-study/cert-diagnostic.py
