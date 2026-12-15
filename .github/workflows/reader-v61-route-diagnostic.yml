@@ -1,4 +1,4 @@
-name: Reader certificate-chain diagnosis (read only)
+name: Reader trusted TLS and old entry preflight (read only)
 on:
   push:
     branches: ['diagnostic/reader-v61-route-20261215']
@@ -6,12 +6,27 @@ on:
 permissions:
   contents: read
 jobs:
-  tls_metadata:
+  strict_tls_and_public_entry:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify the hostname and inspect peer certificate metadata without HTTP
-        run: python3 reader-release/v61-study/cert-diagnostic.py
+      - name: Verify HTTPS chain and exact hostname using the normal CA store
+        shell: bash
+        run: |
+          set -euo pipefail
+          host=practice-ave.claua.de
+          out="$RUNNER_TEMP/reader-tls-result.txt"
+          rm -f "$out"
+          if ! timeout 22 openssl s_client -connect "$host:443" -servername "$host" -verify_hostname "$host" -verify_return_error -CAfile /etc/ssl/certs/ca-certificates.crt -showcerts </dev/null >"$out" 2>&1; then
+            grep -Ei 'verify error|verification error|verify return code|hostname mismatch|connection refused|BIO_lookup_ex' "$out" |head -8 || true
+            echo 'READER_PUBLIC_TLS_NOT_READY'
+            exit 1
+          fi
+          grep -Fx 'Verify return code: 0 (ok)' <(sed 's/^ *//' "$out")
+          openssl x509 -in "$out" -noout -subject -issuer -dates -ext subjectAltName
+          echo 'READER_PUBLIC_TLS_STRICT_PASS'
+      - name: Confirm old public login and old JavaScript exact digest
+        run: node reader-release/v61-study/closeout-smoke.cjs legacy 6c7e2db03db778715d0615624b589c8942a00d5dd326f34251a65009f0b95232 current
