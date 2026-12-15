@@ -1,0 +1,11 @@
+{
+  "baseline": "b3dc7846eaf5e08f8681bb500da9e176e2e1add5",
+  "files": {
+    "reader-adapter-v61-device.js": "aa01c3100cdfc5f9ee8f67559f6f9f7c12a94307dfe6ab4df20dd8c6788cbd7c",
+    "reader-core/ReaderDeviceV61.php": "291f3febf3b4667a1243a84cbbdf9744caa9497057b4ae17585c643247eca1c6",
+    "reader-device-v61.php": "f59d5b34be291172c9317607c4b742424c341cea8f5dcaaab6d80e5058e7ffd4",
+    "reader-learn-v61.php": "2806d7305e97d20c295e8c93be39c0581356234af29dd192c1d969a2dae86c5b"
+  },
+  "release_id": "d76863ed9afc3f9cbe0a9f51c28cc7a351f8a074c7964b2d5e7f01b60369ed98",
+  "sql": "b9a2e0e7dd16238620381089fd90216cba69c03ffbef7291b79fb4f1f5e07c03"
+}

@@ -2,8 +2,19 @@ name: AVE Reader / V6.1 private study sync and review evidence
 on:
   push:
     branches: [main]
-    paths: ['reader-release/v61-study/**', '.github/workflows/ave-reader-study-v61.yml']
+    paths: ['reader-release/v61-study/**']
   workflow_dispatch:
+    inputs:
+      reader_release:
+        description: 'Run the existing reader deployment, or the separately approved device release/rollback'
+        required: true
+        type: choice
+        default: closeout
+        options: [closeout, device, device-rollback]
+      schema_receipt:
+        description: 'For device deployment only: approved candidate release ID and independently verified schema SHA-256'
+        required: false
+        type: string
 permissions:
   contents: read
   statuses: write
@@ -25,7 +36,8 @@ jobs:
       vars.AVENQIR_DEPLOY_PAUSED != 'true' &&
       github.repository == 'initial2024/avenqir-site' &&
       github.actor == 'initial2024' &&
-      github.ref == 'refs/heads/main'
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || inputs.reader_release == 'closeout')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     environment: production
@@ -52,3 +64,26 @@ jobs:
           req=urllib.request.Request('https://api.github.com/repos/'+e['GITHUB_REPOSITORY']+'/statuses/'+e['GITHUB_SHA'],data=json.dumps(data).encode(),headers={'Authorization':'Bearer '+e['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'},method='POST')
           with urllib.request.urlopen(req,timeout=20) as r:print('V61_RECEIPT_HTTP',r.status)
           PY
+  device:
+    needs: verify
+    if: >-
+      vars.AVENQIR_DEPLOY_PAUSED != 'true' &&
+      github.repository == 'initial2024/avenqir-site' &&
+      github.actor == 'initial2024' &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' &&
+      (inputs.reader_release == 'device' || inputs.reader_release == 'device-rollback')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Deploy only exact approved remembered-device program files
+        env:
+          PHASE: ${{ inputs.reader_release == 'device' && 'upload' || 'rollback' }}
+          AVE_READER_DEVICE_SCHEMA_RECEIPT: ${{ inputs.schema_receipt }}
+          FTPS_USERNAME: ${{ secrets.AVENQIR_FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.AVENQIR_FTPS_PASSWORD }}
+        run: python3 -u reader-release/v61-device/deploy_device.py
