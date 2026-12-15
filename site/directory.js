@@ -119,7 +119,19 @@
  input.value=query;
  const normalize=x=>String(x||'').toLocaleLowerCase().normalize('NFKC').trim();
  const initialsCache=new WeakMap();
- function initialsMatch(item,term){if(!finder||!/^[a-z]{2,20}$/.test(term))return false;let values=initialsCache.get(item);if(!values){values=[finder.initials(item.name),finder.initials(item.category)];initialsCache.set(item,values)}return values.some(v=>v.includes(term));}
+ function initialsMatch(item,term){
+   if(!finder||!/^[a-z]{2,20}$/.test(term))return false;
+   let values=initialsCache.get(item);
+   if(!values){
+     // finder.initials echoes Latin text; only index contiguous Han runs here.
+     const han=[item.name,item.category].flatMap(v=>(String(v).match(/\p{Script=Han}+/gu)||[]).map(finder.initials));
+     const name=normalize(item.name);
+     const compact=/^[a-z0-9 ._-]+$/.test(name)?name.replace(/[ ._-]/g,''):'';
+     values={han,compact};
+     initialsCache.set(item,values);
+   }
+   return values.compact===term||values.han.some(v=>v.includes(term));
+ }
  const fieldCache=new WeakMap();
  const meaningful=x=>{let fields=fieldCache.get(x);if(!fields){fields=[x.name,x.url,x.category,x.description].map(normalize);fieldCache.set(x,fields)}return fields};
  const searchModel=window.AVENQIR_ATLAS_SEARCH;
@@ -128,7 +140,9 @@
  function score(x){if(!query)return 1;if(termsQuery!==query){termsQuery=query;prepared=searchModel?.prepare(query);lexicalCache=new WeakMap();matchKinds=new WeakMap();}let rank=lexicalCache.get(x);
    if(rank===undefined){const fields=meaningful(x);const match=prepared?searchModel.analyze(prepared,fields,t=>initialsMatch(x,t)):{rank:normalize(fields.join(' ')).includes(normalize(query))?20:-1,kind:'exact'};rank=match.rank;matchKinds.set(x,match.kind);lexicalCache.set(x,rank);}
    if(rank>=0)return rank;
-   return dangerous(x.url)?-1:semantic?.scores(query,records)?.get(x.url)??-1;
+   // A lexical miss is common. Only check safety for actual semantic hits.
+   const semanticRank=semantic?.scores(query,records)?.get(x.url);
+   return semanticRank==null||dangerous(x.url)?-1:semanticRank;
  }
  function matchingGroup(x){
    if(!groupId)return true;
@@ -361,8 +375,8 @@
  });
  function replaceQuery(v){query=v.slice(0,140);input.value=query;limit=pageSize;draw();const u=new URL(location.href);query?u.searchParams.set('q',query):u.searchParams.delete('q');history.replaceState(null,'',u.pathname+u.search+u.hash)}
  function suggestClose(){suggest.hidden=true;suggest.replaceChildren()}
- function suggestions(){const q=normalize(input.value);suggest.replaceChildren();if(q.length<2){suggestClose();return}
-   const matched=records.map(r=>({r,rank:score(r)})).filter(x=>x.rank>=0).sort((a,b)=>b.rank-a.rank).slice(0,5).map(x=>x.r);if(!matched.length){suggestClose();return}
+ function suggestions(list){const q=normalize(input.value);suggest.replaceChildren();if(q.length<2){suggestClose();return}
+   const matched=list.slice(0,5);if(!matched.length){suggestClose();return}
    matched.forEach(r=>{const b=el('button','atlas-suggest-item',r.name);b.type='button';b.setAttribute('role','option');b.append(el('small','',new URL(r.url).hostname+' · '+r.category));b.addEventListener('click',()=>submitSearch(r.name));suggest.append(b)});suggest.hidden=false;
  }
  let safetyRecords=null,safetyLocale='',safetyTotals=null;
@@ -390,7 +404,10 @@
    }
  }
  let languageStatsRecords=null,languageStatsLocale='';
- function draw(){syncDirectoryURL();if(!query)semantic?.scores('',records);const list=filtered(), shown=list.slice(0,limit);renderTags();quickCategories();results.replaceChildren();$('atlasEmpty').hidden=list.length!==0||!!semantic?.pending?.(query,records);const hint=$('atlasFilteredHint');if(hint)hint.hidden=!(query&&list.length===0&&records.some(x=>score(x)>=0));
+ function draw(showSuggestions=false){syncDirectoryURL();if(!query)semantic?.scores('',records);const list=filtered(), shown=list.slice(0,limit);
+   // Reuse the filtered, sorted rows. Keep a dismissed popup closed on refresh.
+   if(showSuggestions===true||!suggest.hidden)suggestions(list);
+   renderTags();quickCategories();results.replaceChildren();$('atlasEmpty').hidden=list.length!==0||!!semantic?.pending?.(query,records);const hint=$('atlasFilteredHint');if(hint)hint.hidden=!(query&&list.length===0&&records.some(x=>score(x)>=0));
    const languageHint=$('atlasSiteLanguageHint'),target=locale()?.locale||'en';
    if(languageHint&&(languageStatsRecords!==records||languageStatsLocale!==target)){
      languageStatsRecords=records;languageStatsLocale=target;
@@ -595,7 +612,7 @@
  ratingStatus();
  $('atlasSiteLanguageMode')?.addEventListener('change',()=>{limit=pageSize;draw();});
  let inputTimer=null,composing=false;
- function scheduleInput(){clearTimeout(inputTimer);pendingNoMatchQuery='';clearSearchNext();query=input.value.slice(0,140);limit=pageSize;inputTimer=setTimeout(()=>{if(!composing){draw();suggestions()}},90);}
+ function scheduleInput(){clearTimeout(inputTimer);pendingNoMatchQuery='';clearSearchNext();query=input.value.slice(0,140);limit=pageSize;inputTimer=setTimeout(()=>{if(!composing){draw(true)}},90);}
  input.addEventListener('compositionstart',()=>{composing=true;clearTimeout(inputTimer)});
  input.addEventListener('compositionend',()=>{composing=false;scheduleInput()});
  input.addEventListener('input',e=>{if(!composing&&!e.isComposing)scheduleInput()});

@@ -25,13 +25,33 @@ let ws;
   await wait("location.origin==='https://avenqir.bg5.net'&&!!document.getElementById('atlasQuery')&&window.AVENQIR_RESEARCH_MANIFEST?.sha256==='dc1c46e99d38a4476592b83f16a80f73e2222b1aa1ce0044d97f46118bcaa0b2'&&document.getElementById('atlasSemanticPanel')?.dataset.state==='idle'",30000);
   const initial=await evaluate("(async()=>{const u=new URL('/semantic-v2/atlas-semantic-bundle-v2-dc1c46e99d38a4476592b83f.json',location.href).href;let cached=false;for(const k of await caches.keys())if(await (await caches.open(k)).match(u))cached=true;return {cached,requested:performance.getEntriesByName(u).length,hidden:document.getElementById('atlasSemanticPanel').hidden}})()");
   if(initial.cached||initial.requested||!initial.hidden)throw Error('Model downloaded before consent');
+  // The ordinary search works before consent, and does not enable semantic search.
+  await wait("[...document.scripts].some(s=>s.src.endsWith('/directory.js?v=154-382d0930993195f9'))&&[...document.scripts].some(s=>s.src.endsWith('/atlas-search.js?v=155'))",10000);
+  for(const [q,want] of [['合并PDF','Adobe Acrobat PDF 合并'],['图片压缩','Squoosh|TinyPNG'],['二维码生成器','QRCode Monkey'],['谷歌学术','Google Scholar']]){
+   await evaluate("document.getElementById('atlasQuery').value="+JSON.stringify(q)+";document.getElementById('atlasForm').requestSubmit();true");
+   await wait("document.querySelector('#atlasResults .atlas-result-title')&&new RegExp("+JSON.stringify(want)+").test(document.querySelector('#atlasResults .atlas-result-title').textContent)",10000);
+  }
+  await evaluate(`(()=>{
+   const filter=document.getElementById('atlasSourceFilter'),box=document.getElementById('atlasQuery');
+   filter.value='reviewed';filter.dispatchEvent(new Event('change',{bubbles:true}));
+   box.value='github';box.dispatchEvent(new Event('input',{bubbles:true}));return true;
+  })()`);
+  await wait(`(()=>{
+   const a=[...document.querySelectorAll('#atlasResults .atlas-result-title')].slice(0,5).map(x=>x.textContent.replace(/ ↗$/,''));
+   const b=[...document.querySelectorAll('#atlasSuggestions .atlas-suggest-item')].map(x=>x.firstChild.textContent);
+   return b.length>0&&JSON.stringify(a)===JSON.stringify(b);
+  })()`,10000);
+  const passiveStill=await evaluate("document.getElementById('atlasSemanticPanel').hidden&&!performance.getEntriesByType('resource').some(r=>r.name.includes('atlas-semantic-bundle-v2-'))");
+  if(!passiveStill)throw Error('Ordinary search changed opt-in mode');
+  await evaluate("const f=document.getElementById('atlasSourceFilter');f.value='all';f.dispatchEvent(new Event('change',{bubbles:true}));true");
+  console.log('PUBLIC_SEARCH_LEXICAL_PASS',JSON.stringify({revision:'382d0930993195f9',top1:4,filteredSuggestions:true,noWeightsBeforeConsent:true}));
   await evaluate("document.getElementById('atlasSemanticOpen').click();document.getElementById('atlasSemanticDownload').click();true");
   await wait("document.getElementById('atlasSemanticPanel')?.dataset.state==='ready'",55000);
   const cache=await evaluate("(async()=>{const u=new URL('/semantic-v2/atlas-semantic-bundle-v2-dc1c46e99d38a4476592b83f.json',location.href).href;const r=await (await caches.open('avenqir-semantic-model-v2-candidate')).match(u);if(!r)return null;const b=await r.arrayBuffer();return {bytes:b.byteLength,sha:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('')}})()");
   if(cache?.bytes!==92260||cache.sha!=='dc1c46e99d38a4476592b83f16a80f73e2222b1aa1ce0044d97f46118bcaa0b2')throw Error('Browser cache integrity failure');
   await evaluate("document.getElementById('atlasQuery').value='QR 코드 생성';document.getElementById('atlasForm').requestSubmit();true");
   await wait("[...document.querySelectorAll('#atlasResults .atlas-result-title')].some(a=>/QRCode Monkey/i.test(a.textContent))&&!!document.querySelector('#atlasResults .atlas-semantic-match')",12000);
-  await wait("[...document.scripts].some(s=>s.src.includes('atlas-semantic-directory-adapter.js?v=154-b0d9c9346e79cd3c'))&&document.getElementById('atlasSemanticQueryState')?.dataset.state==='hit'",12000);
+  await wait("[...document.scripts].some(s=>s.src.includes('atlas-semantic-directory-adapter.js?v=154-382d0930993195f9'))&&document.getElementById('atlasSemanticQueryState')?.dataset.state==='hit'",12000);
   await evaluate("document.getElementById('atlasQuery').value='큐알코드 만들기';document.getElementById('atlasForm').requestSubmit();true");
   await wait("document.getElementById('atlasSemanticQueryState')?.dataset.state==='hit'&&[...document.querySelectorAll('#atlasResults .atlas-result-title')].some(a=>/QRCode Monkey/i.test(a.textContent))",12000);
   await evaluate("document.getElementById('atlasQuery').value='코드 생성';document.getElementById('atlasForm').requestSubmit();true");
@@ -66,7 +86,7 @@ let ws;
    await wait("document.getElementById('atlasQuery').value==="+JSON.stringify(q)+"&&[...document.querySelectorAll('#atlasResults .atlas-result-title')].some(a=>new RegExp("+JSON.stringify(expected)+",'i').test(a.textContent))&&"+closed,12000);
    if(!await evaluate("!/Worker|Compatibility|兼容模式|相容模式/.test(document.getElementById('atlasSemanticQueryState').textContent)"))throw Error('Internal mode exposed');
   }
-  console.log('PUBLIC_V154_BROWSER_PASS',JSON.stringify({consent:true,download:true,cacheBytes:cache.bytes,cacheSHA256:cache.sha,semanticQuery:true,revision:'b0d9c9346e79cd3c',shortKorean:true,ambiguityChoice:true,queryState:true,manualPanelOnly:true,cachedReloadClosed:true,practicalTaskProbes:taskProbes.length,internalModeHidden:true}));
+  console.log('PUBLIC_V154_BROWSER_PASS',JSON.stringify({consent:true,download:true,cacheBytes:cache.bytes,cacheSHA256:cache.sha,semanticQuery:true,revision:'382d0930993195f9',shortKorean:true,ambiguityChoice:true,queryState:true,manualPanelOnly:true,cachedReloadClosed:true,practicalTaskProbes:taskProbes.length,internalModeHidden:true}));
  }catch(e){console.error('PUBLIC_V154_BROWSER_FAIL',e.message);process.exitCode=1;}
  finally{try{ws?.close()}catch{}child.kill('SIGTERM');}
 })().catch(e=>{console.error(e.message);process.exitCode=1;child.kill('SIGTERM');});
