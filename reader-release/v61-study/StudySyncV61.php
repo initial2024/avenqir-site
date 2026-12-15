@@ -6,6 +6,10 @@ require_once __DIR__.'/DeploymentBankV55.php';
 final class StudySyncV61 {
  const FIELDS=['marks','qMarks','studyItems','confidence','startedAt','reading','qTimers','paragraphMs','evidence','activeQuestion'];
  private static function need(bool $ok,int $code,string $msg):void{if(!$ok)throw new Fault($code,$msg);}
+ private static function reason(mixed $v):string{
+  self::need(is_string($v)&&strlen($v)<=2400&&preg_match('/\A.{8,600}\z/usD',trim($v))===1,422,'REVIEW_REASON_REQUIRED');
+  return trim($v);
+ }
  private static function checkTree(mixed $x,int $depth=0):void{
   self::need($depth<=6,422,'STUDY_DEPTH');
   if(is_array($x)){self::need(count($x)<=400,422,'STUDY_COUNT');foreach($x as $k=>$v){self::need(is_int($k)||preg_match('/\A[A-Za-z][A-Za-z0-9_]{0,31}\z/D',$k)===1,422,'STUDY_KEY');self::checkTree($v,$depth+1);}return;}
@@ -41,14 +45,43 @@ final class StudySyncV61 {
     $s['history'][$idx]['study_sync']=$row;
     return ['saved'=>true,'revision'=>$row['revision'],'updated_at'=>$row['updated_at']];
    }
-   if($action==='review_submit'){
-    self::need(count($d)===3&&$h['state']==='submitted'&&is_array($d['notes']??null)&&count($d['notes'])===5,422,'REVIEW_NOT_PENDING');
-    $notes=[];
-    foreach(range(1,5) as $n){$v=$d['notes'][$n]??null;self::need(is_string($v)&&strlen(trim($v))>=12&&strlen($v)<=2400,422,'REVIEW_REASON_REQUIRED');$notes[$n]=trim($v);}
-    $row=['method'=>'learner_written_review','notes'=>$notes,'submitted_at'=>gmdate('c'),'assessment'=>'pending'];
-    $s['history'][$idx]['learner_review_submission']=$row;
-    // No assessor impersonation: state, evidence_hits, score and remediation stay unchanged.
-    return ['submitted'=>true,'assessment'=>'pending','submitted_at'=>$row['submitted_at']];
+   // Written evidence is independent from the original score and the study CAS.
+   if($action==='review_submit'||$action==='remediation_submit'){
+    $remediate=$action==='remediation_submit';
+    $field=$remediate?'learner_remediation_submission':'learner_review_submission';
+    $prior=$h[$field]??null;
+    $version=$prior['revision']??($prior===null?0:1);
+    $expected=$d['revision']??0;
+    $allowed=$remediate?['action','id','revision','items']:['action','id','revision','notes'];
+    self::need(!array_diff(array_keys($d),$allowed)&&is_int($expected)&&$expected>=0,422,'STUDY_REQUEST');
+    if($remediate){
+     self::need($h['state']==='reviewed'&&is_int($h['score']??null)&&$h['score']>=0&&$h['score']<=2&&($h['remediation_completed']??null)===false,409,'REMEDIATION_NOT_PENDING');
+     $items=$d['items']??null;$rows=[];$questions=$s['issued'][$id]['questions'];
+     self::need(is_array($items)&&count($questions)===5&&count($items)===5-$h['score'],422,'WRONG_QUESTIONS_ONLY');
+     foreach($questions as $q){
+      $n=$q['id'];$oldChoice=$h['answers'][$n]??null;
+      self::need(in_array($oldChoice,['A','B','C','D'],true),409,'ORIGINAL_SCORE_MISMATCH');
+      if($q['answer']===$oldChoice)continue;
+      $item=$items[$n]??null;
+      self::need(is_array($item)&&count($item)===2&&in_array($item['choice']??null,['A','B','C','D'],true),422,'WRONG_QUESTIONS_ONLY');
+      self::need($item['choice']===$q['answer'],422,'CORRECTION_CHOICE_MISMATCH');
+      $rows[$n]=['choice'=>$item['choice'],'reason'=>self::reason($item['reason']??null)];
+     }
+     self::need(count($rows)===count($items),409,'ORIGINAL_SCORE_MISMATCH');
+     $body=['method'=>'learner_guided_correction','items'=>$rows];
+    }else{
+     self::need($h['state']==='submitted'&&is_array($d['notes']??null)&&count($d['notes'])===5,422,'REVIEW_NOT_PENDING');
+     $notes=[];
+     foreach(range(1,5) as $n)$notes[$n]=self::reason($d['notes'][$n]??null);
+     $body=['method'=>'learner_written_review','notes'=>$notes];
+    }
+    $receipt=static fn($row,$rev)=>['submitted'=>true,'assessment'=>'pending','submitted_at'=>$row['submitted_at'],'revision'=>$rev];
+    if($prior!==null&&array_intersect_key($prior,$body)===$body)return $receipt($prior,$version);
+    self::need($expected===$version,409,'EVIDENCE_REVISION_CONFLICT');
+    $row=$body+['revision'=>$version+1,'submitted_at'=>gmdate('c'),'assessment'=>'pending'];
+    $s['history'][$idx][$field]=$row;
+    // Only the existing assessor service can move state, evaluate or clear a hold.
+    return $receipt($row,$version+1);
    }
    throw new Fault(400,'FIXED_OPERATION_REQUIRED');
   });

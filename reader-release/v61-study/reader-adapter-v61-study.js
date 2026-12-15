@@ -270,7 +270,7 @@ function earliestPractice(value,today){
 }
 if(typeof module!=='undefined'&&module.exports){module.exports={layout,localSpan,globalSpan,readPacket,normalized,serverMarks,mappedResult,describeStatus,validPracticeDate,recentPracticeDates,earliestPractice};return;}
 const $=id=>document.getElementById(id);
-let token='',sso=false,packet=null,legacy=null,officialState='',completed=null,reviewed=null,pending=false,chain=Promise.resolve(),mounted=false,latest=null,studyRevision=0,cloudPending=false,reviewSubmission=null;
+let token='',sso=false,packet=null,legacy=null,officialState='',completed=null,reviewed=null,pending=false,chain=Promise.resolve(),mounted=false,latest=null,studyRevision=0,cloudPending=false,reviewSubmission=null,officialRecord=null;
 // Preserve V5.2 official drafts only; never read public or candidate keys.
 const key=()=> 'ave-unified-v52:official:'+packet.id;
 function stored(){try{return JSON.parse(localStorage.getItem(key())||'null')}catch{return null}}
@@ -310,18 +310,81 @@ async function syncStudy(p){
 }
 function reviewPanel(){
  if(!completed||!packet||$('ave-written-review'))return;
- const panel=document.createElement('section');panel.id='ave-written-review';panel.className='gate-card';
- const title=document.createElement('h3');title.textContent='正式复盘材料';panel.append(title);
- const help=document.createElement('p');help.textContent='每题写下原文依据及选项判断；错误题补充错因和修正思路。提交后仍需评估员验收，不等于正式复盘已通过。';panel.append(help);
- const fields=[];
- for(let n=1;n<=5;n++){
-  const label=document.createElement('label'),input=document.createElement('textarea');input.id='ave-review-note-'+n;label.htmlFor=input.id;label.textContent='第 '+n+' 题：依据与判断 / 错因';
-  input.rows=3;input.maxLength=600;input.style.width='100%';input.style.boxSizing='border-box';input.value=reviewSubmission?.notes?.[n]||'';fields.push(input);panel.append(label,input);
+ const record=officialRecord,done=record.state==='reviewed';
+ const wrong=packet.questions.filter(q=>record.answers[q.id]!==q.answer);
+ const low=done&&record.score<=2,closed=record.remediation_completed===true;
+ const make=(parent,tag,text,cls)=>{
+  const el=document.createElement(tag);if(text!==undefined)el.textContent=text;
+  if(cls)el.className=cls;parent.append(el);return el;
+ };
+ const review=document.createElement('section');review.id='ave-written-review';review.className='gate-card';
+ $('analysis').after(review);
+ const link=document.createElement('button');link.type='button';link.className='btn';
+ link.textContent=low&&!closed?'去完成错题订正':done?'查看复盘反馈':'填写正式复盘材料';
+ link.onclick=()=>($(low?'ave-remediation':'ave-written-review')||review).scrollIntoView({block:'start'});
+ $('submitState').after(link);
+ function field(parent,id,label,value,readonly){
+  make(parent,'label',label).htmlFor=id;
+  const f=make(parent,'textarea');f.id=id;f.rows=3;f.maxLength=600;f.readOnly=readonly;
+  f.style.cssText='width:100%;box-sizing:border-box;font:inherit;color:inherit;background:var(--card,#fff);border:1px solid var(--line,#888);padding:8px;border-radius:8px;margin:4px 0 12px';
+  f.value=value||'';return f;
  }
- const b=document.createElement('button'),note=document.createElement('p');b.type='button';b.className='btn primary';b.textContent='提交复盘材料';note.setAttribute('role','status');note.textContent=officialState==='reviewed'?'主机已正式验收。':reviewSubmission?'已提交，等待独立评估。':'尚未提交正式复盘材料。';
- if(officialState==='reviewed'){b.disabled=true;for(const f of fields)f.readOnly=true;}
- b.onclick=async()=>{if(!fields.every(f=>f.value.trim().length>=8)){note.textContent='请逐题填写有实际内容的依据或错因，不能只点完成。';return}b.disabled=true;try{const d=await studyRequest({action:'review_submit',notes:Object.fromEntries(fields.map((f,i)=>[i+1,f.value.trim()]))});if(d?.submitted!==true||d.assessment!=='pending')throw Error('REVIEW_RECEIPT_INVALID');note.textContent='复盘材料已保存至主机，等待独立评估。';}catch(e){note.textContent='提交失败：'+String(e.message).slice(0,100);}finally{b.disabled=false}};
- panel.append(b,note);$('analysis').after(panel);
+ function bind(parent,action,prior,controls,collect){
+  let revision=prior?.revision??(prior?1:0);
+  const isFix=action==='remediation_submit';
+  const button=make(parent,'button',isFix?'提交错题订正':'提交复盘材料','btn primary');button.type='button';
+  const note=make(parent,'p',prior?'已提交，等待独立评估。':'尚未提交。');note.setAttribute('role','status');
+  const messages={EVIDENCE_REVISION_CONFLICT:'其他页面已更新材料。请先复制本页文字，再重新打开试卷核对。',CORRECTION_CHOICE_MISMATCH:'订正选项仍有误。请回到原题对照解析后再提交。',REVIEW_NOT_PENDING:'复盘状态已变，请重新打开试卷。',REMEDIATION_NOT_PENDING:'订正状态已变，请重新打开试卷。'};
+  button.onclick=async()=>{
+   for(const f of controls){
+    if(f.tagName==='SELECT'?!f.value:Array.from(f.value.trim()).length<8){
+     note.textContent=f.tagName==='SELECT'?'请逐题选择订正选项。':'每题至少写 8 个字，说明依据、判断或错因。';f.focus();return;
+    }
+   }
+   button.disabled=true;for(const f of controls)f.disabled=true;
+   try{
+    const d=await studyRequest({action,revision,...collect()});
+    if(d?.submitted!==true||d.assessment!=='pending'||!Number.isInteger(d.revision)||d.revision<1)throw Error('REVIEW_RECEIPT_INVALID');
+    revision=d.revision;
+    note.textContent=(isFix?'错题订正':'复盘材料')+'已保存至主机，等待独立评估。';
+   }catch(e){note.textContent=messages[e.message]||('提交未确认：'+String(e.message).slice(0,100));}
+   finally{button.disabled=false;for(const f of controls)f.disabled=false;}
+  };
+ }
+ make(review,'h3','正式复盘材料');
+ make(review,'p',done?'评估员已记录复盘。'+(record.review_quality_passed?'复盘质量达标。':'复盘质量未达标。'):'每题写出依据与判断，错题补充错因和修正思路。提交不等于通过独立评估。');
+ if(done&&record.review_reason)make(review,'p','评估反馈：'+record.review_reason);
+ const fields=[];
+ const host=done?make(review,'details'):review;if(done)make(host,'summary','查看已交复盘材料');
+ for(const q of packet.questions){
+  const n=q.id,bad=record.answers[n]!==q.answer;
+  fields.push(field(host,'ave-review-note-'+n,'第 '+n+' 题 · '+(bad?'错题：依据、错因及修正思路':'依据与判断'),reviewSubmission?.notes?.[n],done));
+ }
+ if(!done)bind(review,'review_submit',reviewSubmission,fields,()=>({notes:Object.fromEntries(fields.map((f,i)=>[i+1,f.value.trim()]))}));
+ if(!low)return;
+ const section=document.createElement('section');section.id='ave-remediation';section.className='gate-card';review.before(section);
+ make(section,'h3','低分专项订正 · '+wrong.length+' 道错题');
+ make(section,'p',closed?'评估员已确认订正，原成绩保持不变。':'对照已公开的解析，重选并解释错误。这里不是盲测，不改变原分；独立评估员确认前不会解除低分限制。');
+ if(closed&&record.remediation_reason)make(section,'p','订正反馈：'+record.remediation_reason);
+ const prior=record.learner_remediation_submission;
+ if(closed&&!prior)return;
+ const rows=[],controls=[];
+ for(const q of wrong){
+  const n=q.id,prev=prior?.items?.[n];const box=make(section,'div');
+  make(box,'h4','第 '+n+' 题 · 原选 '+record.answers[n]);
+  make(box,'p',q.stem);
+  for(const k of LETTERS)make(box,'div',k+'. '+q.options[k]);
+  const detail=make(box,'details');make(detail,'summary','对照原文依据和解析');
+  make(detail,'p',q.evidence.quote);make(detail,'p',q.analysis[q.answer]);make(detail,'p',q.analysis[record.answers[n]]);
+  make(box,'label','订正选项 ').htmlFor='ave-fix-choice-'+n;
+  const sel=make(box,'select');sel.id='ave-fix-choice-'+n;sel.disabled=closed;
+  sel.style.cssText='min-height:42px;font:inherit;margin:8px 0';
+  sel.add(new Option('请选择',''));for(const v of LETTERS)sel.add(new Option(v,v));
+  sel.value=prev?.choice||'';make(box,'br');
+  const reason=field(box,'ave-fix-reason-'+n,'原文依据、错因与改法',prev?.reason,closed);
+  controls.push(sel,reason);rows.push({n,sel,reason});
+ }
+ if(!closed)bind(section,'remediation_submit',prior,controls,()=>({items:Object.fromEntries(rows.map(r=>[r.n,{choice:r.sel.value,reason:r.reason.value.trim()}]))}));
 }
 function mergeRecordMarks(p,marks){
  const parts=layout(packet.article);
@@ -334,6 +397,7 @@ function prepare(p,full){
 }
 function hydrateResult(data,p){
  if(!data?.packet||data.packet.id!==packet.id||!data.record||!['submitted','reviewed'].includes(data.record.state))throw Error('主机交卷结果未确认');
+ officialRecord=data.record;reviewSubmission=data.record.learner_review_submission||null;
  packet=data.packet;officialState=data.record.state;completed=data.record.completedAt||data.record.completed_at||true;
  if(data.record.state==='reviewed'&&!reviewed)reviewed=data.record.reviewedAt||data.record.reviewed_at||true;
  p=normalized(p,packet);p.answers=data.record.answers||{};mergeRecordMarks(p,data.record.evidence_marks);
@@ -483,7 +547,9 @@ async function refresh(){
   latest=data.latest;$('ave-decision').textContent=(data.issuedToday?'今日已有正式卷。':'当前未确认今日新卷。')+' '+data.reason;
   $('ave-stock').textContent='正式难度 '+data.level+'；审校合格未使用库存 '+data.stock+' 套。';
   $('ave-latest').textContent=latest?'最近正式卷：'+latest.issued_date+' · '+({issued:'未交卷',submitted:'已交卷，待正式复盘',reviewed:'正式复盘已完成'}[latest.state])+(Number.isInteger(latest.score)?' · '+latest.score+'/5':''):'主机未返回正式试卷。';
-  open.disabled=!data.canOpen;open.textContent=latest?.state==='issued'?'继续正式试卷':latest?'查看最近正式卷与复盘':'暂无正式试卷';
+  const low=latest?.state==='reviewed'&&Number.isInteger(latest.score)&&latest.score<=2&&!latest.remediation_completed;
+  if(low)$('ave-latest').textContent+=' · 待完成专项订正或等待评估员确认';
+  open.disabled=!data.canOpen;open.textContent=low?'打开错题订正与复盘':latest?.state==='issued'?'继续正式试卷':latest?'查看最近正式卷与复盘':'暂无正式试卷';
   $('ave-status').textContent='状态已由 AVE 主机确认。';
   if(response.receipt?.action==='ISSUED')open.focus();
  }catch(e){$('ave-status').textContent='学情读取失败：'+String(e.message).slice(0,200);$('ave-decision').textContent='未知，禁止推断今日发卷情况。';$('ave-latest').textContent='';$('ave-stock').textContent='';}
