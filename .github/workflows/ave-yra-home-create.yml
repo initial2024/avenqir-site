@@ -1,0 +1,56 @@
+name: YRA homepage create-only (owner window)
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Verify offline, or attempt one homepage creation during an exclusive owner maintenance window
+        type: choice
+        options: [verify, create-only]
+        default: verify
+        required: true
+      exclusive_window_ack:
+        description: Exact reviewed YRA-only receipt. Confirm all other host writers stopped and the residual FTPS rename race accepted.
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: avenqir-production
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify fixed plan and synthetic collision tests
+        working-directory: podcast-release/yra
+        run: |
+          python3 -B home_create.py verify
+          python3 -B test_home_create.py
+  create:
+    needs: verify
+    if: >-
+      github.repository == 'initial2024/avenqir-site' &&
+      github.actor == 'initial2024' && github.triggering_actor == 'initial2024' &&
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      github.run_attempt == '1' && vars.AVENQIR_DEPLOY_PAUSED != 'true' &&
+      inputs.operation == 'create-only' &&
+      inputs.exclusive_window_ack == format('YRA-ONLY-EXCLUSIVE-WINDOW-FTP-RACE-ACCEPTED:{0}:2b022f8cca86e354a03ab6f599185c4dcffc4570516833bb47026a05c67ae0ef', github.sha)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: One FTPS attempt; no delete, retry, or configuration update
+        working-directory: podcast-release/yra
+        env:
+          AVENQIR_DEPLOY_PAUSED: ${{ vars.AVENQIR_DEPLOY_PAUSED }}
+          YRA_WINDOW_ACK: ${{ inputs.exclusive_window_ack }}
+          FTPS_USERNAME: ${{ secrets.AVENQIR_FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.AVENQIR_FTPS_PASSWORD }}
+        run: python3 -B home_create.py create-only
