@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 import ast
+import ftplib
+import socket
+import ssl
 from pathlib import Path
 import unittest
 from publish import EXPECTED
-from root_audit import WORKFLOW, MAX_RULES, Stop, audit, gate, summarize, verify_plan
+from root_audit import WORKFLOW, MAX_RULES, Stop, at, audit, gate, live_audit, summarize, verify_plan
 from test_publish import Desk, env
 
 class FTPS(Desk):
@@ -90,6 +93,68 @@ class Tests(unittest.TestCase):
         self.assertFalse(called & {'storbinary','storlines','mkd','rmd','delete','rename','sendcmd','voidcmd'})
         self.assertEqual([n.value for n in ast.walk(tree) if isinstance(n,ast.Constant) and
                           isinstance(n.value,str) and n.value.startswith('RETR ')],['RETR '])
+
+    def test_only_fixed_phase_and_reason_codes(self):
+        variants=[
+            ('CONNECT',socket.gaierror('untrusted host/path/secret'),'DNS'),
+            ('CONTROL_TLS',ssl.SSLCertVerificationError('untrusted certificate details'),'TLS_CERTIFICATE'),
+            ('LOGIN',ftplib.error_perm('530 untrusted private credentials text'),'FTP_530'),
+            ('DATA_TLS',ssl.SSLError('untrusted details'),'TLS_PROTOCOL'),
+            ('FIRST_LIST',ftplib.error_temp('450 private directory'),'FTP_TEMPORARY'),
+            ('RETR_BINARY',ftplib.error_perm('550 private dotfile details'),'FTP_550'),
+            ('SECOND_LIST',TimeoutError('untrusted timeout details'),'TIMEOUT'),
+            ('PARSE',ValueError('untrusted private rule'),'UNEXPECTED'),
+        ]
+        for phase,error,category in variants:
+            def bad():
+                raise error
+            with self.subTest(phase=phase),self.assertRaisesRegex(Stop,r'^AUDIT_'+phase+'_'+category+'$'):
+                at(phase,bad)
+        with self.assertRaisesRegex(Stop,r'^INTERNAL_PHASE$'):
+            at('untrusted phase',lambda:None)
+
+    def test_actual_read_only_sequence_matches_provider_protocol(self):
+        wire=[]
+        class Connected(FTPS):
+            def connect(self, host, port):
+                assert (host,port)==('ftpupload.net',21);wire.append('CONNECT')
+            def auth(self):
+                wire.append('AUTH_TLS')
+            def login(self,user,password):
+                assert (user,password)==('fake-test-user','fake-test-password');wire.append('LOGIN')
+            def prot_p(self):
+                wire.append('PROTECT_DATA_TLS')
+            def set_pasv(self,p):
+                assert p is True;wire.append('PASSIVE')
+            def close(self):
+                wire.append('CLOSE')
+        owner={**env(),'GITHUB_WORKFLOW_REF':WORKFLOW,'FTPS_USERNAME':'fake-test-user','FTPS_PASSWORD':'fake-test-password'}
+        for phase in ('normal','blocked_retr','blocked_list'):
+            f=Connected(b'DirectoryIndex index.html')
+            wire.clear()
+            def connect_factory(context,timeout):
+                self.assertTrue(context.check_hostname)
+                self.assertEqual(timeout,25)
+                return f
+            def blocked(*_,**__):
+                raise ftplib.error_perm('550 emitted once with raw sensitive text')
+            if phase=='blocked_retr':
+                f.retrbinary=blocked
+                with self.assertRaisesRegex(Stop,r'^AUDIT_RETR_BINARY_FTP_550$'):
+                    live_audit(owner,connect_factory)
+                self.assertEqual(f.calls,['MLSD','LIST -a'])
+            elif phase=='blocked_list':
+                f.retrlines=blocked
+                with self.assertRaisesRegex(Stop,r'^AUDIT_FIRST_LIST_FTP_550$'):
+                    live_audit(owner,connect_factory)
+                self.assertEqual(f.actions,[])
+            else:
+                self.assertIn('DIRECTORY_INDEX=INDEX_HTML_FIRST',live_audit(owner,connect_factory))
+                self.assertEqual(f.actions,['RETR .htaccess'])
+                self.assertEqual(f.calls,['MLSD','LIST -a','MLSD','LIST -a'])
+            self.assertEqual(wire,['CONNECT','AUTH_TLS','LOGIN','PROTECT_DATA_TLS','PASSIVE','CLOSE'])
+        with self.assertRaisesRegex(Stop,r'^AUDIT_CREDENTIAL_CONFIG_CONFIGURATION_MISSING$'):
+            live_audit({**env(),'GITHUB_WORKFLOW_REF':WORKFLOW},lambda **_:self.fail('network on missing credentials'))
 
 if __name__=='__main__':
     unittest.main(verbosity=2)
