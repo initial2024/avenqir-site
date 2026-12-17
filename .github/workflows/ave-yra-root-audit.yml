@@ -1,0 +1,50 @@
+name: YRA homepage routing audit
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Verify offline, or audit only the fixed YRA .htaccess without emitting its contents
+        required: true
+        type: choice
+        options: [verify, audit-existing-routing]
+        default: verify
+permissions:
+  contents: read
+concurrency:
+  group: avenqir-production
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate fixed homepage plan and offline tests
+        working-directory: podcast-release/yra
+        run: |
+          python3 -B root_audit.py verify
+          python3 -B test_root_audit.py
+  audit:
+    needs: verify
+    if: >-
+      github.repository == 'initial2024/avenqir-site' &&
+      github.actor == 'initial2024' && github.triggering_actor == 'initial2024' &&
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      github.run_attempt == '1' && vars.AVENQIR_DEPLOY_PAUSED != 'true' &&
+      inputs.operation == 'audit-existing-routing'
+    environment: production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Bounded redacted audit of only the currently deployed .htaccess
+        working-directory: podcast-release/yra
+        env:
+          AVENQIR_DEPLOY_PAUSED: ${{ vars.AVENQIR_DEPLOY_PAUSED }}
+          FTPS_USERNAME: ${{ secrets.AVENQIR_FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.AVENQIR_FTPS_PASSWORD }}
+        run: python3 -B root_audit.py audit-existing-routing
