@@ -1,0 +1,42 @@
+name: YRA and Noviq public edge probe (one-shot)
+on:
+  pull_request:
+    types: [opened]
+    branches: [main]
+    paths: ['.github/workflows/ave-yra-noviq-public-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: >-
+      github.repository == 'initial2024/avenqir-site' &&
+      github.event.pull_request.head.repo.full_name == 'initial2024/avenqir-site' &&
+      github.event.pull_request.head.ref == 'probe/yra-noviq-edge-ssl-readonly-20261217' &&
+      github.event.pull_request.user.login == 'initial2024' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Checkout the immutable reviewed main baseline, never the PR checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: initial2024/avenqir-site
+          ref: 7e55dc0c22ebdd0982302010f81317da2469a2c0
+          persist-credentials: false
+      - name: Verify exact runnable source and dependencies
+        working-directory: podcast-release/yra
+        run: |
+          test "$(git rev-parse HEAD)" = '7e55dc0c22ebdd0982302010f81317da2469a2c0'
+          sha256sum -c <<'PINS'
+          7a0a6f9b5162e6b0cd4173491575104c65d5239530c1ca7c092f50243080ab2d  public_diagnose.py
+          39f1774ea58f583c0a470555b7df20369300c708cdf1816073b94be0c9404389  noviq_preflight.py
+          66dcb5b486bd92c873ac29df01a5ddb8d69cfa63195422c3d8719a7a6280bbb9  redirects/check.py
+          57e9e5f72c1a903fe6bfdb2d39615e1ed8c2bb690ef70a72957d24798815acd2  redirects/noviq.wwxx.uk.conf
+          ccd8c5cdc03f4b93fdef2ec752d4f275cefe4835cc61b74537ae9cacadb9f847  publish.py
+          PINS
+      - name: Report the public YRA connection and index statuses only
+        working-directory: podcast-release/yra
+        run: python3 -B public_diagnose.py
+      - name: Report Noviq HTTPS status and exact redirect guard categories only
+        working-directory: podcast-release/yra
+        run: python3 -B noviq_preflight.py public-preflight
