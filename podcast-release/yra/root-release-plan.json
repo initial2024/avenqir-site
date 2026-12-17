@@ -1,0 +1,9 @@
+{
+  "site": "https://yra.typical.kk5.uk/",
+  "directory": "/yra.typical.kk5.uk/htdocs",
+  "only_candidate": "index.html",
+  "sha256": "2b022f8cca86e354a03ab6f599185c4dcffc4570516833bb47026a05c67ae0ef",
+  "create_policy": "exclusive-create-if-absent-required-not-verified",
+  "existing_files": "untouched",
+  "existing_routing": "read-only-review-no-change"
+}
