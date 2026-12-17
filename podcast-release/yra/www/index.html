@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KBYbWfQELjoLF2jGENwb0SpzNo7SSjIeGs9qaQ42VIg='; style-src 'sha256-74g8nvpns0Vwii/Nfeg62yrx0xIWH9K3lYCjlqax1bw='; img-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="theme-color" content="#f8f5eb">
+<title>YRA · Small stories for your ears</title>
+<meta name="description" content="A pocket podcast of original bilingual stories. Build a listening mix, follow the transcript and play it with your browser’s voice.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect fill='%23163732' rx='12' width='48' height='48'/%3E%3Cpath d='M9 21v6m7-15v24m8-19v14m8-22v30m7-18v6' stroke='%23f8d78a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#f8f5eb;color:#173b33;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;--ink:#173b33;--muted:#50695d;--accent:#b34122;--line:#d6dacf;--paper:#f8f5eb}
+button,select,input{font:inherit;color:inherit;accent-color:var(--ink);cursor:pointer}button,select{background:none;border:0;padding:0}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.25;touch-action:manipulation}button,select,a{transition:background-color .18s,color .18s,transform .18s}a{color:inherit;text-decoration:none}button:hover,a:hover{color:var(--accent)}button:active{transform:scale(.97)}:focus-visible{outline:3px solid #b44928;outline-offset:4px}button:disabled{opacity:.4;cursor:default}button svg,.icon{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}svg{display:block}[hidden]{display:none!important}h1,h2,p,figure{margin:0}h1,h2{font-family:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif;font-weight:500;line-height:1.05;letter-spacing:-.045em}:lang(zh) h1,:lang(zh) h2{letter-spacing:-.015em;line-height:1.24;font-weight:600;text-wrap:balance}.shell{width:min(1160px,90%);margin:auto}.eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.16em}:lang(zh) .eyebrow{font-size:12px;letter-spacing:.1em}.muted{color:var(--muted)}.top,.brand,.nav,.row,.links,.controls,.topline,.end,.tabs,.tags,.badge{display:flex;align-items:center}.top,.row,.topline,.end{justify-content:space-between}.top{height:88px;border-bottom:1px solid var(--line);gap:22px}.brand{gap:10px;font-weight:850;font-size:32px;letter-spacing:-.075em}.brand svg{width:36px;height:36px}.brand small{font-size:11px;line-height:1.25;letter-spacing:.11em;text-transform:uppercase;font-weight:650;padding-left:5px;color:var(--muted)}.links{gap:28px;font-size:14px;font-weight:600}.nav{gap:18px;margin-left:auto}.drop{display:flex;align-items:center;gap:5px;border:1px solid #b9c5b9;padding:0 10px;border-radius:99px;min-height:42px;background:#ffffff36}.drop svg{width:18px;height:18px}.drop select{font-size:14px;font-weight:600;max-width:142px;min-height:40px}.tune{font-size:14px;font-weight:600;min-height:42px}.hero{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:clamp(28px,6vw,90px);align-items:center;padding:46px 0 50px}.poster{border-radius:22px;overflow:hidden;position:relative;background:#204c46;box-shadow:0 12px 28px #123c2f14;isolation:isolate}.poster svg{width:100%;height:auto;aspect-ratio:1}.poster text{font-family:Arial,Helvetica,sans-serif;font-weight:bold;letter-spacing:4px;fill:#fff8e8}.poster text.edition{fill:#173b33;font-size:19px}.deck{min-width:0}.topline{gap:8px;color:var(--accent);margin-bottom:16px}.topline .eyebrow{display:flex;align-items:center;gap:9px}.dot{height:8px;width:8px;border-radius:100%;background:currentColor}.counter{font:12px/1.5 ui-monospace,monospace;letter-spacing:.05em;color:var(--muted)}h1{font-size:clamp(43px,5.1vw,76px);max-width:15ch;text-wrap:balance}:lang(zh) h1{font-size:clamp(40px,4.35vw,63px);max-width:13ch}.summary{max-width:55ch;margin:15px 0 24px;font-size:clamp(16px,1.4vw,19px);line-height:1.5;color:var(--muted);text-wrap:pretty}.progress{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}.progress input{display:block;width:100%;min-width:0;margin:0;height:28px}.controls{gap:12px;justify-content:space-between;margin:12px 0 8px}.transport{display:flex;align-items:center;gap:14px}.round{border-radius:100%;width:44px;height:44px;flex:none}.round:hover,.pill:hover,.jump:hover{background:#e6e9de}.mainplay,.primary{background:var(--ink);color:#fffbed}.mainplay{width:66px;height:66px;border-radius:100%;box-shadow:0 4px 12px #16382e15}.mainplay:hover,.primary:hover{background:#285c50;color:white}.mainplay svg{width:29px;height:29px;fill:currentColor;stroke-width:1.5}.pill{border:1px solid #c0cabc;border-radius:99px;min-height:40px;font-size:14px;font-weight:600;padding:0 13px;white-space:nowrap}.extras{display:flex;align-items:center;gap:6px}.fav[aria-pressed=true]{color:var(--accent)}.fav[aria-pressed=true] svg{fill:currentColor}.subline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;color:var(--muted);font-size:13px}.subline span{min-width:0;overflow-wrap:anywhere}.subline button{min-height:38px;color:var(--ink);font-weight:600;flex:none}.subline button:hover{color:var(--accent)}.subline button svg{width:17px}.warn{margin-top:8px;font-size:14px;color:#8d331b}.transcript{margin-bottom:34px;padding:26px 32px;background:#fffdf6;border-radius:19px}.transcript h2{font-size:26px}.transcript p{margin:8px 0 14px;font-size:14px}.jump{display:block;text-align:start;border-radius:10px;width:100%;padding:12px;font-size:17px;line-height:1.65}.jump[aria-current=true]{background:#e0eadc}.list{border-top:1px solid var(--line);padding:34px 0}.row{gap:15px;flex-wrap:wrap}.row h2{font-size:clamp(30px,3vw,43px)}.tabs,.tags{gap:6px;flex-wrap:wrap}.tabs button,.tags button{min-height:40px;border:1px solid #bcc8b9;border-radius:25px;padding:0 18px;font-size:14px;font-weight:600}.tabs button[aria-pressed=true],.tags button[aria-pressed=true]{background:var(--ink);color:#fffcf2;border-color:var(--ink)}.feed{display:grid;gap:0;margin-top:22px}.episode{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;border-top:1px solid var(--line);gap:12px;padding:12px 0}.episode:first-child{border-top:0}.choice{display:grid;text-align:start;grid-template-columns:76px 1fr auto 44px;gap:18px;min-height:76px}.choice svg.art{width:76px;height:76px;border-radius:10px;stroke:none}.words strong{font-size:19px;font-weight:600;display:block;line-height:1.35;letter-spacing:-.02em}.words small{font-size:12px;display:block;margin-bottom:5px;color:var(--muted)}.episode.active strong,.episode.active .action{color:var(--accent)}.action{width:42px;height:42px;display:grid;place-items:center;border:1px solid #c6cec2;border-radius:100%}.action .icon{width:17px;height:17px;fill:currentColor}.end{border-top:1px solid var(--line);font-size:13px;color:var(--muted);padding:22px 0 36px;gap:24px;align-items:baseline}.end p{max-width:66ch}.end .brand{font-size:19px;letter-spacing:-.04em}.end a{font-weight:650;flex:none}.empty{padding:36px 0;color:var(--muted)}dialog{background:var(--paper);color:var(--ink);border:1px solid #c7d0c3;border-radius:24px;max-width:min(94vw,520px);width:100%;max-height:88vh;overflow:auto;padding:26px;margin:auto}dialog::backdrop{background:#102f2ac2}dialog h2{font-size:34px}dialog h3,dialog label{display:block;font-size:16px;font-weight:700;margin:20px 0 8px}dialog p{font-size:14px;margin:5px 0 15px;color:var(--muted)}dialog select{background:#fffdf8;width:100%;padding:10px 6px;border:1px solid #b8c3b6;min-height:42px;border-radius:8px}.primary{padding:12px 20px;border-radius:50px;font-weight:650}.footerRow{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}.textButton{text-decoration:underline;text-underline-offset:4px;font-size:14px;min-height:42px}.skip{position:absolute;left:-9999px}.skip:focus{left:20px;top:4px;padding:10px;background:white;z-index:2}
+@media(max-width:900px){.shell{width:92%}.hero{gap:26px;padding:34px 0}.links{display:none}.transport{gap:6px}.controls{gap:4px}.poster{border-radius:18px}.mainplay{width:60px;height:60px}.summary{margin:12px 0 18px}.drop select{max-width:128px}}
+@media(max-width:730px){.shell{width:89%;max-width:520px}.top{height:70px;gap:10px}.brand{font-size:27px;gap:8px}.brand svg{width:31px;height:31px}.brand small,.tune span,.drop svg{display:none}.nav{gap:8px}.tune{height:42px;width:42px;border-radius:100%;border:1px solid #b9c5b9}.drop{padding:0 9px;min-height:42px}.drop select{font-size:13px;max-width:111px}.hero{grid-template-columns:minmax(0,1fr);gap:24px;padding:20px 0 26px}.poster{aspect-ratio:1.63;display:flex;align-items:center;border-radius:16px}.poster svg{width:100%;flex:none}.topline{margin-bottom:8px}h1{font-size:clamp(36px,9.8vw,49px);max-width:18ch}:lang(zh) h1{font-size:clamp(31px,8.5vw,44px);max-width:none}.summary{font-size:16px;line-height:1.48;margin:10px 0 14px}.controls{margin:9px 0 0}.transport{gap:7px}.mainplay{height:58px;width:58px}.round{height:42px;width:42px}.extras{gap:4px}.pill{font-size:13px;padding:0 12px}.subline{margin-top:6px}.list{padding:23px 0}.row h2{font-size:32px}.tabs button{padding:0 15px}.feed{margin-top:4px}.choice{grid-template-columns:60px 1fr 34px;gap:12px;min-height:60px}.choice svg.art{width:60px;height:60px}.choice .counter{display:none}.episode{gap:5px;grid-template-columns:minmax(0,1fr) 40px;padding:13px 0}.words strong{font-size:16px}.words small{font-size:11px}.action{width:33px;height:33px}.end{flex-wrap:wrap;gap:12px}.end p{order:3}.transcript{padding:18px 14px}.jump{font-size:16px}.transcript h2{font-size:24px}dialog{padding:20px}.counter{font-size:11px}}
+@media(max-width:350px){.brand{font-size:24px}.brand svg{width:25px}.drop select{max-width:89px}.transport,.extras{gap:2px}.mainplay{width:54px;height:54px}.choice{grid-template-columns:48px 1fr;gap:10px}.choice svg.art{width:48px;height:48px}.action{display:none}.episode{gap:1px}.controls .pill{padding:0 9px}.subline{font-size:12px}.subline button svg{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#listen" data-i="skip">Skip to player</a>
+<div class="shell">
+<header class="top" id="top">
+<a class="brand" href="#top" aria-label="YRA"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="0" width="40" height="40" rx="12" fill="#173b33"/><path stroke="#f2ce84" d="M8 18v4m6-11v18m6-14v10m6-17v24m6-15v6" stroke-width="3.4" stroke-linecap="round"/></svg>YRA<small data-i="brand">Pocket<br>Podcast</small></a>
+<div class="nav"><div class="links"><a href="#library" data-i="browse">Episodes</a></div>
+<button class="tune" id="openPrefs" data-a="tune"><span data-i="tune">My mix</span></button>
+<label class="drop"><select id="language" data-a="language"><option value="auto">Auto</option><option value="en">English</option><option value="zh">中文</option></select></label></div>
+</header>
+<main>
+<noscript>Turn on JavaScript to listen or read along. 请启用 JavaScript 以收听或阅读。</noscript>
+<section class="hero" id="listen">
+<figure class="poster" id="cover" aria-hidden="true"></figure>
+<div class="deck">
+<div class="topline"><span class="eyebrow"><i class="dot"></i><span id="status" aria-live="polite"></span></span><span id="meta" class="counter"></span></div>
+<h1 id="title"></h1>
+<p class="summary" id="summary"></p>
+<div class="progress"><input id="seek" type="range" min="1" value="1" max="1" step="1" data-a="seek"><span class="counter" id="lineNo"></span></div>
+<div class="controls">
+<div class="transport"><button id="previous" class="round" data-a="previous"></button><button id="play" class="mainplay" data-a="play"></button><button id="next" class="round" data-a="next"></button></div>
+<div class="extras"><button class="pill" id="speed" data-a="speed">1×</button><button id="save" class="round fav" data-a="save" aria-pressed="false"></button></div></div>
+<div class="subline"><span id="voiceLabel"></span><button id="read" aria-controls="transcript" aria-expanded="false"><span data-i="transcript">Transcript</span></button></div>
+<p id="warn" class="warn" role="status" hidden></p>
+</div>
+</section>
+<section id="transcript" class="transcript" hidden>
+<div class="row"><h2 data-i="transcript">Transcript</h2><button class="round" id="hideRead" data-a="close"></button></div>
+<p data-i="chooseLine" class="muted"></p><div id="lines"></div>
+</section>
+<section id="library" class="list">
+<div class="row"><h2 id="listTitle"></h2><div class="tabs">
+<button id="all" aria-pressed="true" data-i="all">All episodes</button><button id="saved" aria-pressed="false" data-i="saved">Saved</button></div></div>
+<div id="episodes" class="feed"></div><p class="empty" id="empty" data-i="empty" hidden></p>
+</section>
+</main>
+<footer class="end"><strong class="brand">YRA</strong><p data-i="privacy"></p><a href="#top" data-i="back">Back to top ↑</a></footer>
+</div>
+<dialog id="prefs" aria-labelledby="settings">
+<div class="row"><h2 id="settings" data-i="tune">My mix</h2><button class="round" id="closePrefs" data-a="close"></button></div>
+<h3 data-i="topics"></h3><p data-i="order"></p><div class="tags" id="topics"></div>
+<label for="voice" data-i="voice"></label><select id="voice"></select><p id="hint"></p>
+<label for="rate" data-i="speed"></label><select id="rate"></select>
+<p data-i="privacy"></p><div class="row footerRow"><button id="clear" class="textButton" data-i="clear"></button><button class="primary" id="done" data-i="done"></button></div>
+</dialog>
+<script>
+'use strict';
+(() => {
+const episodes=[
+{id:'rain',topic:'nature',pal:['#d4e0bc','#eb7c45','#779e86','#32695b','#164338','#102f30'],
+en:['The quiet after rain','A wet street, a half-open window and a soundtrack we rarely stop to hear.',
+'For a moment, leave the window open. The rain has just stopped, but the street has not finished playing.',
+'Listen for the last few drops falling from the awning. They land on a metal railing at different distances from your ear.',
+'At the corner, one bicycle crosses a shallow puddle. There is a quick brush of water, then the soft ticking of a wheel.',
+'The bus that normally swallows these sounds is waiting at a red light. You can hear the drain taking a small breath.',
+'A blackbird tries a phrase from the top of a tree. There is a pause, just long enough to imagine an answer.',
+'I used to think quiet meant the absence of sound. This morning, it feels more like having room to hear the small ones.',
+'Before the light turns green, pick out one sound close to you and one far away. That is your recording of this street.'],
+zh:['雨停之后的安静','一扇半开的窗，一条湿漉漉的街，还有平时容易错过的声音。',
+'先别关窗。雨刚停，街道的演奏却还没有结束。',
+'你听，遮雨棚上落下最后几滴水。它们敲在金属栏杆上，离你的耳朵有远有近。',
+'转角处，一辆自行车穿过浅浅的水洼。先是水花轻轻一刷，接着才是车轮的嗒嗒声。',
+'平时盖过这些声音的公交车，正停在红灯前。连排水口吸进一小口空气的声音，你都听得见。',
+'树梢上的乌鸫试着唱了一句。它停了一会儿，刚好够你想象另一只鸟会怎样接下去。',
+'我以前以为，安静就是没有声音。这个早晨，安静倒像是给微小的声音腾出了一点地方。',
+'趁绿灯还没亮，找一个近处的声音，再找一个远处的。这就是你给这条街录下的声音。']},
+{id:'spoon',topic:'science',pal:['#e9d9c1','#bc4831','#d6a360','#b95834','#783e3b','#42323a'],
+en:['Two spoons, one room','A kitchen experiment about the difference between temperature and what your hand feels.',
+'Put a metal spoon and a wooden spoon side by side on a kitchen table. Leave them there overnight, away from sunlight.',
+'In the morning, touch each handle. The metal will probably feel colder, even though both have had hours to reach room temperature.',
+'What your skin notices in those first seconds is how quickly energy leaves it. The metal carries that energy away from the point of contact efficiently.',
+'The wood does something different. Heat moves through it more slowly, so the small patch under your finger soon warms up.',
+'Try touching each spoon with a different hand, and then swap hands. Does the impression follow the hand, or the material?',
+'The next time you step from a rug onto a tile, you will have the same little experiment under your feet.'],
+zh:['两把勺子，同一间屋','一个厨房里的小实验：手摸到的冷暖，和温度计读到的是一回事吗？',
+'把金属勺和木勺并排放在厨房桌面上，避开阳光，静静放一夜。',
+'第二天早上，分别摸一摸勺柄。两把勺子都有足够时间接近室温，可金属勺摸起来很可能更凉。',
+'最初几秒，你的皮肤感受到的是热量流失的快慢。金属能迅速把热量从接触的位置传走。',
+'木头则不一样。热量在木头里传得比较慢，指尖接触的那一小块很快就暖了起来。',
+'试试左右手各摸一把，再交换一下。那份凉意是跟着手走，还是跟着材料走？',
+'下次从地毯走到瓷砖上，你的脚底就在重复这个小实验。']},
+{id:'stress',topic:'language',pal:['#cccfea','#f9b16e','#8597c2','#495c91','#39365f','#242743'],
+en:['A sentence with three doors','Move the emphasis in a five-word sentence and notice what changes.',
+'Here is a small listening game. Our five words are, I left the book here.',
+'First, imagine that someone thinks your sister left it. Lean on the first word. I left the book here. The speaker is correcting the person.',
+'Now imagine someone is looking for a notebook. Put the weight on the word book. I left the book here. You are correcting the object.',
+'Finally, someone points across the room. Give the last word a little more space. I left the book here. This time, the location is the point.',
+'A synthetic voice might treat those lines alike. Try saying them yourself, with a different word at the center each time.',
+'The words on the page never moved. The question behind them did.'],
+zh:['一句话的三扇门','给同一个英语句子换个重音，听听说话的人究竟在纠正什么。',
+'来做个听力小游戏。今天的句子只有五个词。I left the book here.',
+'假设有人以为是你姐姐把书留下的。重读第一个词，强调留下书的是我。',
+'现在，换成有人在找一本笔记本。把重音落在 book 上，强调自己留下来的是书。',
+'最后，有人指向房间的另一头。这次把最后的 here 拉长一点。你想纠正的，是书的位置。',
+'合成语音读出来，三句话可能听上去差不多。请你自己开口试试，每次只把一个词放到中心。',
+'纸上的单词始终没有移动。发生变化的，是句子背后那个没有说出来的问题。']},
+{id:'lamp',topic:'ideas',pal:['#f2d5b2','#fcf0bd','#c68459','#915a49','#68454a','#392f3e'],
+en:['The other side of a lamp','What a desk lamp can tell us about noticing the edges of our attention.',
+'At night my desk lamp makes a small island of light. In the middle are a pencil, a page and a glass of water.',
+'Just outside the circle, the desk is still there. So are the letters I have not opened and a small machine with a blinking light.',
+'If I turn the shade a few degrees, a new corner appears. The page has not changed, but now I notice its torn edge.',
+'When I am stuck on a question, I sometimes do the mental equivalent of moving that lamp.',
+'I ask what I have placed just outside the circle. A word I thought I understood? An assumption I never wrote down?',
+'For one minute, try lighting up that edge instead of staring harder at the center.'],
+zh:['台灯的另一边','换一个照明角度，看看一直在注意力边缘的东西。',
+'夜里，我的台灯照出一座小小的光岛。岛的中央，是铅笔、一张纸和一杯水。',
+'光圈之外，桌面依然在那里。还有几封没拆开的信，和一台闪着指示灯的小机器。',
+'把灯罩转一点，桌角就出现了。纸没有变，可我这才注意到它的边缘缺了一块。',
+'遇到想不通的问题时，我有时候也会在脑海里转一转这盏灯。',
+'我会问自己，有什么被我放在了光圈之外？是一个自以为懂了的词，还是一个从没写下来的假设？',
+'不妨给自己一分钟，先照亮边缘，不必一直盯着中心看。']},
+{id:'paths',topic:'nature',pal:['#c8dfd3','#f4d079','#86bba5','#427c70','#2b5456','#173540'],
+en:['A path nobody drew','Two routes across a patch of grass, and the question a shortcut asks.',
+'Two paths connect the gate to the station. One is paved, with a neat right angle at the middle.',
+'The other is only a pale line across the grass. It begins with a single footprint and ends at a gap beside the fence.',
+'In dry weather, most people follow the line. When it rains, the middle turns to mud, and the right angle suddenly makes sense.',
+'A person pushing a stroller takes the paving in either season. So does the traveler pulling a suitcase.',
+'It is tempting to call the shorter route the better one. But a map of footprints can only tell us where people were able to go.',
+'If you were drawing a new path tomorrow, whose steps would be missing from that map?'],
+zh:['没有人画过的小路','一片草地，两条去车站的路。脚印能告诉我们什么，又会漏掉谁？',
+'从大门走到车站有两条路。一条铺着石砖，在中间规整地拐了个直角。',
+'另一条只是草地上一道浅浅的痕迹，从第一个脚印开始，在栅栏旁的缺口结束。',
+'天气干燥时，大多数人沿着这道痕迹走。一下雨，中段变成了泥地，那个直角忽然就显得很有道理。',
+'推婴儿车的人不论晴雨都会选石砖路，拉着行李箱的旅客也是。',
+'我们很容易把近路称作更好的路。但一张由脚印绘成的地图，只能告诉我们哪些地方有人能走。',
+'假如明天要重新规划这条路，你会先找一找，地图上缺了谁的脚印吗？']},
+{id:'echo',topic:'science',pal:['#d7dacc','#ee754b','#9dafa7','#577879','#384953','#222c37'],
+en:['A room as an instrument','What changes when a few cardboard boxes become a furnished room?',
+'Clap once in an empty room. The sound seems to have a tail. Now imagine the same room filled with books, curtains and a sofa.',
+'The direct sound takes a short path from your hands to your ears. Other parts of the sound bounce off the walls, floor and ceiling.',
+'Those reflections travel different distances. Many arrive so close together that we hear a fading wash instead of separate echoes.',
+'Soft furnishings absorb some of the sound. A crowded bookshelf can scatter reflected waves in many directions.',
+'The room has become part of what you hear. That is why a familiar voice can sound unexpectedly different after moving house.',
+'Next time you enter an unfamiliar space, listen to the end of a footstep. How long does the room hold on to it?'],
+zh:['房间也是一件乐器','一间空房子，搬进书、窗帘和沙发之后，声音会怎样变化？',
+'在空房间里拍一下手。声音好像拖着一条尾巴。再想象同一个房间，摆满了书，还装上了窗帘和沙发。',
+'有一部分声音从双手直接传到耳朵，另一些则被墙壁、地面和天花板反射。',
+'这些反射声走过的距离不同。有些到达的时刻挨得很近，听起来像逐渐消退的一片声响，而不是一声声分开的回声。',
+'柔软的家具会吸收一部分声音，高低错落的书架则能让反射声向不同方向散开。',
+'房间也参与了你听见的声音。这解释了为什么搬家以后，熟悉的嗓音也会听起来有点陌生。',
+'下次走进一个陌生的空间，请留意脚步声的尾音。这个房间，会把它留住多久？']}
+];
+const langTable={
+brand:['Pocket Podcast','口袋播客'],skip:['Skip to player','跳至播放器'],browse:['Episodes','节目单'],tune:['My mix','我的偏好'],language:['Language','语言'],auto:['Auto','自动'],chooseLine:['Choose a passage to start there. Pausing saves your place at the current passage.','点选段落即可从这里播放。暂停后从当前段落开头续听。'],back:['Back to top ↑','回到顶部 ↑'],
+all:['All episodes','全部节目'],saved:['Saved','已收藏'],empty:['Tap the heart beside an episode to save it here.','点一下节目旁的心形按钮，就能把它放进收藏。'],order:['Your selected topics play first. Leave all unselected for the original order.','偏好的主题会排在前面。全部取消即可恢复原始顺序。'],topics:['What interests you?','喜欢哪些主题？'],voice:['Reading voice','朗读声音'],speed:['Playback speed','播放速度'],clear:['Reset my mix','重置偏好'],done:['Done','完成'],nature:['Outdoors','自然'],science:['Everyday science','身边科学'],languageTopic:['English','英语'],ideas:['Field notes','随想'],play:['Play','播放'],pause:['Pause','暂停'],next:['Next episode','下一集'],previous:['Previous episode','上一集'],save:['Save episode','收藏节目'],remove:['Remove from saved','取消收藏'],close:['Close','关闭'],transcript:['Transcript','文字稿'],seek:['Passage','段落'],list:['On your frequency','为你点播'],onAir:['Now playing','正在播放'],cued:['Ready to play','准备收听'],resume:['Continue listening','继续收听'],ended:['Play again','重新播放'],buffer:['Starting voice','正在启动语音'],privacy:['This site keeps your mix, saved episodes and progress in this browser. Speech is provided by your device or browser and may use an online voice.','本站只在当前浏览器保存偏好、收藏和进度。朗读由系统或浏览器提供，可能使用在线语音。'],hint:['Choose Auto to follow the browser’s preferred language. An English voice is the fallback.','自动模式优先跟随浏览器的首选语言。没有匹配的中文声音时使用英文。'],noVoice:['No matching voice is listed. You can read the transcript or try your system voice.','未发现匹配的声音。可以阅读文字稿，或尝试系统默认语音。'],unavailable:['Speech isn’t supported in this browser. The full transcript is available below.','浏览器不支持朗读。你可以直接阅读下方的完整文字稿。'],failed:['Speech could not start. Choose another voice in My mix or read the transcript.','朗读未能启动。请在「我的偏好」里换个声音，或直接阅读文字稿。'],system:['System voice','系统语音'],local:['On device','本机'],online:['Network','在线'],part:['Passage','第'],of:['of','共'],nostore:['Changes will last only until this page is closed.','浏览器未开放本地保存，偏好仅在此页使用期间生效。'],english:['English','英语'],chinese:['Chinese','中文'],selectVoice:['Automatic voice','自动选择声音']};
+const paths={settings:'M4 6h7m4 0h5M4 12h2m4 0h10M4 18h10m4 0h2M11 4v4m-5 2v4m8 2v4',globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c5 5 5 15 0 20-5-5-5-15 0-20',play:'M7 4l13 8-13 8z',pause:'M6 4h4v16H6zM14 4h4v16h-4z',previous:'M5 5v14m14-14L8 12l11 7z',next:'M19 5v14M5 5l11 7-11 7z',save:'M20.3 5.6c-2-2-5.1-2-7.1 0L12 6.8l-1.2-1.2a5 5 0 0 0-7.1 7.1l8.3 8.2 8.3-8.2a5 5 0 0 0 0-7.1z',read:'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5',close:'M6 6l12 12M18 6L6 18'};
+const icon=k=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
+const $=id=>document.getElementById(id);
+const ids=episodes.map(e=>e.id),topics=[...new Set(episodes.map(e=>e.topic))],rates=[.75,1,1.15,1.3,1.5,1.75,2],key='yra.mix.1';
+let storage=true, raw={};
+try{const o=JSON.parse(localStorage.getItem(key)||'{}');if(o&&typeof o==='object')raw=o;}catch{storage=false}
+const picks=(a,set)=>Array.isArray(a)?[...new Set(a.filter(x=>set.includes(x)))]:[];
+let mix={mode:['en','zh'].includes(raw.mode)?raw.mode:'auto',rate:rates.includes(raw.rate)?raw.rate:1,likes:picks(raw.likes,ids),tags:picks(raw.tags,topics),voices:{en:'',zh:''},progress:{},id:ids.includes(raw.id)?raw.id:ids[0]};
+for(const code of ['en','zh'])if(typeof raw.voices?.[code]==='string')mix.voices[code]=raw.voices[code].slice(0,300);
+for(const ep of episodes){let j=raw.progress?.[ep.id];mix.progress[ep.id]=Number.isInteger(j)&&j>=0&&j<ep.en.length-2?j:0}
+function save(){try{localStorage.setItem(key,JSON.stringify(mix))}catch{storage=false}}
+const speech=window.speechSynthesis,supported=!!(speech&&window.SpeechSynthesisUtterance);
+let voices=[],lang='en',playing=false,starting=false,finished=false,session=0,spoken=null,timeout=0,savedOnly=false,error='',chosen=false;
+const ep=()=>episodes.find(e=>e.id===mix.id);
+const line=()=>mix.progress[mix.id],lines=()=>ep()[lang].slice(2);
+const t=k=>langTable[k][lang==='zh'?1:0],topicName=v=>t(v==='language'?'languageTopic':v);
+const codeOf=v=>String(v??'').toLowerCase().replace(/_/g,'-').split('-')[0];
+const languageList=()=>[...(navigator.languages||[]),navigator.language].filter(Boolean);
+const isChinese=v=>['zh','cmn'].includes(codeOf(v));
+const matches=(voice,language)=>language==='zh'?isChinese(voice.lang):codeOf(voice.lang)==='en';
+function automatic(){
+ const preferred=languageList()[0]||voices.find(v=>v.default)?.lang;
+ return isChinese(preferred)&&voices.some(v=>matches(v,'zh'))?'zh':'en'
+}
+function options(){return voices.filter(v=>matches(v,lang))}
+const voiceKey=v=>String(v.voiceURI||v.name)+'|'+v.lang;
+function currentVoice(){
+ const list=options(),preferred=String(languageList()[0]||'').toLowerCase().replace(/_/g,'-');
+ const score=v=>(v.localService?20:0)+(v.lang.toLowerCase().replace(/_/g,'-')===preferred?8:0)+(v.default?4:0)+(/^(en-US|zh-CN)$/i.test(v.lang)?2:0);
+ return list.find(v=>voiceKey(v)===mix.voices[lang])||list.sort((a,b)=>score(b)-score(a))[0]
+}
+function sorted(){return episodes.slice().sort((a,b)=>Number(mix.tags.includes(b.topic))-Number(mix.tags.includes(a.topic)))}
+function title(e){return e[lang][0]}
+function parts(e){return lang==='zh'?e.zh.length-2+' 段':(e.en.length-2)+' passages'}
+function label(el,text){el.setAttribute('aria-label',text);el.title=text}
+function art(e,mini){
+ const n=ids.indexOf(e.id),p=e.pal,cx=[313,174,250,311,176,282][n],cy=[187,190,189,207,172,183][n];
+ let svg='<svg class="art" aria-hidden="true" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg"><rect width="500" height="500" fill="'+p[0]+'"/>';
+ for(let i=0;i<7;i++)svg+='<circle fill="none" cx="'+cx+'" cy="'+cy+'" r="'+(96+i*13)+'" stroke="'+p[5]+'" stroke-opacity=".22" stroke-width="1.2"/>';
+ svg+='<circle cx="'+cx+'" cy="'+cy+'" r="82" fill="'+p[1]+'"/>';
+ for(let layer=0;layer<4;layer++){
+ let wave='';let points=[];
+ for(let x=-3;x<=505;x+=4){const y=231+layer*47+Math.sin(x/(63-layer*6)+layer*1.3+n*.86)*34+Math.cos(x/102+n+layer*.6)*19;points.push((wave?'L':'M')+x+' '+y.toFixed(1));wave='1'}
+ wave=points.join('');svg+='<path d="'+wave+'V505H-3Z" fill="'+p[layer+2]+'"/>';
+ if(!mini)for(let j=1;j<=4;j++)svg+='<path d="'+wave+'" fill="none" transform="translate(0 '+(j*7)+')" stroke="'+p[0]+'" stroke-opacity=".35" stroke-width=".8"/>'
+ }
+ if(!mini){svg+='<text x="30" y="43" class="edition">YRA</text>'+'<text x="470" y="462" font-size="15" text-anchor="end">VOL. 01 / 0'+(n+1)+'</text>';
+ for(let i=0;i<33;i++){let len=(i%5===0?20:9);svg+='<path d="M'+(31+5*i)+' 458v-'+len+'" stroke="#f8f5eb" stroke-width="2"/>'}
+ }
+ return svg+'</svg>'
+}
+function updateStatus(){
+ $('status').textContent=t(starting?'buffer':playing?'onAir':finished?'ended':line()?'resume':'cued');
+ $('play').innerHTML=icon(playing?'pause':'play');label($('play'),t(playing?'pause':finished?'ended':'play'));
+ $('play').disabled=!supported;
+ const n=lines().length,i=line()+1;
+ $('seek').max=String(n);$('seek').value=String(i);
+ const desc=lang==='zh'?'第 '+i+' 段，共 '+n+' 段':'Passage '+i+' of '+n;
+ $('seek').setAttribute('aria-valuetext',desc);$('lineNo').textContent=lang==='zh'?'第 '+i+' / '+n+' 段':'Part '+i+' / '+n;
+ for(const a of $('lines').children)a.setAttribute('aria-current',String(Number(a.dataset.line)===line()));
+ $('speed').textContent=mix.rate+'×';label($('speed'),t('speed')+' '+mix.rate+'×');
+ $('rate').value=String(mix.rate);
+ const fav=mix.likes.includes(mix.id);$('save').setAttribute('aria-pressed',String(fav));label($('save'),t(fav?'remove':'save'));
+ for(const btn of document.querySelectorAll('.choice')){
+  const here=btn.dataset.episode===mix.id,active=here&&playing;
+  btn.querySelector('.action').innerHTML=icon(active?'pause':'play');
+  label(btn,(supported?t(active?'pause':'play'):t('transcript'))+' · '+btn.querySelector('strong').textContent);
+ }
+ const msg=error||(!supported?'unavailable':!storage?'nostore':'');
+ $('warn').hidden=!msg;$('warn').textContent=msg?t(msg):''
+}
+function toggleSaved(id,origin){
+ mix.likes=mix.likes.includes(id)?mix.likes.filter(x=>x!==id):[...mix.likes,id];save();renderList();updateStatus();
+ if(origin){const target=Array.from(document.querySelectorAll('.episode .fav')).find(b=>b.dataset.fav===id);(target||$('saved')).focus({preventScroll:true})}
+}
+function renderList(){
+ $('all').setAttribute('aria-pressed',String(!savedOnly));$('saved').setAttribute('aria-pressed',String(savedOnly));
+ $('listTitle').textContent=savedOnly?t('saved'):t('list');
+ const feed=$('episodes');feed.replaceChildren();
+ for(const e of sorted().filter(e=>!savedOnly||mix.likes.includes(e.id))){
+  const item=document.createElement('article');item.className='episode'+(e.id===mix.id?' active':'');
+  const b=document.createElement('button');b.className='choice';b.dataset.episode=e.id;
+  b.innerHTML=art(e,true)+'<span class="words"><small></small><strong></strong></span><span class="counter"></span><span class="action"></span>';
+  b.querySelector('small').textContent='0'+(ids.indexOf(e.id)+1)+'  /  '+topicName(e.topic);
+  b.querySelector('strong').textContent=title(e);b.querySelector('.counter').textContent=parts(e);
+  b.addEventListener('click',()=>{if(e.id===mix.id&&supported)togglePlay();else selectEpisode(e.id,true);$('listen').scrollIntoView({block:'start'});$('title').focus({preventScroll:true})});
+  const like=document.createElement('button');like.className='round fav';like.dataset.fav=e.id;like.innerHTML=icon('save');
+  const on=mix.likes.includes(e.id);like.setAttribute('aria-pressed',String(on));label(like,t(on?'remove':'save')+' · '+title(e));like.addEventListener('click',()=>toggleSaved(e.id,true));item.append(b,like);feed.append(item)
+ }
+ $('empty').hidden=feed.childElementCount>0
+}
+function renderVoices(){
+ const list=options(),best=currentVoice(),picker=$('voice');
+ picker.replaceChildren(new Option(t('selectVoice'),''));picker.disabled=!list.length;
+ for(const v of list)picker.add(new Option(v.name+' · '+v.lang+' · '+t(v.localService?'local':'online'),voiceKey(v)));
+ picker.value=list.some(v=>voiceKey(v)===mix.voices[lang])?mix.voices[lang]:'';
+ const voiceName=best?best.name:t('system');
+ $('voiceLabel').textContent=t(lang==='zh'?'chinese':'english')+' · '+voiceName;
+ $('hint').textContent=t(!supported?'unavailable':list.length?'hint':'noVoice');
+ $('language').options[0].textContent=t('auto')+' · '+(lang==='zh'?'中文':'EN');
+ $('language').value=mix.mode
+}
+function renderTags(){
+ const tray=$('topics');tray.replaceChildren();
+ for(const topic of topics){
+  const b=document.createElement('button');b.textContent=topicName(topic);b.setAttribute('aria-pressed',String(mix.tags.includes(topic)));
+  b.addEventListener('click',()=>{mix.tags=mix.tags.includes(topic)?mix.tags.filter(x=>x!==topic):[...mix.tags,topic];b.setAttribute('aria-pressed',String(mix.tags.includes(topic)));save();renderList();updateStatus()});tray.append(b)
+ }
+}
+function render(){
+ const e=ep(),d=e[lang];
+ document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title='YRA · '+d[0];
+ for(const el of document.querySelectorAll('[data-i]'))el.textContent=t(el.dataset.i);
+ for(const el of document.querySelectorAll('[data-a]'))label(el,t(el.dataset.a));
+ $('cover').innerHTML=art(e,false);$('meta').textContent='0'+(ids.indexOf(mix.id)+1)+'  /  '+topicName(e.topic);
+ $('title').textContent=d[0];$('summary').textContent=d[1];
+ const holder=$('lines');holder.replaceChildren();
+ lines().forEach((text,index)=>{const b=document.createElement('button');b.className='jump';b.dataset.line=String(index);b.textContent=text;
+  b.addEventListener('click',()=>{seek(index,supported)});holder.append(b)});
+ renderTags();renderList();renderVoices();updateStatus()
+}
+function transcript(show){$('transcript').hidden=!show;$('read').setAttribute('aria-expanded',String(show))}
+function stop(){
+ session++;clearTimeout(timeout);const was=playing||spoken;playing=starting=false;spoken=null;
+ if(supported&&was){try{speech.cancel()}catch{}}
+}
+function fail(){
+ stop();error='failed';transcript(true);updateStatus()
+}
+function speak(){
+ if(!supported){transcript(true);updateStatus();return}
+ const stamp=++session;
+ chosen=true;finished=false;error='';playing=starting=true;updateStatus();
+ try{
+  const u=spoken=new SpeechSynthesisUtterance(lines()[line()]);const v=currentVoice();
+  if(v)u.voice=v;
+  u.lang=v?v.lang:lang==='zh'?'zh-CN':'en-US';u.rate=mix.rate;
+  const live=()=>session===stamp&&spoken===u;
+  u.onstart=()=>{if(!live())return;clearTimeout(timeout);starting=false;updateStatus()};
+  u.onend=()=>{if(!live())return;clearTimeout(timeout);spoken=null;
+   if(line()+1<lines().length){mix.progress[mix.id]++;save();speak()}
+   else{playing=starting=false;finished=true;mix.progress[mix.id]=0;save();updateStatus()}
+  };
+  u.onerror=()=>{if(live())fail()};
+  timeout=setTimeout(()=>{if(live()&&starting)fail()},10000);speech.speak(u)
+ }catch{fail()}
+}
+function togglePlay(){if(playing){stop();save();updateStatus()}else speak()}
+function seek(i,playNow){stop();mix.progress[mix.id]=Math.min(lines().length-1,Math.max(0,i));finished=false;error='';save();updateStatus();if(playNow)speak()}
+function selectEpisode(id,playNow){
+ stop();mix.id=id;finished=false;error='';save();render();if(!supported)transcript(true);else if(playNow)speak()
+}
+function step(inc){const order=sorted().map(e=>e.id);selectEpisode(order[(order.indexOf(mix.id)+inc+order.length)%order.length],playing)}
+function setRate(v){
+ const restart=playing;stop();mix.rate=v;save();updateStatus();if(restart)speak()
+}
+function loadVoices(){
+ try{voices=supported?Array.from(speech.getVoices()):[]}catch{voices=[]}
+ const next=mix.mode==='auto'?automatic():mix.mode;
+ if(next!==lang&&!playing&&!chosen){lang=next;render()}else renderVoices()
+}
+function setLanguage(mode){
+ stop();chosen=false;mix.mode=mode;lang=mode==='auto'?automatic():mode;finished=false;error='';save();render()
+}
+$('title').tabIndex=-1;
+for(const [id,k] of [['previous','previous'],['next','next'],['save','save'],['hideRead','close'],['closePrefs','close'],['openPrefs','settings'],['read','read']])$(id).insertAdjacentHTML('afterbegin',icon(k));
+document.querySelector('.drop').insertAdjacentHTML('afterbegin',icon('globe'));
+for(const rate of rates)$('rate').add(new Option(rate+'×',String(rate)));
+$('language').onchange=e=>setLanguage(e.target.value);
+$('voice').onchange=e=>{const again=playing;stop();mix.voices[lang]=e.target.value;save();renderVoices();updateStatus();if(again)speak()};
+$('play').onclick=togglePlay;$('next').onclick=()=>step(1);$('previous').onclick=()=>step(-1);
+$('speed').onclick=()=>setRate(rates[(rates.indexOf(mix.rate)+1)%rates.length]);$('rate').onchange=e=>setRate(Number(e.target.value));
+$('save').onclick=()=>toggleSaved(mix.id,false);
+$('read').onclick=()=>{transcript($('transcript').hidden);if(!$('transcript').hidden)$('transcript').scrollIntoView({block:'nearest'})};
+$('hideRead').onclick=()=>{transcript(false);$('read').focus()};
+$('all').onclick=()=>{savedOnly=false;renderList();updateStatus()};$('saved').onclick=()=>{savedOnly=true;renderList();updateStatus()};
+$('openPrefs').onclick=()=>{if(typeof $('prefs').showModal==='function')$('prefs').showModal();else $('prefs').setAttribute('open','')};
+function closePrefs(){if(typeof $('prefs').close==='function')$('prefs').close();else $('prefs').removeAttribute('open');$('openPrefs').focus({preventScroll:true})}
+$('done').onclick=$('closePrefs').onclick=closePrefs;
+$('clear').onclick=()=>{mix.tags=[];mix.rate=1;mix.voices={en:'',zh:''};setLanguage('auto')};
+$('seek').onchange=e=>seek(Number(e.target.value)-1,playing);
+window.addEventListener('pagehide',()=>{stop();save();updateStatus()});
+window.addEventListener('languagechange',()=>{if(mix.mode==='auto'&&!playing){chosen=false;loadVoices()}});
+if(supported){try{voices=Array.from(speech.getVoices())}catch{}
+ if(speech.addEventListener)speech.addEventListener('voiceschanged',loadVoices);else speech.onvoiceschanged=loadVoices;
+ setTimeout(loadVoices,480);setTimeout(loadVoices,1750)
+}
+lang=mix.mode==='auto'?automatic():mix.mode;render();if(!supported)transcript(true)
+})();
+</script>
+</body>
+</html>
