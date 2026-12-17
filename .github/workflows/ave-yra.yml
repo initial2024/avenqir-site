@@ -1,0 +1,57 @@
+name: AVE / YRA podcast read-only
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 'Verify offline, inspect the AVE directory (read-only), or check the public page'
+        required: true
+        type: choice
+        default: verify
+        options: [verify, inspect, public-readback]
+permissions:
+  contents: read
+concurrency:
+  group: avenqir-production
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify YRA page and target protections without credentials
+        working-directory: podcast-release/yra
+        run: |
+          python3 -B publish.py
+          python3 -B test_publish.py
+      - name: Compare HTTPS root with the byte-pinned YRA page without credentials
+        if: inputs.operation == 'public-readback'
+        working-directory: podcast-release/yra
+        env:
+          YRA_ACTION: public-readback
+        run: python3 -B publish.py
+  inspect:
+    needs: verify
+    if: >-
+      github.repository == 'initial2024/avenqir-site' &&
+      github.actor == 'initial2024' && github.triggering_actor == 'initial2024' &&
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      github.run_attempt == '1' && vars.AVENQIR_DEPLOY_PAUSED != 'true' &&
+      inputs.operation == 'inspect'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Inspect only the YRA directory listing without retrieving files or changing the host
+        working-directory: podcast-release/yra
+        env:
+          YRA_ACTION: inspect
+          AVENQIR_DEPLOY_PAUSED: ${{ vars.AVENQIR_DEPLOY_PAUSED }}
+          FTPS_USERNAME: ${{ secrets.AVENQIR_FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.AVENQIR_FTPS_PASSWORD }}
+        run: python3 -B publish.py
