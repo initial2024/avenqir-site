@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import socket
 import ssl
 from publish import EXPECTED, ROOT, Stop, check, confirm_root, inventory, payload
 
@@ -108,43 +109,98 @@ def summarize(raw):
             order='INDEX_HTML_NOT_LISTED'
     return 'DIRECTORY_INDEX=' + order + ' ' + ' '.join(k+'='+str(v) for k,v in flags.items())
 
+PHASES=frozenset({'OFFLINE_PLAN','CLIENT_INIT','CONNECT','CONTROL_TLS','CREDENTIAL_CONFIG','LOGIN',
+                  'DATA_TLS','PASSIVE_CONFIG','CWD','FIRST_LIST','RETR_BINARY','POST_RETR_PWD',
+                  'SECOND_LIST','PARSE'})
+
+def at(phase, operation, *args, **kwargs):
+    check(phase in PHASES, 'INTERNAL_PHASE')
+    try:
+        return operation(*args, **kwargs)
+    except Stop:
+        raise
+    except Exception as error:
+        # Only an allowlisted semantic bucket escapes. Never interpolate a
+        # server message, exception string, pathname, certificate or value.
+        if isinstance(error, ftplib.error_perm):
+            reply=error.args[0] if error.args and isinstance(error.args[0],str) else ''
+            prefix=reply[:3]
+            reason='FTP_'+prefix if prefix in {'530','550','553'} else 'FTP_PERMANENT'
+        elif isinstance(error, ftplib.error_temp):
+            reason='FTP_TEMPORARY'
+        elif isinstance(error, (ftplib.error_reply, ftplib.error_proto)):
+            reason='FTP_PROTOCOL'
+        elif isinstance(error, ssl.SSLCertVerificationError):
+            reason='TLS_CERTIFICATE'
+        elif isinstance(error, ssl.SSLError):
+            reason='TLS_PROTOCOL'
+        elif isinstance(error, socket.gaierror):
+            reason='DNS'
+        elif isinstance(error, TimeoutError):
+            reason='TIMEOUT'
+        elif isinstance(error, EOFError):
+            reason='CONNECTION_CLOSED'
+        elif isinstance(error, OSError):
+            reason='NETWORK_OR_IO'
+        elif isinstance(error, KeyError) and phase=='CREDENTIAL_CONFIG':
+            reason='CONFIGURATION_MISSING'
+        else:
+            reason='UNEXPECTED'
+        raise Stop('AUDIT_'+phase+'_'+reason) from None
+
 def audit(f):
-    f.cwd(ROOT)
-    # Re-read both root inventories. Retrieve exactly one fixed regular file
-    # only when selected by the owner; never retrieve an index or default page.
-    before=inventory(f)
-    check(not any(k.lower()=='index.html' for k in before),'INDEX_ALREADY_PRESENT')
+    at('CWD', f.cwd, ROOT)
+    before=at('FIRST_LIST', inventory, f)
+    check(not any(k.casefold()=='index.html' for k in before),'INDEX_ALREADY_PRESENT')
     check(before.get(ROUTE_NAME)=='file','RULES_NOT_REGULAR_OR_MISSING')
     raw=bytearray()
     def bounded(block):
         if len(raw)+len(block)>MAX_RULES:
             raise Stop('RULES_TOO_LARGE')
         raw.extend(block)
-    f.retrbinary('RETR '+ROUTE_NAME,bounded,blocksize=4096)
-    confirm_root(f)
-    check(inventory(f)==before,'DIRECTORY_CHANGED')
-    result=summarize(raw)
-    raw.clear()
-    return 'ROUTING_AUDIT INDEX_HTML_ABSENT=1 '+result+' APACHE_EFFECTIVE_CONFIG_UNPROVEN'
+    try:
+        # retrbinary includes TYPE I. No fallback to another retrieval
+        # mechanism, filename or root if it is refused.
+        at('RETR_BINARY', f.retrbinary,'RETR '+ROUTE_NAME,bounded,blocksize=4096)
+        at('POST_RETR_PWD', confirm_root, f)
+        check(at('SECOND_LIST', inventory, f)==before,'DIRECTORY_CHANGED')
+        result=at('PARSE', summarize, raw)
+        return 'ROUTING_AUDIT INDEX_HTML_ABSENT=1 '+result+' APACHE_EFFECTIVE_CONFIG_UNPROVEN'
+    finally:
+        raw.clear()
+
+def credentials(env):
+    return env['FTPS_USERNAME'],env['FTPS_PASSWORD']
+
+def live_audit(env, factory=ftplib.FTP_TLS):
+    gate(env)
+    user,password=at('CREDENTIAL_CONFIG',credentials,env)
+    f=at('CLIENT_INIT',factory,context=ssl.create_default_context(),timeout=25)
+    try:
+        at('CONNECT',f.connect,'ftpupload.net',21)
+        # FTP_TLS.login would issue AUTH itself. Calling it directly splits
+        # control TLS from authentication without adding any FTP command.
+        at('CONTROL_TLS', f.auth)
+        at('LOGIN',f.login,user,password)
+        at('DATA_TLS',f.prot_p)
+        at('PASSIVE_CONFIG',f.set_pasv,True)
+        return audit(f)
+    finally:
+        try:
+            f.close()
+        except Exception:
+            # Closing cannot retract a result or obscure its fixed failure.
+            pass
 
 def main():
     args=argparse.ArgumentParser()
     args.add_argument('mode',nargs='?',choices=('verify','audit-existing-routing'),default='verify')
     mode=args.parse_args().mode
-    verify_plan()
+    at('OFFLINE_PLAN',verify_plan)
     if mode=='verify':
         print('YRA_ROOT_PLAN VERIFIED_NO_WRITE_MODE',EXPECTED)
         return 0
-    gate(os.environ)
-    f=ftplib.FTP_TLS(context=ssl.create_default_context(),timeout=25)
-    try:
-        f.connect('ftpupload.net',21)
-        f.login(os.environ['FTPS_USERNAME'],os.environ['FTPS_PASSWORD'])
-        f.prot_p()
-        f.set_pasv(True)
-        print('YRA_ROOT',audit(f))
-    finally:
-        f.close()
+    print('YRA_ROOT',live_audit(os.environ))
     return 0
 
 if __name__=='__main__':
