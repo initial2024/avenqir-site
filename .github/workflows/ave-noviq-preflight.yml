@@ -1,0 +1,54 @@
+name: Noviq source preflight (read-only)
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Offline check, public noviq HTTPS preflight, or owner-only noviq directory listing
+        type: choice
+        options: [verify, public-preflight, inspect-noviq]
+        default: verify
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: avenqir-production
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact noviq fragment and synthetic preflight checks
+        working-directory: podcast-release/yra
+        run: |
+          python3 -B noviq_preflight.py verify
+          python3 -B test_noviq_preflight.py
+      - name: Check only the public noviq source; do not follow redirects
+        if: inputs.operation == 'public-preflight' || inputs.operation == 'inspect-noviq'
+        working-directory: podcast-release/yra
+        run: python3 -B noviq_preflight.py public-preflight
+  inspect:
+    needs: verify
+    if: >-
+      github.repository == 'initial2024/avenqir-site' &&
+      github.actor == 'initial2024' && github.triggering_actor == 'initial2024' &&
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      github.run_attempt == '1' && vars.AVENQIR_DEPLOY_PAUSED != 'true' &&
+      inputs.operation == 'inspect-noviq'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Inspect only the exact noviq root, no file retrieval or writes
+        working-directory: podcast-release/yra
+        env:
+          AVENQIR_DEPLOY_PAUSED: ${{ vars.AVENQIR_DEPLOY_PAUSED }}
+          FTPS_USERNAME: ${{ secrets.AVENQIR_FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.AVENQIR_FTPS_PASSWORD }}
+        run: python3 -B noviq_preflight.py inspect-noviq
